@@ -7,15 +7,27 @@ const file = process.argv[2];
 if (!file) { console.error('usage: check-links.mjs <issue.json>'); process.exit(2); }
 const issue = JSON.parse(await readFile(file, 'utf8'));
 const urls = [...new Set(citedUrls(issue))];
-const UA = { 'User-Agent': 'Mozilla/5.0 (PatzerNews link checker)' };
+// Sites disagree about bots: Lichess answers 403 to a bot that asks for HTML, while
+// sunwaychessfestival.com answers 400 unless the request asks for HTML. So a link counts as
+// broken only if it fails with BOTH header sets, each tried with HEAD then GET.
+const UA = 'Mozilla/5.0 (PatzerNews link checker)';
+const HEADER_SETS = [
+  { 'User-Agent': UA },
+  { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'en' },
+];
 
 async function status(url) {
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const r = await fetch(url, { method, headers: UA, redirect: 'follow', signal: AbortSignal.timeout(20_000) });
-      if (r.status < 400 || method === 'GET') return r.status;
-    } catch (e) { if (method === 'GET') return `error: ${e.cause?.code || e.message}`; }
+  let last;
+  for (const headers of HEADER_SETS) {
+    for (const method of ['HEAD', 'GET']) {
+      try {
+        const r = await fetch(url, { method, headers, redirect: 'follow', signal: AbortSignal.timeout(20_000) });
+        if (r.status < 400) return r.status;
+        last = r.status;
+      } catch (e) { last = `error: ${e.cause?.code || e.message}`; }
+    }
   }
+  return last;
 }
 
 const results = await Promise.all(urls.map(async (u) => [u, await status(u)]));

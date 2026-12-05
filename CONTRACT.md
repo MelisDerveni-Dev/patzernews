@@ -28,7 +28,8 @@ One issue = one JSON file in `issues/NNN.json`. `src/validate.mjs` enforces ever
     "story": "world-championship",   // must match a story slug
     "title": "…",                    // 5–80 chars
     "text": "…",                     // 20–80 words
-    "url": "https://…"               // board/game link, fetched
+    "url": "https://…",              // board/game link, fetched
+    "fen": "…"                       // optional: the position as FEN, drawn as a board diagram
   },
   "horizon": [                       // 2–5 upcoming events
     { "name": "…", "start": "YYYY-MM-DD", "end": "YYYY-MM-DD",

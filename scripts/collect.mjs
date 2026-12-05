@@ -3,6 +3,10 @@
 // and writes data/pool/<date>.json for the agents to work from.
 //
 // Usage: node scripts/collect.mjs [--days 16]
+//        node scripts/collect.mjs --add <broadcastId>[,<id>...]
+//   --add fetches named Lichess broadcasts (e.g. one a researcher found that isn't on the
+//   top list) and writes them to data/pool/<date>-added.json. Code fetches them, so their
+//   URLs and standings count as evidence, exactly like the main pool.
 import { writeFile, mkdir } from 'node:fs/promises';
 import { parseFeed, standingsFromPgn, decisiveGames } from '../src/collect-lib.mjs';
 
@@ -55,7 +59,11 @@ async function collectBroadcasts() {
   });
 
   const out = [];
-  for (const b of elite) {
+  for (const b of elite) out.push(await toEntry(b));
+  return out;
+}
+
+async function toEntry(b) {
     const t = b.tour;
     const entry = {
       id: t.id, name: t.name, status: b.status, tier: t.tier, url: t.url,
@@ -71,12 +79,28 @@ async function collectBroadcasts() {
       entry.decisive_games = decisiveGames(pgn).slice(-12);
     } catch (e) { entry.error = e.message; }
     console.log(`event ${b.status.padEnd(8)} t${t.tier}  ${t.name}`);
-    out.push(entry);
-  }
-  return out;
+    return entry;
 }
 
 const date = new Date().toISOString().slice(0, 10);
+const addIdx = process.argv.indexOf('--add');
+if (addIdx > -1) {
+  const ids = (process.argv[addIdx + 1] || '').split(',').filter((id) => /^[A-Za-z0-9]{8}$/.test(id));
+  if (!ids.length) { console.error('usage: collect.mjs --add <8-char broadcast id>[,...]'); process.exit(2); }
+  const tournaments = [];
+  for (const id of ids) {
+    const b = await get(`https://lichess.org/api/broadcast/${id}`, 'json');
+    tournaments.push(await toEntry({ ...b, status: 'added' }));
+  }
+  await mkdir('data/pool', { recursive: true });
+  const file = `data/pool/${date}-added.json`;
+  let prev = [];
+  try { prev = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8')).tournaments || []; } catch {}
+  const merged = [...prev.filter((t) => !ids.includes(t.id)), ...tournaments];
+  await writeFile(file, JSON.stringify({ collected_at: new Date().toISOString(), tournaments: merged, news: [] }, null, 2));
+  console.log(`wrote ${file}: ${merged.length} added event(s)`);
+  process.exit(0);
+}
 const pool = { collected_at: new Date().toISOString(), window_days: DAYS, tournaments: await collectBroadcasts(), news: await collectFeeds() };
 await mkdir('data/pool', { recursive: true });
 await writeFile(`data/pool/${date}.json`, JSON.stringify(pool, null, 2));
