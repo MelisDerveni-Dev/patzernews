@@ -1,7 +1,12 @@
 // Usage: node scripts/check-links.mjs <issue.json>
-// Every link in the issue must load (HTTP < 400). Lecture slide 20: "a page that no longer loads".
+// Every link in the issue must load. Lecture slide 20: "a page that no longer loads".
+// BROKEN (fails the check): 404/410, other 4xx, 5xx, DNS or connection errors.
+// BLOCKED (warning only): 401/403/429 mean the server is there but refused a bot. Which sites
+// do this depends on the network: chess.com blocks GitHub's servers, Lichess rate-limits a
+// laptop after many requests. Treating these as broken gave false failures.
 import { readFile } from 'node:fs/promises';
 import { citedUrls } from '../src/validate.mjs';
+import { classify } from '../src/links.mjs';
 
 const file = process.argv[2];
 if (!file) { console.error('usage: check-links.mjs <issue.json>'); process.exit(2); }
@@ -31,7 +36,9 @@ async function status(url) {
 }
 
 const results = await Promise.all(urls.map(async (u) => [u, await status(u)]));
-const bad = results.filter(([, s]) => typeof s !== 'number' || s >= 400);
-for (const [u, s] of results) console.log(`${typeof s === 'number' && s < 400 ? ' ok ' : 'FAIL'} ${s}  ${u}`);
-console.log(bad.length ? `\n${bad.length} broken link(s)` : `\nall ${urls.length} links load`);
-process.exit(bad.length ? 1 : 0);
+const label = { ok: ' ok ', blocked: 'WARN', broken: 'FAIL' };
+for (const [u, s] of results) console.log(`${label[classify(s)]} ${s}  ${u}`);
+const broken = results.filter(([, s]) => classify(s) === 'broken').length;
+const blocked = results.filter(([, s]) => classify(s) === 'blocked').length;
+console.log(`\n${results.length - broken - blocked} load, ${blocked} blocked a bot (check by hand), ${broken} broken`);
+process.exit(broken ? 1 : 0);
