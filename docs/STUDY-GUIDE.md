@@ -100,7 +100,7 @@ This is the heart of "rules in code". Each check is a function:
 | `validateVoice` (audience part) | Defining terms the reader knows (regex over a `KNOWN_TERMS` list, like the lecture's slide 21) | "Blitz is a fast form of chess." |
 | `validateSources` | A cited URL that no code or agent ever opened | A made-up link |
 | `diffNewFacts` | The voice editor adding a number or URL | "He scored 7.5 points" appearing in the polish |
-| `scripts/check-links.mjs` | Links that don't load (HTTP ≥ 400) | A dead page |
+| `scripts/check-links.mjs` | Links that don't load: 404/410, server errors, dead hosts. A 401/403/429 is only a **warning** ("blocked a bot, check by hand"), see section 4 | A dead page |
 
 `scripts/validate.mjs` is the command-line wrapper. It also builds the list of opened URLs from the pool files plus `data/fetched.log`.
 
@@ -119,7 +119,7 @@ A **hook** is a command Claude Code runs automatically around a tool call. They'
 
 **Why no framework (React, Astro...)?** Zero dependencies means nothing to install and nothing that can break, so the site is "a folder of files" (lecture slide 13). Being static, it has no server that can crash or be hacked.
 
-**Design details worth knowing:** standings tables are drawn from the data; the "Move to remember" can show a chessboard diagram drawn as SVG from a FEN string (FEN is a one-line text description of a chess position); the subscribe box shows "Sign-up opens soon" until a Buttondown username is configured, so a public form never points at a list you don't own.
+**Design details worth knowing:** standings tables are drawn from the data; the "Move to remember" shows a chessboard diagram drawn as SVG from a FEN string (FEN is a one-line text description of a chess position). **The FEN is computed, not typed:** [src/chess.mjs](../src/chess.mjs) is a small move replayer (it understands chess notation, castling, en passant, promotion, and rejects illegal moves), and `npm run fen -- <game URL> 14...d4` fetches the official game file, checks that move 14...d4 really was played, and prints the position; the subscribe box shows "Sign-up opens soon" until a Buttondown username is configured, so a public form never points at a list you don't own.
 
 ### Email: `scripts/email.mjs` + Buttondown
 `npm run email -- issues/001.json` writes `out/email-001.md`, the issue as markdown for Buttondown. With `--draft` and an API key, it creates a **draft** in Buttondown. The script has no code path that sends. You press Send in Buttondown after a test email to yourself.
@@ -153,6 +153,8 @@ This is what actually happened when `/new-issue 1` ran on 5 December 2026:
 5. **Write.** The first draft **failed the source check**: the London story's "watch" link had never been opened. The researcher had opened the Lichess *API* record for that event and inferred the page URL from it. The fix was **not** to add the URL to the log by hand (that would defeat the check). Instead the collector got a new mode, `npm run collect -- --add <broadcastId>`, so **code** fetches a named broadcast. The draft then passed, and as a bonus London got standings computed from the game file (Abdusattorov 7, Samunenkov 6, Aronian 5½), which matched the researcher's numbers.
 6. **Critique and test read (in parallel) → fact-check → voice edit**, with the validator run after each change.
 7. **Final checks**, then a pull request for you.
+8. **The link check failed on GitHub, though every link worked.** From GitHub's servers chess.com answered 403 to every link (it blocks data-centre bots), while Lichess, which had been blocking the laptop after many requests, answered 200. Whether a link "fails" depended on *where* the check ran. Fix: 401/403/429 now mean "the site is there but refused a bot", a warning a human checks by hand; only missing pages, server errors and dead hosts fail. Lesson (slide 38): a check that's too strict is a bug too.
+9. **After merging, the live site looked wrong with real content** (an empty board on the home page, a table before the story, very long labels). The fictional sample had never exposed these. A real FEN for the Move to remember was then **computed from the PGN by code** (`npm run fen`), and the designer agent fixed the layout. Lesson: test with real content, not only a sample.
 
 The lesson to tell the jury: **the system's value isn't that agents write well, it's that they check each other and code checks them all.**
 
@@ -216,7 +218,8 @@ Chronology of this session:
 - **"What happens if the voice editor changes a fact?"** `diffNewFacts` compares numbers and URLs before and after; any new one is rejected and that field is reverted.
 - **"Why not let it send automatically?"** The lecture's rule 3. Sending to people is one-way. The script can only create drafts.
 - **"What does the human actually do?"** Review the PR (draft + critic, reader and fact-check notes + check results), edit, merge, then send a test email and press Send.
-- **"What would you add with more time?"** Automatic FEN extraction for the board diagram, a learning loop that turns your edits into style rules (lecture slide 23, step 7), scheduled collection, analytics.
+- **"Where does the board diagram come from?"** From the official game file: code replays the moves (src/chess.mjs, with tests for castling, en passant, promotion and pins) and refuses if the named move wasn't actually played. The model never types a position.
+- **"What would you add with more time?"** Having the newsroom call `npm run fen` itself, a learning loop that turns your edits into style rules (lecture slide 23, step 7), scheduled collection, analytics.
 - **"What was hardest?"** Honest options: getting reliable data (sources conflict; the researchers found errors in FIDE's own report), and making checks strict without being wrong (the "must pass" tests).
 
 ---
@@ -231,6 +234,7 @@ npm run links -- issues/001.json            # every link loads?
 npm run build                               # site/ from issues/
 ISSUES_DIR=test/fixtures/sample npm run build   # preview the design with the fictional sample
 npm run email -- issues/001.json            # email markdown in out/
+npm run fen -- <lichess game URL> 14...d4   # position after a move, from the official PGN
 /new-issue 2                                # (in Claude Code) the full newsroom
 ```
 

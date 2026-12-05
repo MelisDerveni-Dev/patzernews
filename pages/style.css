@@ -5,7 +5,7 @@
 @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "PN Chess"; src: url("fonts/noto-symbols2-chess.woff") format("woff"); unicode-range: U+2654-265F; font-display: block; }
+@font-face { font-family: "PN Chess"; src: url("fonts/noto-symbols2-chess.woff") format("woff"); unicode-range: U+2654-265F; font-display: swap; }
 
 :root {
   --paper: #f5f0e6; --paper-2: #ebe4d4; --ink: #191712; --muted: #5e574a; --rule: #d3c9b5; --rule-strong: #191712;
@@ -16,7 +16,7 @@
   --focus: #c2410c;
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: "Plex Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
-  --chess: "PN Chess", "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", sans-serif;
+  --chess: "PN Chess", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols2", "Apple Symbols", "Arial Unicode MS", "DejaVu Sans", "Symbola", sans-serif;
   --wide: 74rem; --measure: 41rem;
   color-scheme: light dark;
 }
@@ -284,3 +284,26 @@ strong { font-weight: 650; }
   .mast-dateline span + span::before { margin: 0 .5rem; }
 }
 @media print { .masthead nav, .subscribe, .contents, .site-foot { display: none; } .move { background: none; color: inherit; } }
+
+/* ---------------------------------------------------------------- Real-content fixes */
+/* Kickers stay on one line; the full official name is in the title attribute. */
+.kicker .kicker-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* On phones a one-line cut lands mid-word; allow two lines there instead. */
+@media (max-width: 639px) { .kicker .kicker-t { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; } }
+/* Phones: the short table follows the text too; from 640px it floats beside it. */
+@media (max-width: 639px) { .has-table { display: flex; flex-direction: column; } .has-table .standings { order: 1; margin-top: .4rem; } }
+.links .srcs { display: inline-flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+.links .srcs a { margin-left: 0; }
+.story-body:not(.has-table) .standings { margin-top: .4rem; }
+.contents a { font-size: .92rem; }
+@media (min-width: 960px) { .contents a { padding: .6rem 0; } }
+
+/* Home hero card, used when the latest issue has no board diagram */
+.hero-card { align-self: center; width: 100%; max-width: 27rem; justify-self: center; padding: 1.4rem 1.4rem 1.2rem; background: var(--paper-2); border-top: 3px solid var(--accent); }
+.hero-card .kicker { color: var(--accent-2); margin-bottom: .6rem; }
+.hero-card h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.7rem); margin-bottom: 1.1rem; }
+.hero-card h2 a { color: var(--ink); text-decoration: none; }
+.hero-card h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.hero-card .standings { margin-bottom: 1.1rem; }
+.hero-card .standings caption { display: none; }
+.hero-card p:not(.kicker):not(.links) { font-size: 1.02rem; line-height: 1.55; }

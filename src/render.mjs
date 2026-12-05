@@ -122,6 +122,7 @@ export function page(cfg, { title, description, body, path = '', dateline = '', 
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.title)}" href="${cfg.base}feed.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f5f0e6'/><rect width='8' height='8' fill='%231e4a38'/><rect x='8' y='8' width='8' height='8' fill='%231e4a38'/></svg>">
 <link rel="preload" href="${cfg.base}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${cfg.base}fonts/noto-symbols2-chess.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${cfg.base}style.css">
 </head>
 <body>
@@ -153,6 +154,11 @@ ${body}
 // Short tables float beside the text on wide screens; long ones (or long names) run full width above it.
 const compactTable = (s) => s.standings?.length > 0 && s.standings.length <= 5 && s.standings.every((r) => r.player.length <= 24);
 
+// Official names run long ("… 2026 (Gukesh vs Sindarov)", "… 2026 | Open"). Labels show a trimmed name on one line;
+// the full name stays in the title attribute.
+const shortName = (t) => String(t).replace(/\s*\([^)]*\)/g, '').replace(/\s*\|.*$/, '').trim() || String(t);
+const kickerName = (t) => `<span class="kicker-t" title="${esc(t)}">${esc(shortName(t))}</span>`;
+
 function standingsTable(s) {
   if (!s.standings?.length) return '';
   const top = s.standings[0].score;
@@ -171,10 +177,10 @@ export function renderIssue(issue, cfg) {
   const stories = issue.stories.map((s, i) => `
 <article class="story" id="${esc(s.slug)}" aria-labelledby="${esc(s.slug)}-h">
   <header class="story-head">
-    <p class="kicker"><span class="no ${i % 2 ? 'light' : 'dark'}" aria-hidden="true">${two(i + 1)}</span><span class="vh">Story ${i + 1}: </span>${esc(s.tournament)}</p>
+    <p class="kicker"><span class="no ${i % 2 ? 'light' : 'dark'}" aria-hidden="true">${two(i + 1)}</span><span class="vh">Story ${i + 1}: </span>${kickerName(s.tournament)}</p>
     <h2 id="${esc(s.slug)}-h">${inline(s.headline)}</h2>
   </header>
-  <div class="story-body${compactTable(s) ? ' has-table' : ''}">${standingsTable(s)}${paras(s.body)}</div>
+  <div class="story-body${compactTable(s) ? ' has-table' : ''}">${compactTable(s) ? standingsTable(s) + paras(s.body) : paras(s.body) + standingsTable(s)}</div>
   <aside class="why" aria-label="Why it matters"><p class="why-label">Why it matters</p><p>${inline(s.why)}</p></aside>
   <p class="links"><a class="watch" href="${esc(s.watch_url)}">Replay the games<span aria-hidden="true"> →</span></a><span class="srcs">Sources ${s.sources.map((u) => `<a href="${esc(u)}">${esc(host(u))}</a>`).join(' ')}</span></p>
 </article>`).join('\n');
@@ -183,7 +189,7 @@ export function renderIssue(issue, cfg) {
   const mStory = issue.stories.find((s) => s.slug === m.story);
   const horizon = issue.horizon.map((h) => `<li><span class="when">${fmtRange(h.start, h.end)}</span><span class="what"><a href="${esc(h.url)}">${esc(h.name)}</a><span class="hwhy">${inline(h.why)}</span></span></li>`).join('\n');
   const contents = `<nav class="contents" aria-label="In this issue"><p class="rail-label">In this issue</p><ol>
-${issue.stories.map((s, i) => `<li><a href="#${esc(s.slug)}"><span class="n">${two(i + 1)}</span><span>${esc(s.tournament)}</span></a></li>`).join('\n')}
+${issue.stories.map((s, i) => `<li><a href="#${esc(s.slug)}"><span class="n">${two(i + 1)}</span><span>${inline(s.headline)}</span></a></li>`).join('\n')}
 <li><a href="#move"><span class="n">♘${VS}</span><span>Move to remember</span></a></li>
 <li><a href="#horizon"><span class="n">→</span><span>On the horizon</span></a></li></ol></nav>`;
 
@@ -209,7 +215,7 @@ ${issue.stories.map((s, i) => `<li><a href="#${esc(s.slug)}"><span class="n">${t
       <p class="kicker"><span class="no glyph" aria-hidden="true">♘${VS}</span>Move to remember</p>
       <h2 id="move-h">${inline(m.title)}</h2>
       ${paras(m.text)}
-      <p class="links"><a class="watch" href="${esc(m.url)}">See the position<span aria-hidden="true"> →</span></a>${mStory ? `<span class="from">From <a href="#${esc(mStory.slug)}">${esc(mStory.tournament)}</a></span>` : ''}</p>
+      <p class="links"><a class="watch" href="${esc(m.url)}">See the position<span aria-hidden="true"> →</span></a>${mStory ? `<span class="from">From <a href="#${esc(mStory.slug)}" title="${esc(mStory.tournament)}">${esc(shortName(mStory.tournament))}</a></span>` : ''}</p>
     </div>
   </div>
 </section>
@@ -243,20 +249,38 @@ export function renderEmail(issue, cfg) {
 }
 
 // ---------------------------------------------------------------- Home, archive, feed
-// The home page shows the latest Move to remember; before there is one, the opening position.
+// The home hero shows something real from the latest issue: its Move to remember on a board when there is a FEN,
+// otherwise the lead story's standings, otherwise the move in words. Before the first issue, the opening position.
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+function heroFeature(latest) {
+  if (!latest) return `<figure class="board-fig hero-board">${boardSvg(START_FEN, { label: 'The starting position' })}
+  <figcaption>Every issue: one position worth remembering.</figcaption></figure>`;
+  const href = issuePath(latest), m = latest.move;
+  if (m.fen) return `<figure class="board-fig hero-board">${boardSvg(m.fen, { label: m.title })}
+  <figcaption><span class="tm tm-${parseFen(m.fen).turn}" aria-hidden="true"></span>From No. ${pad(latest.number)}: <a href="${href}#move">${inline(m.title)}</a></figcaption></figure>`;
+  const lead = latest.stories.find((s) => s.standings?.length);
+  if (lead) return `<aside class="hero-card" aria-labelledby="hc-h">
+  <p class="kicker"><span class="kicker-t" title="${esc(lead.tournament)}">Standings · from No. ${pad(latest.number)}</span></p>
+  <h2 id="hc-h"><a href="${href}#${esc(lead.slug)}">${inline(lead.headline)}</a></h2>
+  ${standingsTable({ ...lead, standings: lead.standings.slice(0, 6) })}
+  <p class="links"><a class="watch" href="${href}#${esc(lead.slug)}">Read the story<span aria-hidden="true"> →</span></a></p></aside>`;
+  return `<aside class="hero-card move-card" aria-labelledby="hc-h">
+  <p class="kicker"><span class="no glyph" aria-hidden="true">♘${VS}</span>Move to remember</p>
+  <h2 id="hc-h"><a href="${href}#move">${inline(m.title)}</a></h2>
+  ${paras(m.text)}
+  <p class="links"><a class="watch" href="${href}#move">Read it in No. ${pad(latest.number)}<span aria-hidden="true"> →</span></a></p></aside>`;
+}
 
 export function renderIndex(issues, cfg) {
   const latest = issues[0];
-  const showMove = latest?.move?.fen;
-  const heroBoard = `<figure class="board-fig hero-board">${boardSvg(showMove ? latest.move.fen : START_FEN, { label: showMove ? latest.move.title : 'The starting position' })}
-  <figcaption>${showMove ? `<span class="tm tm-${parseFen(latest.move.fen).turn}" aria-hidden="true"></span>From No. ${pad(latest.number)}: <a href="${issuePath(latest)}#move">${inline(latest.move.title)}</a>` : 'Every issue: one position worth remembering.'}</figcaption></figure>`;
+  const heroBoard = heroFeature(latest);
 
   const latestBlock = latest ? `<section class="latest" aria-labelledby="latest-h">
   <p class="section-label">Latest issue <span>No. ${pad(latest.number)} · ${fmtDate(latest.date)} · ${readMinutes(latest)} min read</span></p>
   <h2 id="latest-h"><a href="${issuePath(latest)}">${inline(latest.subject)}</a></h2>
   <p class="standfirst">${inline(latest.preheader)}</p>
-  <ol class="toc">${latest.stories.map((s, i) => `<li><a href="${issuePath(latest)}#${esc(s.slug)}"><span class="no ${i % 2 ? 'light' : 'dark'}" aria-hidden="true">${two(i + 1)}</span><span class="toc-t"><span class="toc-k">${esc(s.tournament)}</span><span class="toc-h">${inline(s.headline)}</span></span></a></li>`).join('')}</ol>
+  <ol class="toc">${latest.stories.map((s, i) => `<li><a href="${issuePath(latest)}#${esc(s.slug)}"><span class="no ${i % 2 ? 'light' : 'dark'}" aria-hidden="true">${two(i + 1)}</span><span class="toc-t"><span class="toc-h" title="${esc(s.tournament)}">${inline(s.headline)}</span></span></a></li>`).join('')}</ol>
   <p class="links"><a class="watch button" href="${issuePath(latest)}">Read No. ${pad(latest.number)}<span aria-hidden="true"> →</span></a>${issues.length > 1 ? `<a href="archive.html">All issues</a>` : ''}</p>
 </section>` : `<section class="latest" aria-labelledby="latest-h"><p class="section-label">Issue No. 001</p><h2 id="latest-h">The first issue is in the works.</h2>
   <p class="standfirst">It will cover the fortnight's elite tournaments, starting with the World Championship in Geneva. Meanwhile, read <a href="about.html">how PatzerNews is made</a>.</p></section>`;
