@@ -1,0 +1,8 @@
+node_modules/
+site/
+out/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+agentic-ide-lecture.pdf

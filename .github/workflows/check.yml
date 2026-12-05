@@ -1,0 +1,19 @@
+name: Check issue
+# Runs on every pull request: the code gate in front of the human gate.
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Validate and link-check every issue
+        run: |
+          shopt -s nullglob
+          for f in issues/[0-9][0-9][0-9].json; do
+            node scripts/validate.mjs "$f"
+            node scripts/check-links.mjs "$f"
+          done
+      - run: npm run build

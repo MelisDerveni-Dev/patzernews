@@ -1,0 +1,16 @@
+{
+  "name": "patzernews",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PatzerNews: a biweekly chess tournament newsletter written by agents, checked by code, approved by a human.",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "collect": "node scripts/collect.mjs",
+    "validate": "node scripts/validate.mjs",
+    "links": "node scripts/check-links.mjs",
+    "build": "node scripts/build.mjs",
+    "email": "node scripts/email.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

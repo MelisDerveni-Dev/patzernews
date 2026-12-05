@@ -1,0 +1,53 @@
+{
+  "number": 0,
+  "date": "2026-11-23",
+  "practice": true,
+  "subject": "SAMPLE: Varga takes Riverside on tiebreaks",
+  "preheader": "A fictional sample issue used to test the design. None of these events happened.",
+  "intro": "This is a design sample with fictional players and events. A late swindle settled the Riverside Invitational, a teenager gatecrashed the Northport Open, and the Lakeside Rapid ended in a three-way tie. Real issues are written by the newsroom and approved before they go out.",
+  "stories": [
+    {
+      "slug": "riverside-invitational",
+      "tournament": "Riverside Invitational 2026 (fictional)",
+      "headline": "Varga wins Riverside on tiebreaks after a last-round swindle",
+      "body": "Anna Varga trailed Tomas Holm by half a point going into the final round and was worse for most of her game against Lena Ortiz. Ortiz missed a quiet king move on move 41, Varga's passed pawn ran, and the leaders finished level on 6.5 points.\n\nVarga took the title on the head-to-head tiebreak, having beaten Holm in round three. Holm drew his last game in 22 moves, a decision that will be second-guessed.",
+      "why": "Holm chose a safe draw over a fight with the title on the line. In events decided by head-to-head tiebreaks, that choice keeps backfiring.",
+      "watch_url": "https://lichess.org/broadcast",
+      "standings": [
+        { "player": "Varga, Anna", "score": 6.5 },
+        { "player": "Holm, Tomas", "score": 6.5 },
+        { "player": "Ortiz, Lena", "score": 5 },
+        { "player": "Becker, Jon", "score": 4.5 }
+      ],
+      "sources": ["https://lichess.org/broadcast"]
+    },
+    {
+      "slug": "northport-open",
+      "tournament": "Northport Open 2026 (fictional)",
+      "headline": "Fifteen-year-old Mira Sato beats three grandmasters in Northport",
+      "body": "Mira Sato, rated 2390 at the start of the event, finished shared second in the Northport Open with wins over three grandmasters. Her round-seven win came from a slow Italian where she outplayed a much stronger opponent in a rook endgame.\n\nThe result earns her a second grandmaster norm and pushes her live rating past 2450 for the first time.",
+      "why": "One more norm and the rating threshold make Sato a grandmaster. On this form, that could happen before her sixteenth birthday.",
+      "watch_url": "https://lichess.org/broadcast",
+      "sources": ["https://lichess.org/broadcast"]
+    },
+    {
+      "slug": "lakeside-rapid",
+      "tournament": "Lakeside Rapid 2026 (fictional)",
+      "headline": "Three-way tie in Lakeside as the favorite fades on the final day",
+      "body": "The Lakeside Rapid ended with three players on 7 out of 9 after the top seed lost two of his last three games. Peter Lund, Sara Nyberg and Omar Haddad split the prize money.\n\nNyberg was the only one of the three not to lose a game. She drew five times, including twice from clearly worse positions against higher-rated players.",
+      "why": "Rapid events reward players who avoid losses more than players who chase wins. Nyberg's five draws were worth as much as the leaders' wins.",
+      "watch_url": "https://lichess.org/broadcast",
+      "sources": ["https://lichess.org/broadcast"]
+    }
+  ],
+  "move": {
+    "story": "riverside-invitational",
+    "title": "Ortiz–Varga, move 41: the king move that wasn't played",
+    "text": "With rooks on the board and a passed pawn on b4, Ortiz had to bring her king one square toward the pawn before doing anything else. She checked instead, Varga's king walked out of the checks, and the pawn could no longer be stopped. Rule of thumb: against a passed pawn in a rook ending, the king comes first.",
+    "url": "https://lichess.org/broadcast"
+  },
+  "horizon": [
+    { "name": "Harbor Masters (fictional)", "start": "2026-11-28", "end": "2026-12-06", "why": "A ten-player round robin and the last classical event of the year for the top seeds.", "url": "https://lichess.org/broadcast" },
+    { "name": "Winter Blitz Cup (fictional)", "start": "2026-12-03", "end": "2026-12-04", "why": "Two days of blitz with a strong online qualifier field.", "url": "https://lichess.org/broadcast" }
+  ]
+}
