@@ -44,7 +44,8 @@
     "story": "riverside-invitational",
     "title": "Ortiz–Varga, move 41: the king move that wasn't played",
     "text": "With rooks on the board and a passed pawn on b4, Ortiz had to bring her king one square toward the pawn before doing anything else. She checked instead, Varga's king walked out of the checks, and the pawn could no longer be stopped. Rule of thumb: against a passed pawn in a rook ending, the king comes first.",
-    "url": "https://lichess.org/broadcast"
+    "url": "https://lichess.org/broadcast",
+    "fen": "1r6/5p2/5kp1/7p/1p5P/6P1/5PK1/3R4 w - - 0 41"
   },
   "horizon": [
     { "name": "Harbor Masters (fictional)", "start": "2026-11-28", "end": "2026-12-06", "why": "A ten-player round robin and the last classical event of the year for the top seeds.", "url": "https://lichess.org/broadcast" },

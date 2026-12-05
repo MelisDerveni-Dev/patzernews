@@ -1,0 +1,90 @@
+{
+  "stories": [
+    {
+      "slug": "sindarov-leads-gukesh-geneva",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "angle": "Challenger Sindarov leads defending champion Gukesh 5.5-3.5 after nine games, built on back-to-back wins in games 5 and 6. Gukesh's risky Modern in game 9 nearly lost, which shows he has to gamble and Sindarov keeps getting the chances. Note that games 10 and onward are played before publication (game 10 on Sunday 6 December), so the writer must update the score from collected data before the issue ships.",
+      "pool_id": "qfkdt8mn",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+        "https://en.chessbase.com/post/world-championship-2026-9",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-9",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-9-roller-coaster-game-ends-in-a-draw/",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6",
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d",
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5"
+      ]
+    },
+    {
+      "slug": "abdusattorov-repeats-london-classic",
+      "tournament": "16th XTX Markets London Chess Classic 2026",
+      "angle": "Abdusattorov won the Masters for the second straight year, unbeaten on 7/9, overtaking Aronian, who had led after round five. In the same event Carissa Yip scored her third and final GM norm in the Challengers, so one story covers both sections.",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/london-chess-classic-abdusattorov-yip-svane",
+        "https://www.chess.com/news/view/2026-london-chess-classic-rounds-2-5",
+        "https://en.chessbase.com/post/london-chess-classic-2026-3",
+        "https://theweekinchess.com/chessnews/events/16th-xtx-markets-london-chess-classic-2026"
+      ]
+    },
+    {
+      "slug": "maghsoodloo-wins-freestyle-qualifier",
+      "tournament": "FIDE Freestyle Chess World Championship 2027 - Qualifier KO 1",
+      "angle": "Maghsoodloo won the knockout to take a 2027 Freestyle World Championship spot in Weissenhaus. He beat Praggnanandhaa, Bok and Sevian on the way and won both final games against Sevian. The story matters because it marks the start of the qualification path, and the next qualifier stage begins on 11 December.",
+      "pool_id": "gLfdyESl",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-freestyle-chess-world-championship-2027-qualifier-ko-1/gLfdyESl",
+        "https://lichess.org/broadcast/fide-freestyle-chess-world-championship-2027-qualifier-ko-1/finals/qKW2r3vD/kGMIqVrw",
+        "https://www.fide.com/road-to-weissenhaus-2027-final-qualification-path-confirmed/"
+      ]
+    },
+    {
+      "slug": "vaz-youngest-world-junior-champion",
+      "tournament": "FIDE World Junior Chess Championship 2026 | Open",
+      "angle": "Fifteen-year-old Ethan Vaz became the youngest World Junior Champion ever, breaking a 38-year-old record, and Savitha Shri took the girls' title for an Indian sweep. This is a news-only story because the standings fetch failed (lichess 429). Every number must come from the chess.com report, and the story should not include a standings table.",
+      "pool_id": "wYvYFVtt",
+      "evidence_urls": [
+        "https://www.chess.com/news/view/vaz-savitha-shri-win-world-junior-championship-2026",
+        "https://lichess.org/broadcast/fide-world-junior-chess-championship-2026-open/wYvYFVtt"
+      ]
+    }
+  ],
+  "move": {
+    "story": "sindarov-leads-gukesh-geneva",
+    "game_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d",
+    "white": "Gukesh D",
+    "black": "Sindarov, Javokhir",
+    "why_this_game": "Game 6 was won by an idea, not a blunder. With Black in a Hyperaccelerated Dragon, Sindarov gave up the exchange on move 13 for activity and attack. He then turned down a draw by repetition and won in 25 moves. A club player can learn a clear lesson from it: material can be traded for initiative against a king, and a player who is better should keep pressing. Game 5 was the other option, but it turned on Gukesh's endgame error (an offered queen trade), so it is less instructive."
+  },
+  "horizon": [
+    {
+      "name": "European Blitz Chess Championship 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "url": "https://erbcc2026.com/",
+      "why": "A 13-round 3+2 continental title decided in a single day in Portimao, right after the Rapid."
+    },
+    {
+      "name": "European Fischer Random (Chess960) Championship 2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "url": "https://erbcc2026.com/",
+      "why": "A European title in Chess960, nine rounds at 10+5, where opening preparation counts for nothing."
+    },
+    {
+      "name": "Freestyle Friday knockout stage (FIDE Freestyle World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "url": "https://www.fide.com/road-to-weissenhaus-2027-final-qualification-path-confirmed/",
+      "why": "The winner in each of the Open and Women's fields gets a spot at the 2027 Freestyle World Championship in Weissenhaus."
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "url": "https://sunwaychessfestival.com/",
+      "why": "A strong pre-Christmas open on the FIDE Circuit, led by GMs Moussard and Lagarde."
+    }
+  ],
+  "issue_angle": "Sindarov is two points clear of Gukesh with the crown in sight, while Abdusattorov repeats in London and a 15-year-old rewrites the World Junior record book."
+}

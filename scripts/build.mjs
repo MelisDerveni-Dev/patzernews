@@ -1,6 +1,6 @@
 // Builds the static site into site/. Refuses to build if any issue fails the shape/voice checks.
 // Usage: node scripts/build.mjs
-import { readFile, writeFile, readdir, mkdir, rm, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, rm, copyFile, cp } from 'node:fs/promises';
 import { validateIssue } from '../src/validate.mjs';
 import { renderIssue, renderIndex, renderArchive, renderFeed, page, issuePath, esc } from '../src/render.mjs';
 
@@ -40,8 +40,10 @@ for (const name of ['about', 'privacy']) {
 }
 // The 404 page is served at any depth, so it uses absolute links.
 const abs = { ...cfg, base: `${cfg.site_url}/` };
-await writeFile('site/404.html', page(abs, { title: `Not found · ${cfg.title}`, description: 'Not found', body: `<h1>That square is empty.</h1><p><a href="${esc(cfg.site_url)}/">Back to the latest issue</a></p>` }));
+await writeFile('site/404.html', page(abs, { title: `Not found · ${cfg.title}`, description: 'Not found', body: `<article class="prose notfound"><h1>That square is empty.</h1><p class="lede">The page you asked for is not on the board.</p><p><a href="${esc(cfg.site_url)}/">Back to the latest issue</a></p></article>` }));
 await copyFile('pages/style.css', 'site/style.css');
+// Self-hosted OFL fonts (with their licence files): no third-party requests from the site.
+await cp('pages/fonts', 'site/fonts', { recursive: true });
 if (cfg.domain) await writeFile('site/CNAME', `${cfg.domain}\n`);
 await writeFile('site/.nojekyll', '');
 console.log(`built site/ with ${issues.length} issue(s)`);

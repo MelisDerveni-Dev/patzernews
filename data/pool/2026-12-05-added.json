@@ -1,0 +1,161 @@
+{
+  "collected_at": "2026-12-05T15:22:19.000Z",
+  "tournaments": [
+    {
+      "id": "wCiCBmw1",
+      "name": "London Chess Classic 2026: Masters",
+      "status": "added",
+      "tier": 5,
+      "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/wCiCBmw1",
+      "start": "2026-11-25",
+      "end": "2026-12-04",
+      "format": "10 player Round-Robin",
+      "timeControl": "standard",
+      "location": "London",
+      "players": "Abdusattorov, Aronian, Nihal, Maroroa Jones",
+      "website": "https://www.londonchessclassic.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/wCiCBmw1.pgn",
+      "standings": [
+        {
+          "player": "Abdusattorov, Nodirbek",
+          "score": 7,
+          "games": 9
+        },
+        {
+          "player": "Samunenkov, Ihor",
+          "score": 6,
+          "games": 9
+        },
+        {
+          "player": "Aronian, Levon",
+          "score": 5.5,
+          "games": 9
+        },
+        {
+          "player": "Nihal Sarin",
+          "score": 5,
+          "games": 9
+        },
+        {
+          "player": "McShane, Luke J",
+          "score": 4.5,
+          "games": 9
+        },
+        {
+          "player": "Woodward, Andy",
+          "score": 4.5,
+          "games": 9
+        },
+        {
+          "player": "Adams, Michael",
+          "score": 4,
+          "games": 9
+        },
+        {
+          "player": "Royal, Shreyas",
+          "score": 3.5,
+          "games": 9
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "5.3",
+          "white": "Samunenkov, Ihor",
+          "black": "Ivanchuk, Vasyl",
+          "result": "1-0",
+          "opening": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-5/SLS3hf5p/Cnz6g5hE"
+        },
+        {
+          "round": "5.4",
+          "white": "Woodward, Andy",
+          "black": "Adams, Michael",
+          "result": "0-1",
+          "opening": "Queen's Gambit Declined: Harrwitz Attack",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-5/SLS3hf5p/HX5ZDNdn"
+        },
+        {
+          "round": "5.5",
+          "white": "McShane, Luke J",
+          "black": "Royal, Shreyas",
+          "result": "0-1",
+          "opening": "Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-5/SLS3hf5p/xvibXqqM"
+        },
+        {
+          "round": "6.1",
+          "white": "Nihal Sarin",
+          "black": "Royal, Shreyas",
+          "result": "1-0",
+          "opening": "Sicilian Defense: Taimanov Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-6/na19cidE/4ytFrOEl"
+        },
+        {
+          "round": "6.4",
+          "white": "Maroroa Jones, Gawain C B",
+          "black": "Samunenkov, Ihor",
+          "result": "0-1",
+          "opening": "Réti Opening: Anglo-Slav Variation, Gurevich System",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-6/na19cidE/PGil4bgg"
+        },
+        {
+          "round": "6.5",
+          "white": "Abdusattorov, Nodirbek",
+          "black": "Aronian, Levon",
+          "result": "1-0",
+          "opening": "Italian Game: Two Knights Defense, Polerio Defense, Bishop Check Line",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-6/na19cidE/YEuPjlzX"
+        },
+        {
+          "round": "7.3",
+          "white": "Woodward, Andy",
+          "black": "Maroroa Jones, Gawain C B",
+          "result": "1-0",
+          "opening": "Pirc Defense",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-7/rMCJtqVG/SAP564DA"
+        },
+        {
+          "round": "7.4",
+          "white": "McShane, Luke J",
+          "black": "Ivanchuk, Vasyl",
+          "result": "1-0",
+          "opening": "Ruy Lopez: Morphy Defense",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-7/rMCJtqVG/n2r4dBbt"
+        },
+        {
+          "round": "8.2",
+          "white": "Ivanchuk, Vasyl",
+          "black": "Royal, Shreyas",
+          "result": "0-1",
+          "opening": "Bird Opening: Dutch Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-8/SlKGWc40/UmR68inW"
+        },
+        {
+          "round": "8.3",
+          "white": "Maroroa Jones, Gawain C B",
+          "black": "McShane, Luke J",
+          "result": "0-1",
+          "opening": "English Opening: Anglo-Indian Defense, King's Indian Formation, Double Fianchetto",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-8/SlKGWc40/Y04O0seK"
+        },
+        {
+          "round": "8.4",
+          "white": "Abdusattorov, Nodirbek",
+          "black": "Woodward, Andy",
+          "result": "1-0",
+          "opening": "Bogo-Indian Defense: Retreat Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-8/SlKGWc40/nXi5rvIz"
+        },
+        {
+          "round": "9.3",
+          "white": "McShane, Luke J",
+          "black": "Abdusattorov, Nodirbek",
+          "result": "0-1",
+          "opening": "Philidor Defense: Lion Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-9/t7zUbgH6/nWXOa50W"
+        }
+      ]
+    }
+  ],
+  "news": []
+}

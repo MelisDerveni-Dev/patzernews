@@ -5,6 +5,15 @@ const wordCount = (s) => (typeof s === 'string' ? s.trim().split(/\s+/).filter(B
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
 const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 const isHttps = (v) => typeof v === 'string' && /^https:\/\/[^\s]+$/.test(v);
+// Optional diagram position: placement, then optionally side to move and the remaining FEN fields.
+const isFen = (v) => {
+  if (typeof v !== 'string') return false;
+  const [place, turn, ...rest] = v.trim().split(/\s+/);
+  const ranks = (place || '').split('/');
+  if (ranks.length !== 8 || (turn !== undefined && !/^[wb]$/.test(turn)) || rest.length > 4) return false;
+  if (!ranks.every((r) => /^[pnbrqkPNBRQK1-8]+$/.test(r) && [...r].reduce((n, c) => n + (/\d/.test(c) ? +c : 1), 0) === 8)) return false;
+  return (place.match(/K/g) || []).length === 1 && (place.match(/k/g) || []).length === 1;
+};
 
 // ---------------------------------------------------------------- Shape
 export function validateShape(issue) {
@@ -60,6 +69,7 @@ export function validateShape(issue) {
     chars('move.title', m.title, 5, 80);
     wordsIn('move.text', m.text, 20, 80);
     url('move.url', m.url);
+    if (m.fen !== undefined) need(isFen(m.fen), 'move.fen: must be a valid FEN (8 ranks of 8 squares, one king each, w or b to move)');
   }
 
   const hz = Array.isArray(issue.horizon) ? issue.horizon : [];

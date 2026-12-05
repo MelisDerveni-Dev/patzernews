@@ -155,3 +155,26 @@ test('validateIssue combines every check', () => {
   const errs = validateIssue(i, { opened: allUrls(i) });
   assert.ok(errs.length >= 2);
 });
+
+// ---------- Optional FEN on the move ----------
+test('move.fen is optional: an issue without it still passes', () => {
+  const issue = goodIssue();
+  assert.equal(issue.move.fen, undefined);
+  assert.deepEqual(validateShape(issue), []);
+});
+
+test('a valid move.fen passes, full or placement only', () => {
+  for (const fen of ['1r6/5p2/5kp1/7p/1p5P/6P1/5PK1/3R4 w - - 0 41', 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', '8/8/8/4k3/8/8/8/4K3 b']) {
+    const issue = goodIssue();
+    issue.move.fen = fen;
+    assert.deepEqual(validateShape(issue), [], fen);
+  }
+});
+
+test('a malformed move.fen is caught', () => {
+  for (const fen of ['', 'hello', '8/8/8/8/8/8/8/8 w', '9/8/8/4k3/8/8/8/4K3 w', '8/8/8/4k3/8/8/8/4K3 x', '8/8/8/4k3/8/8/8/4KK2 w', 42]) {
+    const issue = goodIssue();
+    issue.move.fen = fen;
+    assert.ok(validateShape(issue).some((e) => e.startsWith('move.fen')), String(fen));
+  }
+});

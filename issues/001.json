@@ -1,0 +1,134 @@
+{
+  "number": 1,
+  "date": "2026-12-05",
+  "practice": true,
+  "subject": "Sindarov leads Gukesh 5.5-3.5; Abdusattorov repeats in London",
+  "preheader": "Plus Maghsoodloo's Freestyle spot, a 15-year-old World Junior champion and the move of the match.",
+  "intro": "Javokhir Sindarov is 2 points from the world title after game 9 in Geneva, and Gukesh has 5 games to turn it around. In London, Nodirbek Abdusattorov kept his Classic crown and Carissa Yip completed her GM norms. Parham Maghsoodloo booked a Freestyle World Championship spot, and a 15-year-old broke a 38-year World Junior record.",
+  "stories": [
+    {
+      "slug": "sindarov-leads-gukesh-geneva",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "headline": "Sindarov leads Gukesh by two after game 9 in Geneva",
+      "body": "Javokhir Sindarov leads defending champion Gukesh D 5.5-3.5 after game 9 of their 14-game match in Geneva. The first player to 7.5 points takes the title, so Sindarov needs 2 points from the last 5 games. Gukesh needs 4 to win outright, or 3.5 to force rapid tiebreaks on December 12.\n\nSindarov built the lead with back-to-back wins in games 5 and 6; every other game was drawn. In game 9 Gukesh answered 1.e4 with 1...g6, the first Modern in a world championship match. It nearly backfired. After the rooks came off, Sindarov had a winning position, but 32.e5 let Gukesh escape with a 41-move draw.\n\nGame 10 is on Sunday, with Gukesh as White.",
+      "why": "Only four times has a player come back from 2 points down to win the title, most recently Fischer in 1972. Gukesh must outscore Sindarov by 2 in 5 games, and game 9 showed that his risks cut both ways.",
+      "watch_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+      "standings": [
+        {
+          "player": "Sindarov, Javokhir",
+          "score": 5.5
+        },
+        {
+          "player": "Gukesh D",
+          "score": 3.5
+        }
+      ],
+      "sources": [
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-9",
+        "https://en.chessbase.com/post/world-championship-2026-9",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6"
+      ]
+    },
+    {
+      "slug": "abdusattorov-repeats-london-classic",
+      "tournament": "16th XTX Markets London Chess Classic 2026",
+      "headline": "Abdusattorov keeps his London title; Yip clinches her final GM norm",
+      "body": "Nodirbek Abdusattorov won the London Chess Classic Masters for the second year running, unbeaten on 7/9 and a full point clear. He started shakily and was close to lost against Michael Adams in round 2. Levon Aronian led on 4/5 after round 5, but Abdusattorov beat him in a 66-move rook endgame in round 6, then won his last two games. Ihor Samunenkov, a 17-year-old Ukrainian rated 2610, started with 0.5/2, won four in a row and finished second on 6.\n\nIn the Challengers, IM Carissa Yip clinched her third and final GM norm a round early by beating a GM. Top seed Rasmus Svane then beat her in the last round. Both finished on 6.5/9, but Svane placed ahead and earns an invitation to next year's Masters.",
+      "why": "Abdusattorov is now a two-time London champion. Yip needs 2500 for the GM title and was 2483 after round 8. If her norms all count, the title brings the $100,000 Cairns Chess Queens Award for American women GMs; one earlier norm is in doubt.",
+      "watch_url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/wCiCBmw1",
+      "standings": [
+        {
+          "player": "Abdusattorov, Nodirbek",
+          "score": 7
+        },
+        {
+          "player": "Samunenkov, Ihor",
+          "score": 6
+        },
+        {
+          "player": "Aronian, Levon",
+          "score": 5.5
+        },
+        {
+          "player": "Nihal Sarin",
+          "score": 5
+        },
+        {
+          "player": "McShane, Luke J",
+          "score": 4.5
+        },
+        {
+          "player": "Woodward, Andy",
+          "score": 4.5
+        }
+      ],
+      "sources": [
+        "https://www.chess.com/news/view/london-chess-classic-abdusattorov-yip-svane",
+        "https://theweekinchess.com/chessnews/events/16th-xtx-markets-london-chess-classic-2026",
+        "https://www.chess.com/news/view/2026-london-chess-classic-rounds-2-5"
+      ]
+    },
+    {
+      "slug": "maghsoodloo-wins-freestyle-qualifier",
+      "tournament": "FIDE Freestyle Chess World Championship 2027 - Qualifier KO 1",
+      "headline": "Maghsoodloo wins first Freestyle qualifier and a World Championship spot",
+      "body": "Parham Maghsoodloo won the first online qualifier for the 2027 FIDE Freestyle Chess World Championship, a knockout played on December 2-3. He beat Praggnanandhaa 2-1, Benjamin Bok 2-0 and Samuel Sevian 2-0 in the final, scoring 6/7 without a loss.\n\nThe prize is one of 8 places in the Open at Weissenhaus in northern Germany, February 12-14, 2027. In the Women's qualifier, Alexandra Kosteniuk took her spot despite having to play from the airport.",
+      "why": "Maghsoodloo knocked out Praggnanandhaa and never lost, while Sevian failed to win a game in the final. Only 2 Open places remain.",
+      "watch_url": "https://lichess.org/broadcast/fide-freestyle-chess-world-championship-2027-qualifier-ko-1/gLfdyESl",
+      "sources": [
+        "https://www.freestyle-chess.com/",
+        "https://www.fide.com/road-to-weissenhaus-2027-final-qualification-path-confirmed/"
+      ]
+    },
+    {
+      "slug": "vaz-youngest-world-junior-champion",
+      "tournament": "FIDE World Junior Chess Championship 2026 | Open",
+      "headline": "Ethan Vaz, 15, becomes the youngest World Junior champion",
+      "body": "Ethan Vaz of India won the World Junior Championship in Caracas with 9/11, clear first, at 15 years, 2 months and 24 days. That breaks the record Joel Lautier set in 1988, when the Frenchman won at 15 years, 5 months. Vaz, who completed his GM norms this summer, started as third seed at 2511.\n\nA round 10 loss to Paraguayan IM Juan Sebastian Melian let top seed Khagan Ahmad of Azerbaijan, also 15, draw level. Vaz then won a rook endgame with Black in the last round while Ahmad only drew. Ahmad and Indian GM Prraneeth Vuppala shared second on 8.5.\n\nIn the girls' section, Savitha Shri B completed an Indian sweep: 9.5/11, unbeaten, a point clear.",
+      "why": "India now has back-to-back Open champions, after Pranav Venkatesh in 2025. The record came in a shrunken event, though: 103 players, the smallest field since 2003, after FIDE withdrew hosting from Peru over unmet contract obligations.",
+      "watch_url": "https://lichess.org/broadcast/fide-world-junior-chess-championship-2026-open/wYvYFVtt",
+      "sources": [
+        "https://www.chess.com/news/view/vaz-savitha-shri-win-world-junior-championship-2026",
+        "https://www.fide.com/?p=52096",
+        "https://en.chessbase.com/post/world-junior-championship-2026-final-report"
+      ]
+    }
+  ],
+  "move": {
+    "story": "sindarov-leads-gukesh-geneva",
+    "title": "Game 6: Sindarov's 13...Rxf3 exchange sacrifice",
+    "text": "Gukesh-Sindarov, game 6, move 13. Gukesh had castled long. Sindarov thought for 13 minutes, then gave a rook for the f3 knight. After 14.Qxf3 d4 the pawn hit the c3 knight and the e3 bishop at once. The idea: against a king castled long, give up the exchange to remove a defending knight, and your central pawn break can fork two pieces. Sindarov later declined a repetition with 19...Na5, and Gukesh resigned on move 25.",
+    "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d"
+  },
+  "horizon": [
+    {
+      "name": "European Blitz Chess Championship 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "why": "A 13-round 3+2 continental title decided in a single day in Portimao.",
+      "url": "https://erbcc2026.com/"
+    },
+    {
+      "name": "European Fischer Random (Chess960) Championship 2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "why": "A European Chess960 title, nine rounds at 10+5 in Portimao, the day after the Blitz.",
+      "url": "https://erbcc2026.com/"
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "why": "The Open and Women's winners each get a spot at the 2027 Freestyle World Championship in Weissenhaus.",
+      "url": "https://www.fide.com/road-to-weissenhaus-2027-final-qualification-path-confirmed/"
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "why": "A pre-Christmas open. Top seeds are GMs Moussard and Lagarde.",
+      "url": "https://sunwaychessfestival.com/"
+    }
+  ]
+}

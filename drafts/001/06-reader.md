@@ -1,0 +1,17 @@
+# Reader report: PatzerNews 001 (1600 club player, four minutes, hasn't seen the sources)
+
+1. **`stories[0].body`**: "Game 10 is on Sunday 6 December, with Gukesh as White." The issue is dated 7 December, so game 10 has already been played by the time I read this. I immediately wondered whether I'd missed a result or was reading an old email. This was the one sentence that made me doubt the whole issue. (I had to read "Gukesh needs 4 to win outright, or 3.5 to force rapid tiebreaks" twice as well, but it adds up, and I liked having the 7.5 rule spelled out.)
+
+2. **`stories[0].body`**: "Sindarov missed wins around moves 23-25, then 32.e5 let Black back in". Without a board, move numbers mean nothing to me, and I'm left asking what the missed win actually was. Also, "the first Modern with Black in a world championship match" tells me something I already know: 1...g6 against 1.e4 is always Black, so "with Black" is padding.
+
+3. **`move.text`**: "The idea: give up the exchange to remove a key defender and open a line to the king." This explains something every 1600 player already knows. The fork with 14...d4 on the c3 knight and e3 bishop, plus the opened g7 diagonal, already makes the point. I also read "won in 25 moves" twice. Does the game end on move 25, or 25 moves after 19...Na5? Even so, yes, I would click the Move to remember. An exchange sac against a king castled long in a world championship game is exactly what I'd set up on my board.
+
+4. **`stories[*].watch_url` / "Replay the games"**: I'd click it for Geneva (game 9 and game 6) and probably for Abdusattorov–Aronian, the "66-move rook endgame". I wouldn't click it for the Freestyle KO or the World Junior. Nothing in those stories names a game worth replaying.
+
+5. **Names I'd have to google**: `stories[1].body` "Ihor Samunenkov, 17" (he finished second in the London Masters and I've never heard of him, so I'd want one line on who he is), "Mateusz Bartel"; `stories[3].body` "Juan Sebastian Melian", "Khagan Ahmad", "Prraneeth Vuppala"; `horizon[3].why` "GMs Moussard and Lagarde"; `stories[1].why` "Cairns Chess Queens Award". Also "Weissenhaus" in the `stories[2].headline`, which assumes I know the venue before the body explains it.
+
+6. **`stories[2]` (Freestyle)**: this is where I stopped caring. Most of the body is the bracket ("Praggnanandhaa 2-1, Benjamin Bok 2-0 ... Fedoseev 2-0 and Ian Nepomniachtchi 1.5-0.5"), followed by a list of who has already qualified. The one interesting line gets thrown away at the end: "Alexandra Kosteniuk took her place despite having to play from the airport". Her place in what, the Women's event? And what happened at the airport? I wanted that story instead of the scores.
+
+7. **`horizon[0].why`**: "right after the Rapid". Which Rapid? The European Rapid isn't mentioned anywhere else in the issue. **`horizon[1].why`**: "where opening preparation counts for nothing" explains Chess960 to people who obviously know what it is. **`stories[3].why`**: "after FIDE moved it from Peru". I read this twice. Why was it moved? It's dropped in as if I already knew.
+
+8. **Would I forward it?** Probably yes, but only for the Geneva story and the move. The match situation is laid out clearly, and "only four times, most recently Fischer in 1972" is a good line to bring to the club. What would stop me is point 1: if a club mate saw "Game 10 is on Sunday 6 December" a day late, they'd assume the newsletter is stale and stop trusting the rest.
