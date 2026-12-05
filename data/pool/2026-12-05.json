@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-05T13:59:47.322Z",
+  "collected_at": "2026-12-05T15:11:36.818Z",
   "window_days": 16,
   "tournaments": [
     {
@@ -18,6 +18,11 @@
       "pgn_url": "https://lichess.org/api/broadcast/1V1OT8Fs.pgn",
       "standings": [
         {
+          "player": "Abdusattorov, Nodirbek",
+          "score": 2,
+          "games": 2
+        },
+        {
           "player": "Adams, Michael",
           "score": 2,
           "games": 2
@@ -28,100 +33,47 @@
           "games": 2
         },
         {
+          "player": "Aronian, Levon",
+          "score": 2,
+          "games": 2
+        },
+        {
           "player": "Balaji, Aaravamudhan",
           "score": 2,
           "games": 2
         },
         {
-          "player": "Bulmaga, Irina",
+          "player": "Banerjee, Supratit",
           "score": 2,
           "games": 2
         },
         {
-          "player": "Cancedda-Dupuis, Livio",
+          "player": "Bartel, Mateusz",
           "score": 2,
           "games": 2
         },
         {
-          "player": "Carlsen, Magnus",
-          "score": 2,
-          "games": 2
-        },
-        {
-          "player": "Cheng, Bobby",
-          "score": 2,
-          "games": 2
-        },
-        {
-          "player": "Dehtiarov, Roman",
+          "player": "Bassini, Emile",
           "score": 2,
           "games": 2
         }
       ],
       "decisive_games": [
         {
-          "round": "2.31",
-          "white": "Ismailov, Roman",
-          "black": "Aizenberg, Benny",
+          "round": "2.57",
+          "white": "Varney, Zoe",
+          "black": "Willow, Jonah B",
           "result": "0-1",
-          "opening": "Queen's Indian Defense",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/47zey9lI"
+          "opening": "French Defense: Tarrasch Variation, Morozevich Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/FVggohVi"
         },
         {
-          "round": "2.36",
-          "white": "Dehtiarov, Roman",
-          "black": "Coddington, Oliver E D",
+          "round": "2.58",
+          "white": "Mouhamad, Joachim",
+          "black": "Hughes, Anthony",
           "result": "1-0",
-          "opening": "Scandinavian Defense: Portuguese Gambit, Elbow Variation",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/lMzHSZNK"
-        },
-        {
-          "round": "2.37",
-          "white": "Bates, Hubert",
-          "black": "Zwirs, Nico",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Kupreichik Variation",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/4DiLd8tJ"
-        },
-        {
-          "round": "2.39",
-          "white": "Smith, Ryan M",
-          "black": "Pankiv, Maksym",
-          "result": "0-1",
-          "opening": "Trompowsky Attack: Classical Defense, Big Center Variation",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/DIbcQljo"
-        },
-        {
-          "round": "2.40",
-          "white": "Domin, Yan",
-          "black": "Marks, Jon",
-          "result": "1-0",
-          "opening": "King's Indian Defense: Normal Variation",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/dExJ1c0l"
-        },
-        {
-          "round": "2.41",
-          "white": "Dissanayake, Sathsara",
-          "black": "Hulka, Valentyn",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Alapin Variation, Smith-Morra Declined",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/1Pq1NiSR"
-        },
-        {
-          "round": "2.49",
-          "white": "Lee, Yuk Hei",
-          "black": "Fernandez, Daniel Howard",
-          "result": "0-1",
-          "opening": "French Defense: Winawer Variation, Advance Variation",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/K5RiItPt"
-        },
-        {
-          "round": "2.55",
-          "white": "Cancedda-Dupuis, Livio",
-          "black": "Jhooti, Sab",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Dragon Variation, Yugoslav Attack, Modern Line",
-          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/0iVcs6ng"
+          "opening": "Queen's Gambit Declined: Exchange Variation, Reshevsky Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/JhQaOd5Z"
         },
         {
           "round": "2.59",
@@ -140,6 +92,30 @@
           "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/7yUHskN2"
         },
         {
+          "round": "2.61",
+          "white": "Haydon, David L",
+          "black": "Ther, Mate",
+          "result": "1-0",
+          "opening": "Zukertort Opening: Quiet System",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/Kbg4bQqb"
+        },
+        {
+          "round": "2.62",
+          "white": "Singh, Guranshvir",
+          "black": "Banerjee, Supratit",
+          "result": "0-1",
+          "opening": "Modern Defense: Standard Defense",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/1PojwkfM"
+        },
+        {
+          "round": "2.63",
+          "white": "Grieve, Harry",
+          "black": "Rizvi, Nasir",
+          "result": "1-0",
+          "opening": "Sicilian Defense: Dragon Variation, Yugoslav Attack, Modern Line",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/yJl14QKO"
+        },
+        {
           "round": "2.64",
           "white": "Collopy, Robert",
           "black": "Balaji, Aaravamudhan",
@@ -148,12 +124,36 @@
           "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/61I9pJCX"
         },
         {
+          "round": "2.65",
+          "white": "Paterek, Michal",
+          "black": "Bolt, Graham",
+          "result": "1-0",
+          "opening": "Queen's Pawn Game: Modern Defense",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/bNk5KiND"
+        },
+        {
+          "round": "2.66",
+          "white": "Imam-Sadeque, Ali",
+          "black": "Tayar, Jonathan",
+          "result": "0-1",
+          "opening": "Trompowsky Attack: Classical Defense, Big Center Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/qNtKy4xz"
+        },
+        {
           "round": "2.67",
           "white": "Badacsonyi, Stanley",
           "black": "Doran, Chris",
           "result": "1-0",
           "opening": "King's Indian Defense: Semi-Averbakh System",
           "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/YqtxSsGj"
+        },
+        {
+          "round": "2.68",
+          "white": "Gupta, Leonardo",
+          "black": "Bowcott-Terry, Finlay",
+          "result": "0-1",
+          "opening": "Caro-Kann Defense: Endgame Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-2/kttREeYv/MPiDEz26"
         }
       ]
     },
@@ -358,288 +358,38 @@
       ]
     },
     {
-      "id": "RK4Hpyz4",
-      "name": "Kazakhstan Chess Cup 2026 — Finals | Open",
+      "id": "eP0KCftf",
+      "name": "European Rapid & Blitz Chess & Fischer Random Championships 2026 | Rapid",
       "status": "active",
       "tier": 4,
-      "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
-      "start": "2026-12-01",
-      "end": "2026-12-11",
-      "format": "12-player round-robin",
-      "timeControl": "standard",
-      "location": "Almaty, Kazakhstan",
-      "players": "Martirosyan, Esipenko, Sarana, Karthikeyan",
-      "website": "https://kazchess.kz/",
-      "pgn_url": "https://lichess.org/api/broadcast/RK4Hpyz4.pgn",
-      "standings": [
-        {
-          "player": "Martirosyan, Haik M.",
-          "score": 4,
-          "games": 5
-        },
-        {
-          "player": "Karthikeyan, Murali",
-          "score": 3,
-          "games": 4
-        },
-        {
-          "player": "Esipenko, Andrey",
-          "score": 2.5,
-          "games": 4
-        },
-        {
-          "player": "Sarana, Alexey",
-          "score": 2.5,
-          "games": 4
-        },
-        {
-          "player": "Makhnev, Denis",
-          "score": 2,
-          "games": 4
-        },
-        {
-          "player": "Sapenov, Daniyal",
-          "score": 2,
-          "games": 4
-        },
-        {
-          "player": "Nogerbek, Kazybek",
-          "score": 2,
-          "games": 5
-        },
-        {
-          "player": "Urazayev, Arystanbek",
-          "score": 2,
-          "games": 5
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "1.6",
-          "white": "Karthikeyan, Murali",
-          "black": "Sarana, Alexey",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-1/6CdyYkvi/QK4uXvpR"
-        },
-        {
-          "round": "2.1",
-          "white": "Sklokin-Bagiyan, Sergey",
-          "black": "Sarana, Alexey",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Najdorf Variation, Freak Attack",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-2/sJNJAOge/KEm7f0u1"
-        },
-        {
-          "round": "3.2",
-          "white": "Martirosyan, Haik M.",
-          "black": "Makhnev, Denis",
-          "result": "1-0",
-          "opening": "Queen's Gambit Declined: Three Knights Variation",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-3/HrjroeAi/pmmB1zPV"
-        },
-        {
-          "round": "3.4",
-          "white": "Ansat, Aldiyar",
-          "black": "Esipenko, Andrey",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-3/HrjroeAi/OxGpdTvw"
-        },
-        {
-          "round": "3.5",
-          "white": "Karthikeyan, Murali",
-          "black": "Paravyan, David",
-          "result": "1-0",
-          "opening": "Petrov's Defense: Classical Attack, Staunton Variation",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-3/HrjroeAi/hTMMborr"
-        },
-        {
-          "round": "3.6",
-          "white": "Sarana, Alexey",
-          "black": "Ohanyan, Emin",
-          "result": "1-0",
-          "opening": "Slav Defense: Quiet Variation, Schallopp Defense",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-3/HrjroeAi/D3o6sJkT"
-        },
-        {
-          "round": "4.5",
-          "white": "Makhnev, Denis",
-          "black": "Nogerbek, Kazybek",
-          "result": "1-0",
-          "opening": "Caro-Kann Defense: Panov Attack, Main Line",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-4/6nVLZf1Y/EAT2PM0x"
-        },
-        {
-          "round": "4.6",
-          "white": "Urazayev, Arystanbek",
-          "black": "Martirosyan, Haik M.",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-4/6nVLZf1Y/gK4YAqYa"
-        },
-        {
-          "round": "5.1",
-          "white": "Martirosyan, Haik M.",
-          "black": "Sklokin-Bagiyan, Sergey",
-          "result": "1-0",
-          "opening": "Caro-Kann Defense: Endgame Offer",
-          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-5/Pt7ZgwLt/AmGzfkNK"
-        }
-      ]
-    },
-    {
-      "id": "YWNPDkS6",
-      "name": "5th International President Cup Uzbekistan 2026 | Masters",
-      "status": "active",
-      "tier": 4,
-      "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
-      "start": "2026-11-28",
+      "url": "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf",
+      "start": "2026-12-05",
       "end": "2026-12-06",
-      "format": "10-player round-robin",
-      "timeControl": "standard",
-      "location": "Tashkent, Uzbekistan",
-      "players": "Aravindh, Svane F, Hakobyan, Korobov, Bacrot",
-      "website": "https://presidentcup.uz/",
-      "pgn_url": "https://lichess.org/api/broadcast/YWNPDkS6.pgn",
+      "format": "11-round Swiss",
+      "timeControl": "rapid",
+      "location": "Portimão, Portugal",
+      "website": "https://erbcc2026.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/eP0KCftf.pgn",
       "standings": [
         {
-          "player": "Svane, Frederik",
-          "score": 6.5,
-          "games": 8
+          "player": "Beerdsen, Thomas",
+          "score": 1,
+          "games": 1
         },
         {
-          "player": "Hakobyan, Aram",
-          "score": 4.5,
-          "games": 8
-        },
-        {
-          "player": "Begmuratov, Khumoyun",
-          "score": 4,
-          "games": 8
-        },
-        {
-          "player": "Vakhidov, Jakhongir",
-          "score": 4,
-          "games": 8
-        },
-        {
-          "player": "Aravindh, Chithambaram VR.",
-          "score": 3.5,
-          "games": 7
-        },
-        {
-          "player": "Suyarov, Mukhammadzokhid",
-          "score": 3.5,
-          "games": 7
-        },
-        {
-          "player": "Bacrot, Etienne",
-          "score": 3,
-          "games": 7
-        },
-        {
-          "player": "Donchenko, Alexander",
-          "score": 3,
-          "games": 7
+          "player": "Esteves, Goncalo Maria Franco V.",
+          "score": 0,
+          "games": 1
         }
       ],
       "decisive_games": [
         {
-          "round": "4.5",
-          "white": "Vakhidov, Jakhongir",
-          "black": "Aravindh, Chithambaram VR.",
+          "round": "1.49",
+          "white": "Esteves, Goncalo Maria Franco V.",
+          "black": "Beerdsen, Thomas",
           "result": "0-1",
-          "opening": "King's Indian Defense: Orthodox Variation",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-4/rS4axQgq/tmzMWMBM"
-        },
-        {
-          "round": "5.1",
-          "white": "Aravindh, Chithambaram VR.",
-          "black": "Begmuratov, Khumoyun",
-          "result": "0-1",
-          "opening": "Queen's Pawn Game: London System",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-5/EmF2C26j/U0AkYaMl"
-        },
-        {
-          "round": "5.3",
-          "white": "Svane, Frederik",
-          "black": "Suyarov, Mukhammadzokhid",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-5/EmF2C26j/P0QLC0Dq"
-        },
-        {
-          "round": "5.5",
-          "white": "Hakobyan, Aram",
-          "black": "Bacrot, Etienne",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Najdorf Variation, English Attack, Anti-English",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-5/EmF2C26j/lcVI92DZ"
-        },
-        {
-          "round": "6.2",
-          "white": "Abdisalimov, Abdimalik",
-          "black": "Hakobyan, Aram",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Closed",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-6/hjJUkg04/avrFgDqv"
-        },
-        {
-          "round": "6.4",
-          "white": "Vakhidov, Jakhongir",
-          "black": "Svane, Frederik",
-          "result": "1-0",
-          "opening": "Catalan Opening: Closed",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-6/hjJUkg04/fb4TPtOL"
-        },
-        {
-          "round": "6.5",
-          "white": "Aravindh, Chithambaram VR.",
-          "black": "Korobov, Anton",
-          "result": "1-0",
-          "opening": "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-6/hjJUkg04/mB85kfOj"
-        },
-        {
-          "round": "7.1",
-          "white": "Korobov, Anton",
-          "black": "Begmuratov, Khumoyun",
-          "result": "1-0",
-          "opening": "Queen's Pawn Game: Colle System",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/0fFJJDI1"
-        },
-        {
-          "round": "7.2",
-          "white": "Svane, Frederik",
-          "black": "Aravindh, Chithambaram VR.",
-          "result": "1-0",
-          "opening": "Queen's Indian Defense: Kasparov-Petrosian Variation, Andersson Variation",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/fs5XCOs9"
-        },
-        {
-          "round": "7.3",
-          "white": "Donchenko, Alexander",
-          "black": "Vakhidov, Jakhongir",
-          "result": "1-0",
-          "opening": "Indian Defense: Accelerated London System",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/PzaueMb9"
-        },
-        {
-          "round": "7.5",
-          "white": "Bacrot, Etienne",
-          "black": "Abdisalimov, Abdimalik",
-          "result": "1-0",
-          "opening": "French Defense: Rubinstein Variation, Kasparov Attack",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/MstG4ejK"
-        },
-        {
-          "round": "8.5",
-          "white": "Korobov, Anton",
-          "black": "Svane, Frederik",
-          "result": "0-1",
-          "opening": "Nimzo-Indian Defense: Leningrad Variation",
-          "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-8/urVYvzTV/YmQJ5esi"
+          "opening": "Zukertort Opening: Black Mustang Defense",
+          "url": "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/round-1/wNx9RWY6/hFhe4uW2"
         }
       ]
     },
@@ -798,20 +548,173 @@
       ]
     },
     {
-      "id": "eP0KCftf",
-      "name": "European Rapid & Blitz Chess & Fischer Random Championships 2026 | Rapid",
+      "id": "8EBq3D5o",
+      "name": "Kazakhstan Chess Cup 2026 — Finals | Women",
       "status": "active",
       "tier": 4,
-      "url": "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf",
-      "start": "2026-12-05",
+      "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/8EBq3D5o",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "format": "12-player round-robin",
+      "timeControl": "standard",
+      "location": "Almaty, Kazakhstan",
+      "website": "https://kazchess.kz/",
+      "pgn_url": "https://lichess.org/api/broadcast/8EBq3D5o.pgn",
+      "standings": [
+        {
+          "player": "Bivol, Alina",
+          "score": 4,
+          "games": 5
+        },
+        {
+          "player": "Mungunzul, Bat-Erdene",
+          "score": 4,
+          "games": 5
+        },
+        {
+          "player": "Zhurova, Anna",
+          "score": 3,
+          "games": 4
+        },
+        {
+          "player": "Kurmangaliyeva, Liya",
+          "score": 3,
+          "games": 5
+        },
+        {
+          "player": "Altynbek, Aiaru",
+          "score": 2.5,
+          "games": 5
+        },
+        {
+          "player": "Kamarova, Zhanbota",
+          "score": 2.5,
+          "games": 5
+        },
+        {
+          "player": "Mkrtchyan, Mariam",
+          "score": 2.5,
+          "games": 5
+        },
+        {
+          "player": "Serikbay, Assel",
+          "score": 2.5,
+          "games": 5
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "3.3",
+          "white": "Serikbay, Assel",
+          "black": "Kurmangaliyeva, Liya",
+          "result": "0-1",
+          "opening": "Queen's Gambit Declined: Barmen Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-3/mTC4uHgt/HDSZauHc"
+        },
+        {
+          "round": "3.6",
+          "white": "Kaldarova, Ayaulym",
+          "black": "Balabayeva, Xeniya",
+          "result": "1-0",
+          "opening": "Catalan Opening: Closed",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-3/mTC4uHgt/rU6NXEWj"
+        },
+        {
+          "round": "4.1",
+          "white": "Mkrtchyan, Mariam",
+          "black": "Balabayeva, Xeniya",
+          "result": "1-0",
+          "opening": "Queen's Gambit Declined: Three Knights Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h/5RbEJbxk"
+        },
+        {
+          "round": "4.2",
+          "white": "Zhurova, Anna",
+          "black": "Kaldarova, Ayaulym",
+          "result": "1-0",
+          "opening": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h/zpIQutoF"
+        },
+        {
+          "round": "4.3",
+          "white": "Kamarova, Zhanbota",
+          "black": "Bivol, Alina",
+          "result": "0-1",
+          "opening": "Queen's Pawn Game: London System, with e6",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h/flGVeaEJ"
+        },
+        {
+          "round": "4.5",
+          "white": "Altynbek, Aiaru",
+          "black": "Serikbay, Assel",
+          "result": "0-1",
+          "opening": "Queen's Gambit Declined: Neo-Orthodox Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h/Lr89LEIc"
+        },
+        {
+          "round": "4.6",
+          "white": "Mungunzul, Bat-Erdene",
+          "black": "Abdinova, Narmin",
+          "result": "1-0",
+          "opening": "Bogo-Indian Defense: Wade-Smyslov Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h/hhOiXARf"
+        },
+        {
+          "round": "5.1",
+          "white": "Abdinova, Narmin",
+          "black": "Mkrtchyan, Mariam",
+          "result": "0-1",
+          "opening": "English Opening: Agincourt Defense",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-5/xmY9YdSH/Y0yrFNT2"
+        },
+        {
+          "round": "5.2",
+          "white": "Serikbay, Assel",
+          "black": "Mungunzul, Bat-Erdene",
+          "result": "0-1",
+          "opening": "Queen's Pawn Game: Zukertort Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-5/xmY9YdSH/HZZfuZT2"
+        },
+        {
+          "round": "5.3",
+          "white": "Nauanova Zhaniya",
+          "black": "Altynbek, Aiaru",
+          "result": "0-1",
+          "opening": "Tarrasch Defense: Symmetrical Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-5/xmY9YdSH/2yXuV7kr"
+        },
+        {
+          "round": "5.4",
+          "white": "Bivol, Alina",
+          "black": "Kurmangaliyeva, Liya",
+          "result": "1-0",
+          "opening": "Pirc Defense: Classical Variation, Quiet System, Chigorin Line",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-5/xmY9YdSH/x68aHWJU"
+        },
+        {
+          "round": "5.5",
+          "white": "Kaldarova, Ayaulym",
+          "black": "Kamarova, Zhanbota",
+          "result": "0-1",
+          "opening": "Caro-Kann Defense: Advance Variation, Short Variation",
+          "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-5/xmY9YdSH/1C704BYM"
+        }
+      ]
+    },
+    {
+      "id": "uevzJWrB",
+      "name": "5th International President Cup Uzbekistan 2026 | Open A",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-a/uevzJWrB",
+      "start": "2026-11-28",
       "end": "2026-12-06",
-      "format": "11-round Swiss",
-      "timeControl": "rapid",
-      "location": "Portimão, Portugal",
-      "website": "https://erbcc2026.com/",
-      "pgn_url": "https://lichess.org/api/broadcast/eP0KCftf.pgn",
-      "standings": [],
-      "decisive_games": []
+      "format": "9-round Swiss",
+      "timeControl": "standard",
+      "location": "Tashkent, Uzbekistan",
+      "website": "https://presidentcup.uz/",
+      "pgn_url": "https://lichess.org/api/broadcast/uevzJWrB.pgn",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "gLfdyESl",
@@ -1120,146 +1023,7 @@
       "players": "Liang, Oparin, Hong, Lee, Atwell",
       "website": "https://app.charlottechesscenter.org/events/usmasters/instances/149",
       "pgn_url": "https://lichess.org/api/broadcast/dWMJHLju.pgn",
-      "standings": [
-        {
-          "player": "Harsha Bharathakoti",
-          "score": 7.5,
-          "games": 9
-        },
-        {
-          "player": "Sonis, Francesco",
-          "score": 7.5,
-          "games": 9
-        },
-        {
-          "player": "Gorshtein, Ido",
-          "score": 7,
-          "games": 9
-        },
-        {
-          "player": "Yoo, Christopher Woojin",
-          "score": 7,
-          "games": 9
-        },
-        {
-          "player": "Brodsky, David",
-          "score": 6.5,
-          "games": 9
-        },
-        {
-          "player": "Sankalp Gupta",
-          "score": 6.5,
-          "games": 9
-        },
-        {
-          "player": "Zierk, Steven",
-          "score": 6.5,
-          "games": 9
-        },
-        {
-          "player": "Friedel, Joshua",
-          "score": 6,
-          "games": 9
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "9.6",
-          "white": "Oparin, Grigoriy",
-          "black": "Lu, Maximillian",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Moscow Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/7Ur5qeTp"
-        },
-        {
-          "round": "9.7",
-          "white": "Hong, Andrew",
-          "black": "Liang, Jason",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Taimanov Variation, Bastrikov Variation, English Attack",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/XLGYQ3s6"
-        },
-        {
-          "round": "9.8",
-          "white": "Atanasov, Anthony",
-          "black": "Bharath Subramaniyam H",
-          "result": "1-0",
-          "opening": "Indian Defense: Knights Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/7eLfJwkN"
-        },
-        {
-          "round": "9.12",
-          "white": "Li, Ruifeng",
-          "black": "Siddharth Singh",
-          "result": "0-1",
-          "opening": "King's Pawn Game: Leonardis Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/XqR7L0Av"
-        },
-        {
-          "round": "9.15",
-          "white": "Bilych, Oleksii",
-          "black": "Cordova, Emilio",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Kan Variation, Maróczy Bind, Réti Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/rcjTIafZ"
-        },
-        {
-          "round": "9.16",
-          "white": "Zierk, Steven",
-          "black": "Vivekananthan, Anish",
-          "result": "1-0",
-          "opening": "Caro-Kann Defense: Exchange Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/aip4v0Er"
-        },
-        {
-          "round": "9.18",
-          "white": "Adewumi, Tanitoluwa",
-          "black": "Khanbutaev, Artemii",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/pgeolne9"
-        },
-        {
-          "round": "9.19",
-          "white": "Vemparala, Nikash",
-          "black": "Plotkin, Mark",
-          "result": "1-0",
-          "opening": "English Opening: King's English Variation, Botvinnik System",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/gnMnr1e4"
-        },
-        {
-          "round": "9.20",
-          "white": "Luger, Sam",
-          "black": "Petesch, Gabriel",
-          "result": "1-0",
-          "opening": "Scandinavian Defense: Gubinsky-Melts Defense",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/OnskzIGM"
-        },
-        {
-          "round": "9.21",
-          "white": "Zhao, Kevin",
-          "black": "Avila Pavas, Santiago",
-          "result": "0-1",
-          "opening": "Caro-Kann Defense: Tartakower Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/EdAJq1D3"
-        },
-        {
-          "round": "9.23",
-          "white": "Lima, Darcy",
-          "black": "Prabhu, Naveen",
-          "result": "1-0",
-          "opening": "Caro-Kann Defense: Tartakower Variation",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/abn4b2kK"
-        },
-        {
-          "round": "9.24",
-          "white": "Khanin, Semen",
-          "black": "Wu, Andrew",
-          "result": "1-0",
-          "opening": "Petrov's Defense: Three Knights Game",
-          "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU/JDRQI1YN"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/dWMJHLju.pgn"
     },
     {
       "id": "EkpniHMl",
@@ -1274,146 +1038,7 @@
       "location": "Petrčane, Hrvatska",
       "website": "https://hrvatski-sahovski-savez.hr/",
       "pgn_url": "https://lichess.org/api/broadcast/EkpniHMl.pgn",
-      "standings": [
-        {
-          "player": "Ter-Sahakyan, Samvel",
-          "score": 8,
-          "games": 9
-        },
-        {
-          "player": "Christiansen, Johan-Sebastian",
-          "score": 7.5,
-          "games": 9
-        },
-        {
-          "player": "Kozul, Zdenko",
-          "score": 7.5,
-          "games": 9
-        },
-        {
-          "player": "Kollars, Dmitrij",
-          "score": 7,
-          "games": 9
-        },
-        {
-          "player": "Plenca, Julijan",
-          "score": 7,
-          "games": 9
-        },
-        {
-          "player": "Saric, Ivan",
-          "score": 7,
-          "games": 9
-        },
-        {
-          "player": "Doric, Darko",
-          "score": 6.5,
-          "games": 9
-        },
-        {
-          "player": "Martinovic, Sasa",
-          "score": 6.5,
-          "games": 9
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "9.6",
-          "white": "Colev, Ivor",
-          "black": "Vucenovic, Damian",
-          "result": "1-0",
-          "opening": "Bishop's Opening: Vienna Hybrid, Spielmann Attack",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/04lRgcJN"
-        },
-        {
-          "round": "9.7",
-          "white": "Saric, Ivan",
-          "black": "Predke, Alexandr",
-          "result": "1-0",
-          "opening": "French Defense: Steinitz Variation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/QutncdGh"
-        },
-        {
-          "round": "9.12",
-          "white": "Kozul, Zdenko",
-          "black": "Saric, Luka",
-          "result": "1-0",
-          "opening": "Zukertort Opening: Sicilian Invitation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/rtEsHBCw"
-        },
-        {
-          "round": "9.13",
-          "white": "Kuru, Atilla",
-          "black": "Horvath, Dominik",
-          "result": "1-0",
-          "opening": "Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/9B4dQJvp"
-        },
-        {
-          "round": "9.15",
-          "white": "Tica, Sven",
-          "black": "Kurajica, Bojan",
-          "result": "0-1",
-          "opening": "Indian Defense: Tartakower Attack",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/46cM5UsY"
-        },
-        {
-          "round": "9.16",
-          "white": "Tomulic, Teo",
-          "black": "Novosel, Lovro",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Sozin Attack",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/5wsrVUiE"
-        },
-        {
-          "round": "9.17",
-          "white": "Doric, Darko",
-          "black": "Levacic, Patrick",
-          "result": "1-0",
-          "opening": "Dutch Defense: Classical Variation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/qXD9q9p1"
-        },
-        {
-          "round": "9.18",
-          "white": "Stankovic, Andrej",
-          "black": "Muskardin, Mario",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Grand Prix Attack",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/jydBHf9V"
-        },
-        {
-          "round": "9.27",
-          "white": "Bukal, Vladimir Jr.",
-          "black": "Ter-Sahakyan, Samvel",
-          "result": "0-1",
-          "opening": "Catalan Opening: Open Defense",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/zg90bZDh"
-        },
-        {
-          "round": "9.28",
-          "white": "Martinovic, Sasa",
-          "black": "Gal, Andrej",
-          "result": "1-0",
-          "opening": "Nimzo-Indian Defense: Normal Variation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/xQc3khEI"
-        },
-        {
-          "round": "9.29",
-          "white": "Mimica, Matija",
-          "black": "Zelcic, Robert",
-          "result": "0-1",
-          "opening": "Scandinavian Defense: Main Line, Mieses Variation",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/bHtboGPQ"
-        },
-        {
-          "round": "9.30",
-          "white": "Rogic, Davor",
-          "black": "Labrovic, Jakov",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Najdorf Variation, Adams Attack",
-          "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT/zlklMOo0"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/EkpniHMl.pgn"
     },
     {
       "id": "mzv5Mt2S",
@@ -1428,146 +1053,7 @@
       "location": "Batumi, Georgia",
       "website": "https://wcc2026.fide.com/",
       "pgn_url": "https://lichess.org/api/broadcast/mzv5Mt2S.pgn",
-      "standings": [
-        {
-          "player": "Llari, Marc",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Nakonechnyi, Oleksii",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Ghonghadze, Alexandre",
-          "score": 4.5,
-          "games": 7
-        },
-        {
-          "player": "Tulegen, Ramazan",
-          "score": 4,
-          "games": 7
-        },
-        {
-          "player": "Kiringoda, Thehas Rithmitha",
-          "score": 3.5,
-          "games": 7
-        },
-        {
-          "player": "Maddipati, Srihas",
-          "score": 3,
-          "games": 7
-        },
-        {
-          "player": "Muli Faraja Mumo",
-          "score": 2,
-          "games": 7
-        },
-        {
-          "player": "Uzdemir, Ali Poyraz",
-          "score": 1,
-          "games": 7
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "4.2",
-          "white": "Muli Faraja Mumo",
-          "black": "Maddipati, Srihas",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Accelerated Dragon, Maróczy Bind",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-4/Z4mrKjHO/zRvBs9V7"
-        },
-        {
-          "round": "4.3",
-          "white": "Nakonechnyi, Oleksii",
-          "black": "Tulegen, Ramazan",
-          "result": "0-1",
-          "opening": "English Opening: Agincourt Defense, Neo-Catalan Declined",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-4/Z4mrKjHO/PmKJ8LyD"
-        },
-        {
-          "round": "4.4",
-          "white": "Llari, Marc",
-          "black": "Uzdemir, Ali Poyraz",
-          "result": "1-0",
-          "opening": "Nimzo-Indian Defense: Sämisch Variation",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-4/Z4mrKjHO/OVZJGMWr"
-        },
-        {
-          "round": "5.1",
-          "white": "Tulegen, Ramazan",
-          "black": "Llari, Marc",
-          "result": "0-1",
-          "opening": "King's Indian Defense: Fianchetto Variation, Larsen Defense",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-5/or5CMYiy/ZHqwhVoD"
-        },
-        {
-          "round": "5.2",
-          "white": "Uzdemir, Ali Poyraz",
-          "black": "Kiringoda, Thehas Rithmitha",
-          "result": "0-1",
-          "opening": "Italian Game: Classical Variation, Giuoco Pianissimo",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-5/or5CMYiy/eNlUXtJ0"
-        },
-        {
-          "round": "5.3",
-          "white": "Maddipati, Srihas",
-          "black": "Nakonechnyi, Oleksii",
-          "result": "0-1",
-          "opening": "French Defense: Tarrasch Variation",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-5/or5CMYiy/n6t6G3ix"
-        },
-        {
-          "round": "5.4",
-          "white": "Ghonghadze, Alexandre",
-          "black": "Muli Faraja Mumo",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Morphy Defense, Modern Steinitz Defense",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-5/or5CMYiy/svNw3Ori"
-        },
-        {
-          "round": "6.1",
-          "white": "Llari, Marc",
-          "black": "Maddipati, Srihas",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-6/pfUW0SLL/9UYhygvW"
-        },
-        {
-          "round": "6.2",
-          "white": "Nakonechnyi, Oleksii",
-          "black": "Ghonghadze, Alexandre",
-          "result": "1-0",
-          "opening": "English Opening: Agincourt Defense, Neo-Catalan Declined",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-6/pfUW0SLL/ZqjKAjk0"
-        },
-        {
-          "round": "7.1",
-          "white": "Ghonghadze, Alexandre",
-          "black": "Llari, Marc",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Morphy Defense, Steinitz Deferred",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-7/I8M4QTXB/GkJ7Z03v"
-        },
-        {
-          "round": "7.2",
-          "white": "Maddipati, Srihas",
-          "black": "Uzdemir, Ali Poyraz",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Delayed Alapin Variation, with d6",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-7/I8M4QTXB/eeqTU9s6"
-        },
-        {
-          "round": "7.3",
-          "white": "Tulegen, Ramazan",
-          "black": "Kiringoda, Thehas Rithmitha",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Morphy Defense, Anderssen Variation",
-          "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/round-7/I8M4QTXB/4lOxORhW"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/mzv5Mt2S.pgn"
     },
     {
       "id": "wYvYFVtt",
@@ -1582,7 +1068,7 @@
       "location": "Caracas, Venezuela",
       "website": "https://fva.org.ve/worldchess-u20/",
       "pgn_url": "https://lichess.org/api/broadcast/wYvYFVtt.pgn",
-      "error": "The operation was aborted due to timeout"
+      "error": "429 https://lichess.org/api/broadcast/wYvYFVtt.pgn"
     },
     {
       "id": "zVXx5cjN",
@@ -1597,146 +1083,7 @@
       "players": "Nihal, Maghsoodloo, Yakubboev, Suleymanli",
       "website": "https://feda.org/",
       "pgn_url": "https://lichess.org/api/broadcast/zVXx5cjN.pgn",
-      "standings": [
-        {
-          "player": "Habans Aguerrea, Javier",
-          "score": 5,
-          "games": 6
-        },
-        {
-          "player": "Deac, Bogdan-Daniel",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Forcen Esteban, Daniel",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Maghsoodloo, Parham",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Mareco, Sandro",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Shirov, Alexei",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Dzagnidze, Nana",
-          "score": 4.5,
-          "games": 7
-        },
-        {
-          "player": "Eljanov, Pavel",
-          "score": 4.5,
-          "games": 7
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "7.4",
-          "white": "Henriquez Villagra, Cristobal",
-          "black": "Gledura, Benjamin",
-          "result": "0-1",
-          "opening": "Vienna Game: Stanley Variation",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/hxQd7hMt"
-        },
-        {
-          "round": "7.6",
-          "white": "Garcia Martin, Marta",
-          "black": "Khademalsharieh, Sarasadat",
-          "result": "1-0",
-          "opening": "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit Accepted",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/A2ScFKnu"
-        },
-        {
-          "round": "7.7",
-          "white": "Pranesh M",
-          "black": "Karthikeyan, Murali",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Polerio Defense, Bishop Check Line",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/00Yr2ncP"
-        },
-        {
-          "round": "7.8",
-          "white": "Perez Candelario, Manuel",
-          "black": "Deac, Bogdan-Daniel",
-          "result": "0-1",
-          "opening": "Vienna Game: Mieses Variation",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/MvevPCR2"
-        },
-        {
-          "round": "7.11",
-          "white": "Camacho Collados, Marcos",
-          "black": "Garrido Outon, Alex",
-          "result": "1-0",
-          "opening": "Queen's Pawn Game: London System",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/8JbPdtns"
-        },
-        {
-          "round": "7.12",
-          "white": "Moreno Tejera, Emilio",
-          "black": "Batsiashvili, Nino",
-          "result": "0-1",
-          "opening": "Ruy Lopez: Morphy Defense, Cozio Defense",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/b8KMfSC0"
-        },
-        {
-          "round": "7.14",
-          "white": "Santos Latasa, Jaime",
-          "black": "Eljanov, Pavel",
-          "result": "0-1",
-          "opening": "Italian Game: Classical Variation, Giuoco Pianissimo",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/d00E2mPN"
-        },
-        {
-          "round": "7.16",
-          "white": "Yuffa, Daniil",
-          "black": "Forcen Esteban, Daniel",
-          "result": "0-1",
-          "opening": "King's Indian Attack: Pachman System",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/Kj2lecsb"
-        },
-        {
-          "round": "7.17",
-          "white": "Vergara Anton, Diego",
-          "black": "Alonso Rosell, Alvar",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Accelerated Dragon, Maróczy Bind",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/RMdH67oH"
-        },
-        {
-          "round": "7.18",
-          "white": "Dzagnidze, Nana",
-          "black": "Fataliyeva, Ulviyya",
-          "result": "1-0",
-          "opening": "Queen's Gambit Declined: Three Knights Variation",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/rLP8NfRg"
-        },
-        {
-          "round": "7.20",
-          "white": "Pranav Anand",
-          "black": "Mendonca, Leon Luke",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Closed, Anti-Marshall",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/dHpLW0Mi"
-        },
-        {
-          "round": "7.22",
-          "white": "Habans Aguerrea, Javier",
-          "black": "Ladron De Guevara Pinto, Paolo",
-          "result": "1-0",
-          "opening": "French Defense: Rubinstein Variation, Blackburne Defense",
-          "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/round-7/N9iUpe7T/xnz8h0FS"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/zVXx5cjN.pgn"
     },
     {
       "id": "IckNcjqS",
@@ -1787,146 +1134,7 @@
       "players": "Erigaisi, Nepomniachtchi, So, Niemann",
       "website": "https://jerusalem.chess.org.il/",
       "pgn_url": "https://lichess.org/api/broadcast/RsBzGk3P.pgn",
-      "standings": [
-        {
-          "player": "Erigaisi Arjun",
-          "score": 9,
-          "games": 11
-        },
-        {
-          "player": "Niemann, Hans Moke",
-          "score": 8,
-          "games": 11
-        },
-        {
-          "player": "Sarana, Alexey",
-          "score": 7,
-          "games": 11
-        },
-        {
-          "player": "So, Wesley",
-          "score": 7,
-          "games": 11
-        },
-        {
-          "player": "Nepomniachtchi, Ian",
-          "score": 6.5,
-          "games": 11
-        },
-        {
-          "player": "Dubov, Daniil",
-          "score": 6,
-          "games": 11
-        },
-        {
-          "player": "Rodshtein, Maxim",
-          "score": 4.5,
-          "games": 11
-        },
-        {
-          "player": "Sokolovsky, Yahli",
-          "score": 4.5,
-          "games": 11
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "8.5",
-          "white": "Boruchovsky, Avital",
-          "black": "Niemann, Hans Moke",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Alapin Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-8/j4j26cXv/WhDutrcC"
-        },
-        {
-          "round": "8.6",
-          "white": "Erigaisi Arjun",
-          "black": "Postny, Evgeny",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-8/j4j26cXv/ElQazkvg"
-        },
-        {
-          "round": "9.2",
-          "white": "Dubov, Daniil",
-          "black": "Boruchovsky, Avital",
-          "result": "1-0",
-          "opening": "Zukertort Opening: Nimzo-Larsen Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-9/2ocTgkED/PlGJtraK"
-        },
-        {
-          "round": "9.4",
-          "white": "So, Wesley",
-          "black": "Sokolovsky, Yahli",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Najdorf Variation, English Attack",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-9/2ocTgkED/siROVmUB"
-        },
-        {
-          "round": "9.5",
-          "white": "Nepomniachtchi, Ian",
-          "black": "Le, Quang Liem",
-          "result": "1-0",
-          "opening": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-9/2ocTgkED/6GnRVc9G"
-        },
-        {
-          "round": "9.6",
-          "white": "Niemann, Hans Moke",
-          "black": "Erigaisi Arjun",
-          "result": "1-0",
-          "opening": "Ruy Lopez: Classical Defense, Benelux Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-9/2ocTgkED/Ba2i8tgo"
-        },
-        {
-          "round": "10.1",
-          "white": "Rodshtein, Maxim",
-          "black": "Le, Quang Liem",
-          "result": "0-1",
-          "opening": "Nimzo-Indian Defense: Normal Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-10/gvNv6kQ3/pwVViXJu"
-        },
-        {
-          "round": "10.4",
-          "white": "Boruchovsky, Avital",
-          "black": "Sarana, Alexey",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Alapin Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-10/gvNv6kQ3/cyIJ8aJv"
-        },
-        {
-          "round": "10.6",
-          "white": "Erigaisi Arjun",
-          "black": "Dubov, Daniil",
-          "result": "1-0",
-          "opening": "Queen's Indian Defense: Spassky System",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-10/gvNv6kQ3/GmenetHA"
-        },
-        {
-          "round": "11.1",
-          "white": "Niemann, Hans Moke",
-          "black": "Rodshtein, Maxim",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Najdorf Variation, Opocensky Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-11/5oYp4Dsm/ApGdkc0n"
-        },
-        {
-          "round": "11.2",
-          "white": "Dubov, Daniil",
-          "black": "Postny, Evgeny",
-          "result": "1-0",
-          "opening": "Queen's Indian Defense: Fianchetto Variation",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-11/5oYp4Dsm/Dw4GjcWs"
-        },
-        {
-          "round": "11.5",
-          "white": "Le, Quang Liem",
-          "black": "Sokolovsky, Yahli",
-          "result": "0-1",
-          "opening": "King's Indian Defense: Semi-Averbakh System",
-          "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/round-11/5oYp4Dsm/z32i5Cy8"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/RsBzGk3P.pgn"
     },
     {
       "id": "OehM51v0",
@@ -1942,122 +1150,7 @@
       "players": "Zhu, Muzychuk, Lagno, Vaishali, Yip",
       "website": "https://wr-chess.com/events/grand-final-stuttgart-2026",
       "pgn_url": "https://lichess.org/api/broadcast/OehM51v0.pgn",
-      "standings": [
-        {
-          "player": "Yip, Carissa",
-          "score": 5,
-          "games": 7
-        },
-        {
-          "player": "Lagno, Kateryna",
-          "score": 4.5,
-          "games": 8
-        },
-        {
-          "player": "Muzychuk, Mariya",
-          "score": 2.5,
-          "games": 5
-        },
-        {
-          "player": "Muzychuk, Anna",
-          "score": 2,
-          "games": 4
-        },
-        {
-          "player": "Garifullina, Leya",
-          "score": 1,
-          "games": 3
-        },
-        {
-          "player": "Zhu, Jiner",
-          "score": 1,
-          "games": 3
-        },
-        {
-          "player": "Narva, Mai",
-          "score": 0.5,
-          "games": 2
-        },
-        {
-          "player": "Vaishali, Rameshbabu",
-          "score": 0.5,
-          "games": 2
-        }
-      ],
-      "decisive_games": [
-        {
-          "round": "1.1",
-          "white": "Zhu, Jiner",
-          "black": "Yip, Carissa",
-          "result": "0-1",
-          "opening": "Italian Game: Giuoco Pianissimo, Normal",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-game-1/CY39vwTg/tTxIv3iN"
-        },
-        {
-          "round": "2.1",
-          "white": "Yip, Carissa",
-          "black": "Zhu, Jiner",
-          "result": "0-1",
-          "opening": "Four Knights Game: Scotch Variation, Krause Gambit",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-game-2/pB3bZOyR/Drs3sfIt"
-        },
-        {
-          "round": "2.2",
-          "white": "Muzychuk, Anna",
-          "black": "Narva, Mai",
-          "result": "1-0",
-          "opening": "Sicilian Defense: Najdorf Variation, English Attack",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-game-2/pB3bZOyR/3t78W0TG"
-        },
-        {
-          "round": "2.3",
-          "white": "Vaishali, Rameshbabu",
-          "black": "Muzychuk, Mariya",
-          "result": "0-1",
-          "opening": "Sicilian Defense: Alapin Variation",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-game-2/pB3bZOyR/1xxux59v"
-        },
-        {
-          "round": "3.1",
-          "white": "Zhu, Jiner",
-          "black": "Yip, Carissa",
-          "result": "0-1",
-          "opening": "Italian Game: Giuoco Pianissimo, Normal",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-armageddon/KjFECCeD/nt2tvWdS"
-        },
-        {
-          "round": "3.4",
-          "white": "Garifullina, Leya",
-          "black": "Lagno, Kateryna",
-          "result": "0-1",
-          "opening": "Ruy Lopez: Closed, Martinez Variation",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/quarterfinals-armageddon/KjFECCeD/aQtt80yp"
-        },
-        {
-          "round": "5.1",
-          "white": "Yip, Carissa",
-          "black": "Muzychuk, Anna",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/semifinals-game-2/djuPp6AS/navEqid8"
-        },
-        {
-          "round": "6.2",
-          "white": "Muzychuk, Mariya",
-          "black": "Lagno, Kateryna",
-          "result": "0-1",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/semifinals-armageddon/MDqLAH9M/QvNSka4C"
-        },
-        {
-          "round": "7.1",
-          "white": "Yip, Carissa",
-          "black": "Lagno, Kateryna",
-          "result": "1-0",
-          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
-          "url": "https://lichess.org/broadcast/wr-womens-chess-tour-2026-grand-final-rapid/finals-game-1/hcCzUk7C/kWet9llN"
-        }
-      ]
+      "error": "429 https://lichess.org/api/broadcast/OehM51v0.pgn"
     }
   ],
   "news": [
@@ -2196,6 +1289,13 @@
     },
     {
       "source": "Chess.com News",
+      "title": "Sindarov Misses Chance To Take 3-Point Lead As Gukesh Goes All-Out In Game 9",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-9",
+      "date": "2026-12-05T05:00:00.000Z",
+      "summary": "World Champion Gukesh Dommaraju met 1.e4 with the risky 1...g6 in game nine of the Salesforce FIDE World Championship 2026 and got the huge fight he was playing for. It could, and perhaps should, have backfired, after Challenger GM Javokhir Sindar..."
+    },
+    {
+      "source": "Chess.com News",
       "title": "Yakubboev Claims First In Four-Way Freestyle Friday Tie",
       "link": "https://www.chess.com/news/view/yakubboev-wins-freestyle-friday-dec-4-2026",
       "date": "2026-12-05T04:33:00.000Z",
@@ -2214,13 +1314,6 @@
       "link": "https://www.chess.com/news/view/london-chess-classic-abdusattorov-yip-svane",
       "date": "2026-12-05T02:25:00.000Z",
       "summary": "GM Nodirbek Abdusattorov won the Masters section of the London Chess Classic for the second straight year, finishing with 7/9&#38;nbsp;points. He finished undefeated, with wins over GMs Shreyas Royal, Gawain Jones, Levon Aronian, Andy Woodward, and Lu..."
-    },
-    {
-      "source": "Chess.com News",
-      "title": "Sindarov Misses Chance To Take 3-Point Lead As Gukesh Goes All-Out In Game 9",
-      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-9",
-      "date": "2026-12-04T18:00:00.000Z",
-      "summary": "World Champion Gukesh Dommaraju met 1.e4 with the risky 1...g6 in game nine of the Salesforce FIDE World Championship 2026 and got the huge fight he was playing for. It could, and perhaps should, have backfired, after Challenger GM Javokhir Sindar..."
     },
     {
       "source": "Chess.com News",
