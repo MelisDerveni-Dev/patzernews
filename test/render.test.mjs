@@ -110,3 +110,35 @@ test('renderIndex and renderEmail still work with and without issues', () => {
   assert.match(md, /\*\*Move to remember\*\*/);
   assert.doesNotMatch(md, /<svg/);
 });
+
+// ---------- Real-content layout ----------
+test('a full-width standings table comes after the story text, not before it', () => {
+  const long = structuredClone(sample);
+  long.stories[0].standings = Array.from({ length: 6 }, (_, i) => ({ player: `Player ${i}`, score: 6 - i }));
+  const html = renderIssue(long, cfg);
+  const story = html.slice(html.indexOf('id="riverside-invitational"'));
+  assert.ok(story.indexOf('<table') > story.indexOf('Anna Varga trailed'), 'table after the body');
+  assert.ok(story.indexOf('<table') < story.indexOf('class="why"'), 'table before Why it matters');
+});
+
+test('long official tournament names are trimmed in labels and kept whole in a title', () => {
+  const long = structuredClone(sample);
+  long.stories[0].tournament = 'FIDE World Chess Championship 2026 (Gukesh vs Sindarov)';
+  long.stories[1].tournament = 'FIDE World Junior Chess Championship 2026 | Open';
+  const html = renderIssue(long, cfg);
+  assert.match(html, /title="FIDE World Chess Championship 2026 \(Gukesh vs Sindarov\)">FIDE World Chess Championship 2026</);
+  assert.match(html, />FIDE World Junior Chess Championship 2026</);
+  // "In this issue" lists the headlines
+  assert.match(html, /<a href="#northport-open"><span class="n">02<\/span><span>Fifteen-year-old Mira Sato/);
+});
+
+test('without a FEN the home hero shows the lead story standings, not a filler board', () => {
+  const noFen = structuredClone(sample);
+  delete noFen.move.fen;
+  const html = renderIndex([noFen], cfg);
+  assert.doesNotMatch(html, /class="board"/);
+  assert.match(html, /class="hero-card"[\s\S]*Varga, Anna/);
+  noFen.stories.forEach((s) => delete s.standings);
+  assert.match(renderIndex([noFen], cfg), /class="hero-card move-card"[\s\S]*Ortiz–Varga, move 41/);
+  assert.match(renderIndex([sample], cfg), /<svg[^>]+class="board"/);
+});

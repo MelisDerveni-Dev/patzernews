@@ -10,7 +10,10 @@
     "validate": "node scripts/validate.mjs",
     "links": "node scripts/check-links.mjs",
     "build": "node scripts/build.mjs",
-    "email": "node scripts/email.mjs"
+    "email": "node scripts/email.mjs",
+    "fen": "node scripts/fen.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
