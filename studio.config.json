@@ -1,0 +1,12 @@
+{
+  "port": 4321,
+  "practice_mode": true,
+  "schedule": {
+    "enabled": true,
+    "first_issue_date": "2026-12-07",
+    "every_days": 14,
+    "lead_days": 1,
+    "start_time": "02:30",
+    "approve_by": "14:00"
+  }
+}

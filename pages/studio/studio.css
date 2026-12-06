@@ -1,0 +1,151 @@
+/* PatzerNews Studio. Builds on the site's style.css: same paper, ink, green and red, same Newsreader
+   and Plex Mono voices, same double-rule masthead. Only the control-panel parts are added here. */
+
+/* ---------------------------------------------------------------- Masthead */
+.st-flag { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.st-flag .wordmark { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 3.4rem); }
+.st-badge { font: 600 .74rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); padding: .38rem .7rem .32rem; transform: translateY(-.15em); }
+.mast-bar nav a[aria-current="page"] { border-color: var(--accent-2); }
+.st-practice { color: var(--accent-2); }
+.st-live { color: var(--on-accent); background: var(--accent-2); padding: 0 .45rem; }
+
+/* ---------------------------------------------------------------- Layout */
+.st-h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); margin: 0 0 .6rem; }
+.st-label { margin: 2.3rem 0 .8rem; padding-top: .6rem; border-top: 3px solid var(--rule-strong); }
+.st-grid { display: grid; gap: 2.5rem; padding-top: 2.2rem; }
+.st-narrow { max-width: 54rem; padding-top: 2.2rem; }
+@media (min-width: 980px) { .st-grid { grid-template-columns: minmax(0, 1fr) 21rem; gap: 3.5rem; align-items: start; } }
+.st-note { color: var(--muted); font-size: .98rem; margin: 0 0 .8rem; }
+.st-flash { margin: 1.4rem 0 0; padding: .75rem 1rem; background: var(--paper-2); border-left: 3px solid var(--accent-2); font: 600 .8rem/1.5 var(--mono); letter-spacing: .02em; }
+.st-empty { color: var(--muted); padding: 1rem 0; }
+.m { font-family: var(--mono); font-size: .82rem; color: var(--muted); white-space: nowrap; }
+code { font-family: var(--mono); font-size: .86em; background: var(--paper-2); padding: .05em .3em; }
+
+/* ---------------------------------------------------------------- Issue list */
+.st-issues { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.st-issue { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; align-items: center; padding: 1rem .2rem; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.st-issue:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+.st-issue .st-steps, .st-issue .st-tag { grid-column: 2; justify-self: start; }
+@media (min-width: 720px) { .st-issue { grid-template-columns: auto minmax(0, 1fr) auto auto; } .st-issue .st-steps, .st-issue .st-tag { grid-column: auto; } }
+.st-i-main { display: flex; flex-direction: column; min-width: 0; }
+.st-i-sub { font-weight: 650; font-size: 1.12rem; line-height: 1.25; }
+.st-i-meta { font: .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
+.no { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .35rem; font: 600 .74rem var(--mono); }
+.no.dark { background: var(--accent); color: var(--on-accent); }
+.no.light { border: 1.5px solid var(--accent); color: var(--accent); }
+.no.glyph { font-family: var(--chess); font-size: 1.15rem; color: var(--accent); }
+
+/* Pipeline progress: nine squares, like a strip of the board */
+.st-steps { display: inline-flex; gap: 0; border: 1.5px solid var(--board-frame); vertical-align: middle; }
+.st-steps span { width: .95rem; height: .95rem; background: var(--sq-light); }
+.st-steps span:nth-child(even) { background: var(--sq-dark); }
+.st-steps span.on { background: var(--accent); }
+.st-steps span.on:nth-child(even) { background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.st-issuehead .st-steps { margin-top: .3rem; }
+
+/* State tags */
+.st-tag { display: inline-block; font: 600 .66rem var(--mono); letter-spacing: .09em; text-transform: uppercase; padding: .28rem .55rem; border: 1px solid currentColor; white-space: nowrap; margin-left: .4rem; }
+.st-ready { color: var(--accent); }
+.st-approved, .st-sent { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.st-needs-fixes, .st-expired { color: var(--accent-2); }
+.st-discarded, .st-drafting { color: var(--muted); }
+
+/* ---------------------------------------------------------------- Cards (the site's subscribe box) */
+.st-rail, .st-side { display: grid; gap: 1.3rem; align-content: start; }
+.st-card { padding: 1.15rem 1.2rem 1.1rem; background: var(--paper-2); border-top: 3px solid var(--accent); min-width: 0; }
+.st-card .sub-kicker { color: var(--accent-2); margin: 0 0 .6rem; }
+.st-card .fine, .fine { font-size: .9rem; color: var(--muted); margin: .6rem 0 0; line-height: 1.5; }
+.st-big { font: 600 1.6rem var(--mono); margin: 0; }
+.st-big small { font: .78rem var(--mono); color: var(--muted); }
+.st-dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; margin: 0; font-size: .95rem; }
+.st-dl dt { font: 600 .66rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding-top: .32rem; }
+.st-dl dd { margin: 0; }
+.st-warn { color: var(--accent-2); }
+.st-link { display: inline-block; font: 600 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: .9rem 0 0 .6rem; }
+
+/* ---------------------------------------------------------------- Buttons and forms */
+.st-inline { display: inline; margin: 0; }
+.st-btn { display: inline-block; font: 600 .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .72rem 1.1rem; border: 1.5px solid var(--accent); border-radius: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; text-decoration: none; margin-top: .7rem; }
+.st-btn:hover { filter: brightness(1.12); color: var(--on-accent); }
+.st-btn.ghost { background: transparent; color: var(--accent); }
+.st-btn.ghost:hover { background: var(--accent); color: var(--on-accent); filter: none; }
+.st-btn.quiet { background: transparent; border-color: transparent; color: var(--muted); padding-inline: 0; text-decoration: underline; text-transform: none; letter-spacing: 0; font: .86rem var(--serif); }
+.st-btn.small { padding: .38rem .65rem; margin: 0; font-size: .66rem; }
+.st-btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
+.st-form label, .st-fl { display: block; font: 600 .68rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: .7rem 0 .3rem; }
+.st-form .row { display: flex; gap: .5rem; }
+.st-form .row .st-btn { margin-top: 0; }
+.st-form input, .st-form select, .st-form textarea { width: 100%; font: 1rem/1.5 var(--serif); padding: .55rem .7rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); }
+.st-form input[type=number] { width: 6rem; font-family: var(--mono); }
+.st-form textarea { resize: vertical; }
+.st-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* ---------------------------------------------------------------- Review screen */
+.st-issuehead { padding-top: 2rem; }
+.st-issuehead .kicker { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; color: var(--accent-2); margin: 0 0 .7rem; }
+.st-review { display: grid; gap: 2.2rem; padding-top: 1.5rem; }
+@media (min-width: 1100px) { .st-review { grid-template-columns: minmax(0, 1fr) 30rem; gap: 3rem; align-items: start; } .st-side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; } }
+.st-story { border: 0; border-top: 3px solid var(--rule-strong); margin: 0 0 1.8rem; padding: .8rem 0 0; min-width: 0; }
+.st-story legend { display: flex; align-items: center; gap: .7rem; font: 600 .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 0 .6rem 0 0; }
+.st-top { border-top: 0; padding-top: 0; }
+.st-field { display: block; margin: 0 0 .4rem; }
+.st-field textarea { font-size: 1.04rem; overflow: hidden; }
+.st-story > .fine { margin: .2rem 0 0; }
+.st-form .st-story { margin: 0 0 2.2rem; }
+.st-field textarea[name$=".headline"], .st-field textarea[name="subject"] { font-weight: 650; font-size: 1.2rem; }
+.st-count { float: right; font-weight: 400; letter-spacing: .02em; text-transform: none; }
+.st-count.bad { color: var(--accent-2); font-weight: 600; }
+.st-savebar { position: sticky; bottom: 0; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: .8rem 0; background: var(--paper); border-top: 1px solid var(--rule-strong); }
+.st-savebar .st-btn { margin: 0; }
+.st-savebar .fine { margin: 0; }
+.st-errors { padding: 1rem 1.2rem; border: 1.5px solid var(--accent-2); margin-bottom: 1.6rem; }
+.st-errors .sub-kicker { color: var(--accent-2); margin: 0 0 .4rem; }
+.st-errors ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; }
+
+.st-checks { list-style: none; margin: 0; padding: 0; }
+.st-checks li { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .6rem; align-items: start; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.st-mark { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; font: 600 .8rem var(--mono); border: 1.5px solid var(--muted); color: var(--muted); }
+.st-checks li.ok .st-mark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.st-cl { font-weight: 600; line-height: 1.3; }
+.st-cl small { display: block; font: 400 .82rem/1.45 var(--serif); color: var(--muted); margin-top: .15rem; overflow-wrap: anywhere; }
+.st-approve .st-btn { width: 100%; }
+.st-reasons { color: var(--accent-2); }
+
+.st-tabs { display: flex; gap: 1rem; margin-bottom: .6rem; }
+.st-tabs a { font: 600 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.st-preview iframe { width: 100%; height: 34rem; border: 1px solid var(--rule-strong); background: var(--paper); }
+.st-handins { margin: 0; padding-left: 1.1rem; font: .82rem/1.7 var(--mono); }
+
+/* ---------------------------------------------------------------- Activity feed */
+.st-feed { list-style: none; margin: 0 0 1rem; padding: .4rem 0; max-height: 30rem; overflow: auto; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-size: .95rem; }
+.st-feed li { display: grid; grid-template-columns: 4.6rem 7.5rem minmax(0, 1fr); gap: .8rem; padding: .32rem .2rem; border-bottom: 1px dotted var(--rule); }
+.st-feed li:last-child { border-bottom: 0; }
+.st-feed .t { font: .74rem/1.9 var(--mono); color: var(--muted); }
+.st-feed .w { font: 600 .66rem/2.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-feed .x { overflow-wrap: anywhere; }
+.st-feed .k-agent .x { font-weight: 650; }
+.st-feed .k-agent .w { color: var(--on-accent); background: var(--accent); padding: 0 .35rem; justify-self: start; max-width: 100%; }
+.st-feed .k-command .x, .st-feed .k-out .x { font: .8rem/1.7 var(--mono); }
+.st-feed .k-file .x, .st-feed .k-fetch .x, .st-feed .k-search .x { color: var(--muted); }
+.st-feed .k-error .x { color: var(--accent-2); font-weight: 600; }
+.st-feed .k-done .x { color: var(--accent); font-weight: 700; }
+@media (max-width: 640px) { .st-feed li { grid-template-columns: 4rem minmax(0, 1fr); } .st-feed .w { display: none; } }
+.st-runs { margin-top: 1.4rem; }
+.st-runs td, .st-runs th { font-size: .92rem; }
+
+/* ---------------------------------------------------------------- Pool and files */
+.st-pool { margin-top: 1.6rem; }
+.st-pool tbody th small { display: block; font: .74rem var(--mono); color: var(--muted); margin-top: .1rem; }
+.st-pool td { font-size: .92rem; }
+.st-news { margin-top: 2.4rem; }
+.st-pre { white-space: pre-wrap; font: .86rem/1.6 var(--mono); background: var(--paper-2); padding: 1.2rem; overflow: auto; border-top: 3px solid var(--accent); }
+
+/* ---------------------------------------------------------------- Email preview (inside the iframe) */
+.st-mail { background: var(--paper-2); padding: 1rem; }
+.st-inbox { max-width: 38rem; margin: 0 auto .8rem; font-size: .9rem; border-bottom: 1px solid var(--rule-strong); padding-bottom: .6rem; }
+.st-inbox p { margin: 0 0 .2rem; display: grid; grid-template-columns: 5rem 1fr; }
+.st-inbox span { font: 600 .66rem/2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.st-mailbody { max-width: 38rem; margin: 0 auto; background: var(--paper); padding: 1.4rem 1.6rem; font-size: 1.02rem; }
+.st-mailbody h3 { font-size: 1.4rem; line-height: 1.2; margin: .2rem 0 .6rem; }
+.st-mailbody hr { border: 0; border-top: 1px solid var(--rule-strong); margin: 1.4rem 0; }
+.st-mailbody ul { padding-left: 1.1rem; }

@@ -11,7 +11,8 @@
     "links": "node scripts/check-links.mjs",
     "build": "node scripts/build.mjs",
     "email": "node scripts/email.mjs",
-    "fen": "node scripts/fen.mjs"
+    "fen": "node scripts/fen.mjs",
+    "studio": "node scripts/studio.mjs --open"
   },
   "engines": {
     "node": ">=20"
