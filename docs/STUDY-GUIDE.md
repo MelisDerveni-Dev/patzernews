@@ -126,6 +126,37 @@ A **hook** is a command Claude Code runs automatically around a tool call. They'
 
 **Why Buttondown and not the lecture's listmonk?** listmonk needs a server. Buttondown is hosted, free up to 100 subscribers, and handles **double opt-in** (the subscriber must click a confirmation link), unsubscribe links and sending from your own domain.
 
+### Studio: `scripts/studio.mjs` + `src/studio-lib.mjs` + `pages/studio/`
+**What:** your control panel (lecture slide 11), a small web app that runs only on your computer. Start it with `npm run studio`; it opens `http://127.0.0.1:4321` in your browser. No sign-in: it only answers requests from this computer.
+**Why:** the lecture's morning routine (slide 23) needs one place to: start the newsroom, watch the agents work, edit the draft, preview it, ask for a rewrite, send yourself a test, and approve.
+
+It's laid out like the lecture's Studio: a sidebar (Newsletter, Research, Publishing; Notifications at the top; Practice mode, Settings and a dark-mode switch at the bottom) and one white panel. It's deliberately plainer than the newsletter: it's a tool, not something readers see.
+
+What each screen does:
+- **Home**: next issue, latest issue state, story pool size and subscriber count; the issues table; recent runs; and a **launch checklist** built from the assignment (slides 41–42), ticked from real state (domain set? test email sent? 3 practice issues?). "Start issue N" runs the newsroom.
+- **Drafts and issues**: every issue with its newsroom progress (9 steps, read from the hand-in files in `drafts/NNN/`), whether the code checks pass, and its state (Ready for review, Needs fixes, Published, Sent, Expired, Thrown away).
+- **Newsroom activity** (the lecture's activity screen): **The conversation** turns each hand-in file into a message, e.g. "Critic to writer · Review of the draft: Sent the draft back with 8 notes", with the agent's brief and "Show details". **Step by step** is the timeline; "Show the technical log too" adds the commands. While a run is going, both update live. Built by `src/studio-conversation.mjs` (tested on issue 001's real files).
+- **Issue review**: every text field with live length counters (the CONTRACT limits). Saving re-runs the code checks and logs your change to `drafts/NNN/09-human-edits.md`; the writer reads those files to learn your rules (slide 23, step 7). Beside it: the **approval checklist**, email and web preview, "Ask for a rewrite" and the hand-in files.
+- **Story pool** and **Sources**: what the collector found, and every page code opened (collector or WebFetch hook) with the issues that cite it.
+- **Settings** and **Notifications**: practice mode, schedule, mailing list, website, the agents' allowed and forbidden tools; runs finished or failed, drafts ready, drafts expired.
+- Claude Code runs with `--output-format stream-json`; `activity()` turns each event into a line like "Scout · Find stories" or "wrote drafts/002/01-pitches.json".
+
+**The approval gate** (`sendGate()` in `src/studio-lib.mjs`, tested in `test/studio.test.mjs`). Approve stays disabled until:
+1. every code check passes;
+2. the link check ran **after your last edit**;
+3. a test email went to *your* address (`STUDIO_TEST_EMAIL`) **after your last edit**;
+4. the draft hasn't expired (not approved by 14:00 on issue day → thrown away, slide 4);
+5. outside practice mode, you type `SEND TO LIST`.
+Approve then commits your edits to the `issue-NNN` branch, merges its PR (the website deploys) and, only in live mode, tells Buttondown to send. The server re-checks the gate when you click, so a hand-made request can't skip it.
+
+**Practice mode** (`studio.config.json`, on by default): approving never sends to the list. It's switched off only by editing the file by hand, never from Studio and never by an agent: a "one-way switch" the human keeps (slide 29).
+
+**The schedule:** every 14 days from 7 Dec 2026; the newsroom starts at 02:30 the day before. It only starts from a clean `main` branch, and only while Studio is open.
+
+**Agents Studio starts** get a fixed tool list. They may commit and push an `issue-*` branch and open a PR. They may **not** merge, force-push or send email; in headless mode, anything not on the list is refused.
+
+**Buttondown detail worth knowing:** `POST /v1/emails` *sends at once* if you leave out `status`, because the default is `about_to_send`. So every draft request says `status: "draft"`, and a test checks it.
+
 ### Automation: `.github/workflows/`
 - [check.yml](../.github/workflows/check.yml) runs on every **pull request**: tests, validator + link check on every issue, build. This is the code gate in front of your human gate.
 - [deploy.yml](../.github/workflows/deploy.yml) runs on every push to `main` (a merged PR): tests, build, publish `site/` to **GitHub Pages**.
@@ -204,9 +235,9 @@ Chronology of this session:
 |---|---|---|
 | Biweekly | Daily (lecture) | Tournaments move slower than AI news; one person can review every issue |
 | Static site + Buttondown | Own server with listmonk (lecture) | Free, nothing to maintain, no server to secure. Cost: no database or vector search, not needed at this scale |
-| Claude Code subagents | API calls in GitHub Actions | No API key or extra cost; you trigger runs. Cost: not fully automatic |
+| Claude Code subagents | API calls in GitHub Actions | No API key or extra cost. Studio's scheduler starts runs, but only while Studio is open on your laptop |
 | Standings from PGN | Let agents report scores | Models misremember numbers; code doesn't |
-| PR merge = approval | A custom review page (lecture's Studio) | GitHub already gives diff, comments, edit and history for free |
+| Local Studio + PR merge | A hosted Studio on a server (lecture) | Studio runs on your laptop only (127.0.0.1, answers only to localhost and refuses posts from other websites), so there is no admin page on the internet to attack. Approving in Studio merges the PR, so GitHub still keeps the history |
 | Zero dependencies | Astro, React, npm packages | Nothing to install or break; easy to audit |
 | Web fonts self-hosted | Google Fonts link | The privacy page promises no third-party tracking |
 
@@ -225,6 +256,8 @@ Chronology of this session:
 ---
 
 ## 9. How to run things
+
+- `npm run studio`: open the control panel in your browser
 
 ```
 npm test                                    # all tests
