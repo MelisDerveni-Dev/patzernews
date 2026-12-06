@@ -130,11 +130,16 @@ A **hook** is a command Claude Code runs automatically around a tool call. They'
 **What:** your control panel (lecture slide 11), a small web app that runs only on your computer. Start it with `npm run studio`; it opens `http://127.0.0.1:4321` in your browser. No sign-in: it only answers requests from this computer.
 **Why:** the lecture's morning routine (slide 23) needs one place to: start the newsroom, watch the agents work, edit the draft, preview it, ask for a rewrite, send yourself a test, and approve.
 
+It's laid out like the lecture's Studio: a sidebar (Newsletter, Research, Publishing; Notifications at the top; Practice mode, Settings and a dark-mode switch at the bottom) and one white panel. It's deliberately plainer than the newsletter: it's a tool, not something readers see.
+
 What each screen does:
-- **Newsroom** (home): every issue with a 9-square progress strip (one square per newsroom step, read from the hand-in files in `drafts/NNN/`), its state (Ready, Needs fixes, Published, Sent, Expired, Thrown away), a "Run" button for the next issue, the live activity feed, and cards for the schedule, story pool, mailing list and website.
-- **Issue review**: every text field of the issue with live length counters (the CONTRACT limits). Saving re-runs the code checks and logs your change to `drafts/NNN/09-human-edits.md`; the writer reads those files to learn your rules (slide 23, step 7). Beside it: web and email preview, "Ask for a rewrite" (the writer agent redoes one story), the hand-in files, and the **approval checklist**.
-- **Story pool**: what the collector found (elite events with leaders, news items).
-- **Run pages**: a live feed of one job. Claude Code runs with `--output-format stream-json`; `activity()` turns each event into a line like "scout · Find stories" or "wrote drafts/002/01-pitches.json".
+- **Home**: next issue, latest issue state, story pool size and subscriber count; the issues table; recent runs; and a **launch checklist** built from the assignment (slides 41–42), ticked from real state (domain set? test email sent? 3 practice issues?). "Start issue N" runs the newsroom.
+- **Drafts and issues**: every issue with its newsroom progress (9 steps, read from the hand-in files in `drafts/NNN/`), whether the code checks pass, and its state (Ready for review, Needs fixes, Published, Sent, Expired, Thrown away).
+- **Newsroom activity** (the lecture's activity screen): **The conversation** turns each hand-in file into a message, e.g. "Critic to writer · Review of the draft: Sent the draft back with 8 notes", with the agent's brief and "Show details". **Step by step** is the timeline; "Show the technical log too" adds the commands. While a run is going, both update live. Built by `src/studio-conversation.mjs` (tested on issue 001's real files).
+- **Issue review**: every text field with live length counters (the CONTRACT limits). Saving re-runs the code checks and logs your change to `drafts/NNN/09-human-edits.md`; the writer reads those files to learn your rules (slide 23, step 7). Beside it: the **approval checklist**, email and web preview, "Ask for a rewrite" and the hand-in files.
+- **Story pool** and **Sources**: what the collector found, and every page code opened (collector or WebFetch hook) with the issues that cite it.
+- **Settings** and **Notifications**: practice mode, schedule, mailing list, website, the agents' allowed and forbidden tools; runs finished or failed, drafts ready, drafts expired.
+- Claude Code runs with `--output-format stream-json`; `activity()` turns each event into a line like "Scout · Find stories" or "wrote drafts/002/01-pitches.json".
 
 **The approval gate** (`sendGate()` in `src/studio-lib.mjs`, tested in `test/studio.test.mjs`). Approve stays disabled until:
 1. every code check passes;

@@ -17,6 +17,7 @@ import { join, dirname, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderIssue, renderEmail, esc, fmtDate } from '../src/render.mjs';
 import { validateIssue } from '../src/validate.mjs';
+import { conversation, stepsFromRun, stepsFromMessages, ago } from '../src/studio-conversation.mjs';
 import { pad3, pipeline, nextSlot, dueNow, issueState, sendGate, bd, emailSubject, editableFields, applyEdits, activity, parseEnv, mdToHtml } from '../src/studio-lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -349,84 +350,175 @@ async function tick() {
 setInterval(tick, 60_000);
 
 // ---------------------------------------------------------------- Pages
-const VS = '︎';
+// An app layout (sidebar + panel), not the newsletter's newspaper look: this is a tool for the editor.
 const two = (x) => String(x).padStart(2, '0');
 const when = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+const hhmm = (d) => (d ? new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '');
+// Run-log times are "HH:MM:SS" (from today's run); file times are dates and get a weekday when not today.
+const stepTime = (t) => {
+  if (!t) return '';
+  if (typeof t === 'string' && /^\d\d:\d\d/.test(t)) return t.slice(0, 5);
+  const d = new Date(t);
+  return d.toDateString() === new Date().toDateString() ? hhmm(d) : `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${hhmm(d)}`;
+};
+const dur = (a, b) => { const m = Math.round((new Date(b || Date.now()) - new Date(a)) / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim(); };
 const STATE_LABEL = { ready: 'Ready for review', 'needs-fixes': 'Needs fixes', approved: 'Published', sent: 'Sent', expired: 'Expired', discarded: 'Thrown away', drafting: 'In the newsroom' };
+const BELL = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8a4 4 0 0 0-4 4v2.4L2.8 10.6v.9h10.4v-.9L12 8.2V5.8a4 4 0 0 0-4-4Zm-1.6 11a1.6 1.6 0 0 0 3.2 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+let unread = 0;
+
+const NAV = [
+  ['Newsletter', [['/', 'Home'], ['/issues', 'Drafts and issues'], ['/activity', 'Newsroom activity']]],
+  ['Research', [['/pool', 'Story pool'], ['/sources', 'Sources']]],
+  ['Publishing', [['/site/index.html', 'Website preview'], ['/settings#mailing', 'Mailing list']]],
+];
 
 function shell(title, body, { active = '', flash = '' } = {}) {
-  const slot = scfg.schedule?.first_issue_date ? nextSlot(scfg.schedule) : null;
-  const nav = [['/', 'Newsroom'], ['/pool', 'Story pool'], ['/site/index.html', 'Website']].map(([h, l]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const nav = NAV.map(([g, items]) => `<p class="sb-group">${g}</p><nav aria-label="${g}">${items.map(([h, l]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`).join('');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>${esc(title)} · Studio</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231e4a38'/><rect width='8' height='8' fill='%23f5f0e6'/><rect x='8' y='8' width='8' height='8' fill='%23f5f0e6'/></svg>">
-<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/studio.css"></head>
-<body class="studio"><a class="skip" href="#main">Skip to content</a>
-<header class="masthead st-mast"><div class="wrap">
-  <div class="mast-bar"><p class="mast-motto">Studio · local only · 127.0.0.1</p><nav aria-label="Studio">${nav}</nav></div>
-  <div class="mast-flag st-flag"><a class="wordmark" href="/"><span class="wm-knight" aria-hidden="true">♞${VS}</span>Patzer<em>News</em></a><span class="st-badge">Studio</span></div>
-  <p class="mast-dateline">${PRACTICE ? '<span class="st-practice">Practice mode: nothing reaches subscribers</span>' : '<span class="st-live">Live mode: approve sends to the list</span>'}${slot ? `<span>Next issue ${esc(fmtDate(slot.issueDate))}</span><span>Newsroom ${esc(when(slot.runAt.toISOString()))}</span>` : ''}</p>
-</div></header>
-<main id="main">${flash ? `<div class="wrap"><p class="st-flash" role="status">${flash}</p></div>` : ''}${body}</main>
-<footer class="site-foot"><div class="wrap foot-grid"><p class="foot-brand"><span>Agents write, code checks, a human approves. Studio only runs on this computer.</span></p>
-<p class="foot-links"><a href="${esc(cfg.site_url)}/">Live site</a><a href="https://github.com/MelisDerveni-Dev/patzernews/pulls">Pull requests</a></p></div></footer>
-<script src="/assets/studio.js" defer></script></body></html>`;
+<title>${esc(title)} · PatzerNews Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231e4a38'/><rect x='3' y='3' width='5' height='5' fill='%23f5f0e6'/><rect x='8' y='8' width='5' height='5' fill='%23f5f0e6'/></svg>">
+<script>try{const t=localStorage.getItem('st-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/studio.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="app">
+<aside class="sb">
+  <a class="brand" href="/"><span class="brand-k" aria-hidden="true">♞&#xFE0E;</span><span class="brand-w">Patzer<i>News</i></span><span class="brand-s">Studio</span></a>
+  <a class="notif${active === '/notifications' ? ' on' : ''}" href="/notifications">${BELL}<span>Notifications</span>${unread ? `<span class="badge">${unread}</span>` : ''}</a>
+  ${nav}
+  <div class="sb-foot">
+    <a class="mode ${PRACTICE ? '' : 'live'}" href="/settings#practice">${PRACTICE ? 'Practice mode' : 'Live mode'}</a>
+    <a href="/settings"${active === '/settings' ? ' aria-current="page"' : ''}>Settings</a>
+    <button type="button" class="sb-btn" data-theme-toggle>Dark</button>
+  </div>
+</aside>
+<main class="main" id="main"><div class="panel">${flash ? `<p class="flash" role="status">${flash}</p>` : ''}${body}</div></main>
+</div><script src="/assets/studio.js" defer></script></body></html>`;
 }
 
-const steps = (p) => `<span class="st-steps" title="${p.done} of ${p.total} newsroom steps">${p.steps.map((s) => `<span class="${s.done ? 'on' : ''}" title="${esc(s.label)}"></span>`).join('')}</span>`;
-const tag = (st) => `<span class="st-tag st-${st}">${esc(STATE_LABEL[st] || st)}</span>`;
-const btn = (action, label, { cls = '', fields = '', disabled = false, title = '' } = {}) =>
-  `<form method="post" action="${action}" class="st-inline">${fields}<button class="st-btn ${cls}"${disabled ? ' disabled' : ''}${title ? ` title="${esc(title)}"` : ''}>${label}</button></form>`;
+const head = ({ crumb, href = '#', title, sub = '', actions = '' }) => `<header class="ph"><div class="ph-text">${crumb ? `<a class="crumb" href="${href}">${esc(crumb)}</a>` : ''}<h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${actions ? `<div class="ph-actions">${actions}</div>` : ''}</header>`;
+const pill = (text, cls = '') => `<span class="pill ${cls}">${esc(text)}</span>`;
+const statePill = (st) => pill(STATE_LABEL[st] || st, `s-${st}`);
+const btn = (action, label, { cls = '', fields = '', disabled = false } = {}) =>
+  `<form method="post" action="${action}" class="inline">${fields}<button class="btn ${cls}"${disabled ? ' disabled' : ''}>${label}</button></form>`;
+const seg = (p) => `<span class="seg" title="${p.done} of ${p.total} newsroom steps">${p.steps.map((s) => `<i class="${s.done ? 'on' : ''}" title="${esc(s.label)}"></i>`).join('')}</span><span class="seg-n">${p.done}/${p.total}</span>`;
+const card = (title, inner, { sub = '', id = '', cls = '' } = {}) => `<section class="card ${cls}"${id ? ` id="${id}"` : ''}>${title ? `<h2>${title}</h2>` : ''}${sub ? `<p class="card-sub">${sub}</p>` : ''}${inner}</section>`;
+const dl = (rows) => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const warn = (t) => `<span class="warn">${esc(t)}</span>`;
 
-function feed(job, { live = false } = {}) {
-  const items = job.lines.slice(-400).map((l) => `<li class="k-${esc(l.kind)}"><span class="t">${esc(l.t)}</span><span class="w">${esc(l.who || '')}</span><span class="x">${esc(l.text)}</span></li>`).join('');
-  return `<ol class="st-feed"${live ? ` data-live="${esc(job.id)}"` : ''} aria-live="polite">${items || '<li class="k-say"><span class="t"></span><span class="w"></span><span class="x">Waiting for the first event…</span></li>'}</ol>`;
+async function issuesWithState() {
+  const list = await Promise.all((await listIssueNumbers()).map(loadIssue));
+  return list.map((x) => ({ ...x, st: x.editable ? issueState(x.issue, x.record, { errors: x.errors, approveBy: APPROVE_BY }) : x.record.discarded_at ? 'discarded' : 'drafting' }));
+}
+
+function issueRows(list) {
+  if (!list.length) return '<p class="empty">No issues yet. Start the newsroom to write the first one.</p>';
+  return `<table class="tbl"><thead><tr><th>No.</th><th>Subject</th><th>Date</th><th>Newsroom</th><th>Checks</th><th>State</th><th><span class="vh">Open</span></th></tr></thead><tbody>
+${list.map((x) => `<tr><td class="mono">${x.N}</td><td class="strong"><a href="/issue/${x.n}">${esc(x.issue?.subject || 'Newsroom at work…')}</a></td><td class="nowrap">${x.issue ? esc(fmtDate(x.issue.date)) : ''}</td><td class="nowrap">${seg(x.progress)}</td><td>${x.issue ? (x.errors.length ? pill(`${x.errors.length} failing`, 's-needs-fixes') : pill('Pass', 's-ok')) : ''}</td><td>${statePill(x.st)}</td><td class="nowrap right"><a href="/activity/${x.n}">Activity</a></td></tr>`).join('')}
+</tbody></table>`;
 }
 
 async function homePage(flash) {
-  const nums = await listIssueNumbers();
-  const issues = await Promise.all(nums.map(loadIssue));
-  const rows = issues.map((x) => {
-    const st = x.editable ? issueState(x.issue, x.record, { errors: x.errors, approveBy: APPROVE_BY }) : x.record.discarded_at ? 'discarded' : 'drafting';
-    return `<li><a class="st-issue" href="/issue/${x.n}">
-  <span class="no dark">${x.N}</span>
-  <span class="st-i-main"><span class="st-i-sub">${esc(x.issue?.subject || 'Newsroom at work…')}</span>
-  <span class="st-i-meta">${x.issue ? esc(fmtDate(x.issue.date)) : ''}${x.issue?.practice ? ' · practice' : ''}</span></span>
-  ${steps(x.progress)}${tag(st)}</a></li>`;
-  }).join('') || '<li class="st-empty">No issues yet. Start the newsroom on the right.</li>';
-
-  const cur = running('newsroom') || running();
-  const last = cur || (history[0] && (jobs.get(history[0].id) || await loadRun(history[0])));
-  const recent = history.slice(0, 8).map((h) => `<tr><td><a href="/run/${esc(h.id)}">${esc(h.label)}</a></td><td class="m">${esc(when(h.started))}</td><td><span class="st-tag st-${h.status === 'ok' ? 'approved' : 'needs-fixes'}">${h.status === 'ok' ? 'OK' : 'Failed'}</span></td></tr>`).join('');
-
+  const list = await issuesWithState();
+  const latest = list[0];
   const pool = await latestPool();
   const subs = await subscribers();
   const slot = scfg.schedule?.first_issue_date ? nextSlot(scfg.schedule) : null;
   const n = await nextIssueNumber();
-  const card = (label, inner) => `<section class="st-card"><p class="sub-kicker">${label}</p>${inner}</section>`;
+  const job = running('newsroom');
+  const practiceDone = list.filter((x) => x.issue?.practice && ['approved', 'sent'].includes(x.st)).length;
+  const tested = Object.values(state.issues).some((r) => r.test?.at);
+  const check = (ok, label, detail) => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span><span><b>${label}</b><small>${detail}</small></span></li>`;
+  const recent = history.slice(0, 6).map((h) => `<li><a href="/run/${esc(h.id)}">${esc(h.label)}</a><span class="muted">${esc(ago(h.started))}</span>${pill(h.status === 'ok' ? 'Finished' : h.status === 'running' ? 'Running' : 'Failed', h.status === 'ok' ? 's-ok' : 's-needs-fixes')}</li>`).join('');
 
-  return shell('Newsroom', `<div class="wrap st-grid">
-<div class="st-main">
-  <h1 class="st-h1">Newsroom</h1>
-  <h2 class="section-label st-label">Issues</h2>
-  <ol class="st-issues">${rows}</ol>
-  <h2 class="section-label st-label">${cur ? 'Live: ' + esc(cur.label) : 'Newsroom activity'}</h2>
-  ${last ? `${cur ? '' : `<p class="st-note">Last run: <a href="/run/${esc(last.id)}">${esc(last.label)}</a>, ${esc(when(last.started))}</p>`}${feed(last, { live: Boolean(cur) })}` : '<p class="st-note">Nothing has run yet.</p>'}
-  ${recent ? `<table class="standings st-runs"><caption>Recent runs</caption><tbody>${recent}</tbody></table>` : ''}
+  return shell('Home', `${head({ title: 'Home', sub: slot ? `Next issue ${esc(fmtDate(slot.issueDate))}. The newsroom starts ${esc(when(slot.runAt.toISOString()))}; approve by ${esc(when(slot.approveBy.toISOString()))}.` : 'No schedule set.',
+    actions: btn('/actions/newsroom', `Start issue ${pad3(n)}`, { cls: 'primary', fields: `<input type="hidden" name="n" value="${n}">`, disabled: Boolean(job) }) })}
+${job ? `<a class="live-banner" href="/activity/${job.issue}"><span class="dot"></span><b>The newsroom is writing issue ${pad3(job.issue)}</b><span>${esc(job.lines.filter((l) => l.kind === 'agent').at(-1)?.text || 'Starting')} · ${esc(dur(job.started))}</span><span class="go">Watch →</span></a>` : ''}
+<div class="stats">
+  <div class="stat"><p>Next issue</p><b>${slot ? esc(new Date(`${slot.issueDate}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) : '–'}</b><small>every ${esc(scfg.schedule?.every_days || 14)} days${scfg.schedule?.enabled ? '' : ' · schedule off'}</small></div>
+  <div class="stat"><p>Latest issue</p><b>${latest ? `No. ${latest.N}` : '–'}</b><small>${latest ? statePill(latest.st) : 'none yet'}</small></div>
+  <div class="stat"><p>Story pool</p><b>${pool ? `${pool.tournaments.length} <span>events</span> · ${pool.news.length} <span>news</span>` : '–'}</b><small>${pool ? `collected ${esc(ago(pool.collected_at))}` : 'run the collector'}</small></div>
+  <div class="stat"><p>Subscribers</p><b>${subs?.value ?? '–'}</b><small>${env.BUTTONDOWN_API_KEY ? (subs?.error ? 'Buttondown error' : 'confirmed, on Buttondown') : 'Buttondown not connected'}</small></div>
 </div>
-<aside class="st-rail">
-  ${card('Start the newsroom', `<form method="post" action="/actions/newsroom" class="st-form"><label for="n">Issue number</label><div class="row"><input id="n" name="n" type="number" min="1" value="${n}"><button class="st-btn"${running('newsroom') ? ' disabled' : ''}>Run</button></div>
-  <p class="fine">Runs <code>/new-issue</code> with Claude Code: scout, editor, researchers, writer, critic, test reader, fact-checker, voice editor, then the code checks and a pull request. About 30–60 minutes.</p></form>`)}
-  ${card('Schedule', slot ? `<dl class="st-dl"><dt>Next issue</dt><dd>${esc(fmtDate(slot.issueDate))}</dd><dt>Newsroom starts</dt><dd>${esc(when(slot.runAt.toISOString()))}${state.schedule.last_slot === slot.issueDate ? ' (done)' : ''}</dd><dt>Approve by</dt><dd>${esc(when(slot.approveBy.toISOString()))}</dd><dt>Status</dt><dd>${scfg.schedule.enabled ? 'On, while Studio is open' : 'Off'}</dd>${state.schedule.last_result ? `<dt>Last</dt><dd>${esc(state.schedule.last_result.split('. ')[0])}</dd>` : ''}</dl>
-  <p class="fine">Every ${scfg.schedule.every_days} days. A draft nobody approves by the deadline is thrown away. Change it in <code>studio.config.json</code>.</p>` : '<p class="fine">No schedule in studio.config.json.</p>')}
-  ${card('Story pool', `${pool ? `<p class="st-big">${pool.tournaments.length}<small> elite events</small> · ${pool.news.length}<small> news items</small></p><p class="fine">Collected ${esc(when(pool.collected_at))}. <a href="/pool">Open the pool</a></p>` : '<p class="fine">No pool yet.</p>'}
-  ${btn('/actions/collect', 'Run the collector', { cls: 'ghost', disabled: Boolean(running('collect')) })}`)}
-  ${card('Mailing list', `<dl class="st-dl"><dt>Buttondown</dt><dd>${env.BUTTONDOWN_API_KEY ? 'API key set' : '<span class="st-warn">No API key in .env</span>'}</dd>
-  <dt>Subscribers</dt><dd>${subs ? (subs.value ?? `<span class="st-warn">${esc(subs.error)}</span>`) : '–'}</dd>
-  <dt>Test address</dt><dd>${env.STUDIO_TEST_EMAIL ? esc(env.STUDIO_TEST_EMAIL) : '<span class="st-warn">STUDIO_TEST_EMAIL not set</span>'}</dd>
-  <dt>Sign-up form</dt><dd>${cfg.buttondown_username ? 'On the website' : '<span class="st-warn">Off until buttondown_username is set</span>'}</dd></dl>`)}
-  ${card('Website', `<p class="fine">Studio builds the site from the issues in this checkout. GitHub publishes it when an issue is merged.</p>${btn('/actions/build', 'Build the site', { cls: 'ghost' })} <a class="st-link" href="/site/index.html">Preview the build</a>`)}
-</aside></div>`, { active: '/', flash });
+<div class="cols">
+  <div>
+    ${card('Issues', issueRows(list.slice(0, 5)), { sub: 'Every draft the newsroom has written, newest first.' })}
+    ${card('Recent runs', recent ? `<ul class="runs">${recent}</ul>` : '<p class="empty">Nothing has run from Studio yet.</p>')}
+  </div>
+  <div>
+    ${card('Launch checklist', `<ul class="checklist">
+      ${check(true, 'Reader in one sentence', 'SPEC.md: a club player, 1200–2000, who follows elite chess')}
+      ${check(list.some((x) => x.issue && !x.errors.length), 'Agents write, code checks', 'Eight agents, six code checks')}
+      ${check(true, 'You approve every issue', 'Studio approval gate, practice mode by default')}
+      ${check(practiceDone >= 3, 'Three practice issues', `${practiceDone} of 3 reviewed`)}
+      ${check(Boolean(env.BUTTONDOWN_API_KEY && cfg.buttondown_username), 'List with double opt-in', cfg.buttondown_username ? 'Buttondown username set' : 'Create Buttondown, set buttondown_username and the API key')}
+      ${check(tested, 'A test email lands in the inbox', tested ? 'Sent from Studio' : 'Send a test from an issue')}
+      ${check(Boolean(cfg.domain), 'Your own domain', cfg.domain ? esc(cfg.domain) : 'Claim the .me domain, set DNS')}
+      ${check(!PRACTICE, 'Launch', PRACTICE ? 'Practice mode is on' : 'Live')}
+    </ul>`, { sub: 'The assignment, from the lecture (slides 41–42).' })}
+  </div>
+</div>`, { active: '/', flash });
+}
+
+async function issuesPage(flash) {
+  return shell('Drafts and issues', `${head({ title: 'Drafts and issues', sub: 'Open one to edit, preview, test and approve it.' })}${card('', issueRows(await issuesWithState()))}`, { active: '/issues', flash });
+}
+
+// ---- Newsroom activity: the conversation and the step-by-step timeline
+async function readHandins(N) {
+  const names = await readdir(`drafts/${N}`).catch(() => []);
+  return Promise.all(names.map(async (name) => ({ name, text: await readFile(`drafts/${N}/${name}`, 'utf8').catch(() => ''), mtime: (await stat(`drafts/${N}/${name}`).catch(() => null))?.mtime })));
+}
+let briefs = null;
+async function agentBriefs() {
+  if (briefs) return briefs;
+  briefs = {};
+  for (const f of await readdir('.claude/agents').catch(() => [])) {
+    const d = (await readFile(`.claude/agents/${f}`, 'utf8')).match(/^description:\s*(.+)$/m)?.[1] || '';
+    briefs[f.replace(/\.md$/, '')] = d.replace(/^PatzerNews [\w -]+?\.\s*/, '');
+  }
+  return briefs;
+}
+function convHtml(msgs, N) {
+  if (!msgs.length) return '<p class="empty">No hand-ins yet. The scout is first.</p>';
+  return msgs.map((m) => `<article class="msg">
+  <header><b>${esc(m.who)}</b><span class="to">to ${esc(m.to)}</span>${pill(m.tag)}<time>${esc(ago(m.time))}</time></header>
+  ${m.brief ? `<p class="brief">${esc(m.brief)}</p>` : ''}
+  <p class="say">${esc(m.text)}</p>
+  ${m.details.length || m.file ? `<details><summary>Show details</summary>${m.details.length ? `<ul>${m.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}${m.file && /^\d\d-/.test(m.file) ? `<a class="file" href="/file/${N}/${esc(m.file)}">${esc(m.file)}</a>` : ''}</details>` : ''}
+</article>`).join('');
+}
+function stepsHtml(steps, { live = '' } = {}) {
+  return `<label class="techtoggle"><input type="checkbox" data-tech-toggle> Show the technical log too</label>
+<ol class="steps"${live ? ` data-live="${esc(live)}"` : ''}>${steps.map((s) => `<li class="l-${s.level}"><time>${esc(stepTime(s.t))}</time><span>${esc(s.text)}</span></li>`).join('') || '<li class="l-line"><time></time><span>Waiting for the first step…</span></li>'}</ol>`;
+}
+
+async function activityPage(n, { part = '' } = {}) {
+  if (!n) {
+    const nums = await listIssueNumbers();
+    n = running('newsroom')?.issue || nums[0];
+    if (!n) return shell('Newsroom activity', `${head({ title: 'Newsroom activity', sub: 'Nothing has run yet.' })}`, { active: '/activity' });
+  }
+  const x = await loadIssue(n);
+  const files = await readHandins(x.N);
+  const final = x.editable ? { name: `${x.N}.json`, mtime: (await stat(`issues/${x.N}.json`).catch(() => null))?.mtime, errors: (await fullCheck(x.file)).errors } : null;
+  const msgs = conversation(files, { briefs: await agentBriefs(), final });
+  if (part === 'conv') return convHtml(msgs, x.N);
+  const job = [...jobs.values()].filter((j) => j.kind === 'newsroom' && j.issue === n).at(-1)
+    || await (async () => { const h = history.find((r) => r.kind === 'newsroom' && r.issue === n); return h ? loadRun(h) : null; })();
+  const live = job?.status === 'running';
+  const steps = job ? stepsFromRun(job.lines) : stepsFromMessages(msgs);
+  const today = x.issue?.date === new Date().toISOString().slice(0, 10);
+  const status = live ? 'Newsroom at work' : !x.issue ? 'Not started' : x.errors.length || final?.errors?.length ? 'Draft needs fixes' : 'Draft ready';
+  const times = msgs.map((m) => m.time).filter(Boolean).map((t) => new Date(t));
+  const meta = job ? `Job ${esc(job.id.slice(0, 8))} · started ${esc(ago(job.started))}${job.ended ? ` · took ${esc(dur(job.started, job.ended))}` : ''}`
+    : times.length ? `Run outside Studio · last hand-in ${esc(ago(new Date(Math.max(...times))))}` : '';
+  return shell(`Activity: ${x.N}`, `${head({ crumb: 'Newsroom activity', href: '/activity', title: live ? 'The newsroom is writing' : today ? 'Today\'s issue' : `Issue ${x.N}`,
+    sub: live ? 'This page follows the agents as they hand in their work.' : 'This job is over. Below is everything that was said and done.',
+    actions: x.issue ? `<a class="btn primary" href="/issue/${n}">Review the draft</a>` : '' })}
+<div class="runline"><b>${status}</b>${pill(live ? 'Running' : job?.status === 'failed' ? 'Failed' : 'Finished', live ? 's-drafting' : job?.status === 'failed' ? 's-needs-fixes' : 's-ok')}<span class="muted">${meta}</span></div>
+<div class="act">
+  <section><h2>The conversation</h2><p class="card-sub">What the members of the newsroom told each other and handed in.</p><div class="conv"${live ? ` data-refresh="/activity/${n}?part=conv"` : ''}>${convHtml(msgs, x.N)}</div></section>
+  <section><h2>Step by step</h2><p class="card-sub">What each one did, in order.</p>${stepsHtml(steps, { live: live ? job.id : '' })}</section>
+</div>`, { active: '/activity' });
 }
 
 async function loadRun(h) {
@@ -439,21 +531,16 @@ async function latestPool() {
   return files.length ? readJson(`data/pool/${files.at(-1)}`, null) : null;
 }
 
+// ---- Review
 const LIMITS = { subject: [10, 70, 'chars'], preheader: [10, 110, 'chars'], intro: [10, 60, 'words'], headline: [10, 90, 'chars'], body: [40, 130, 'words'], why: [10, 45, 'words'], title: [5, 80, 'chars'], text: [20, 80, 'words'], hwhy: [5, 30, 'words'] };
-function field(path, value, label, kind, rows = 2) {
+function field(path, value, label, kind) {
   const [min, max, unit] = LIMITS[kind];
-  const big = unit === 'words' && max > 45;
-  return `<label class="st-field"><span class="st-fl">${esc(label)}<span class="st-count" data-min="${min}" data-max="${max}" data-unit="${unit}"></span></span>
-<textarea name="${esc(path)}" rows="${big ? 7 : rows}">${esc(value)}</textarea></label>`;
+  return `<label class="field"><span class="fl">${esc(label)}<span class="count" data-min="${min}" data-max="${max}" data-unit="${unit}"></span></span><textarea name="${esc(path)}" rows="1" class="k-${kind}">${esc(value)}</textarea></label>`;
 }
 
 async function issuePage(n, flash) {
   const x = await loadIssue(n);
-  if (!x.issue) {
-    const job = running('newsroom');
-    return shell(`Issue ${x.N}`, `<div class="wrap st-narrow"><p class="kicker">No. ${x.N}</p><h1 class="st-h1">The newsroom is working on this issue</h1>
-${steps(x.progress)}<ul class="st-handins">${x.drafts.map((f) => `<li><a href="/file/${x.N}/${esc(f)}">${esc(f)}</a></li>`).join('')}</ul>${job ? feed(job, { live: true }) : ''}</div>`, { flash });
-  }
+  if (!x.issue) return activityPage(n);
   const { issue, record } = x;
   const chk = x.editable ? await fullCheck(x.file) : { ok: !x.errors.length, errors: x.errors };
   const st = x.editable ? issueState(issue, record, { errors: chk.errors, approveBy: APPROVE_BY }) : 'drafting';
@@ -461,79 +548,138 @@ ${steps(x.progress)}<ul class="st-handins">${x.drafts.map((f) => `<li><a href="/
   const gate = sendGate({ issue, record, errors: chk.errors, practiceMode: PRACTICE, confirm: 'SEND TO LIST', approveBy: APPROVE_BY });
   const pr = x.editable ? await prFor(n) : null;
   const after = (t) => t && (!record.edited_at || t >= record.edited_at);
-  const check = (ok, label, detail, action) => `<li class="${ok ? 'ok' : 'todo'}"><span class="st-mark" aria-hidden="true">${ok ? '✓' : '·'}</span><span class="st-cl">${label}<small>${detail}</small></span>${action || ''}</li>`;
   const ro = !x.editable || ['sent', 'discarded', 'approved'].includes(st);
+  const row = (ok, label, detail, action = '') => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span><span><b>${label}</b><small>${detail}</small></span>${ro ? '' : action}</li>`;
 
-  const gatePanel = `<section class="st-card st-gate" aria-labelledby="gate-h"><p class="sub-kicker" id="gate-h">Approval</p>
-<ol class="st-checks">
-${check(chk.ok, 'Code checks', chk.ok ? 'Shape, voice, audience, sources: all pass' : `${chk.errors.length} problem(s), listed below`)}
-${check(record.links?.ok && after(record.links.at), 'Link check', record.links ? `${esc(record.links.summary || '')} · ${esc(when(record.links.at))}${after(record.links.at) ? '' : ' · before your last edit'}` : 'Not run yet', ro ? '' : btn(`/issue/${n}/links`, 'Run', { cls: 'ghost small' }))}
-${check(after(record.test?.at), 'Test email to yourself', record.test ? `${esc(record.test.to)} · ${esc(when(record.test.at))}${after(record.test.at) ? '' : ' · before your last edit'}` : 'Not sent yet', ro ? '' : btn(`/issue/${n}/test`, 'Send', { cls: 'ghost small', disabled: !chk.ok }))}
-${check(['approved', 'sent'].includes(st), 'Approve', record.approved_at ? `${esc(when(record.approved_at))} · ${esc(record.mode)}` : gate.mode === 'practice' ? 'Practice: merges the PR, sends nothing to the list' : 'Merges the PR and sends to every subscriber')}
-</ol>
-${ro || ['approved'].includes(st) ? '' : `<form method="post" action="/issue/${n}/approve" class="st-form st-approve">
-${gate.mode === 'list' ? '<label for="confirm">Type <strong>SEND TO LIST</strong> to confirm</label><input id="confirm" name="confirm" autocomplete="off" required>' : ''}
-<button class="st-btn"${gate.ok ? '' : ' disabled'}>${gate.mode === 'practice' ? 'Approve (practice)' : 'Approve and send'}</button>
-${gate.ok ? '' : `<p class="fine st-reasons">${gate.reasons.map(esc).join(' · ')}</p>`}</form>
-${btn(`/issue/${n}/discard`, 'Throw this draft away', { cls: 'quiet' })}`}
-${pr ? `<p class="fine">Pull request <a href="${esc(pr.url)}">#${pr.number}</a> · ${esc(pr.state.toLowerCase())}</p>` : ''}
-</section>`;
+  const approval = card('Approval', `<ul class="checklist">
+${row(chk.ok, 'Code checks', chk.ok ? 'Shape, voice, audience, sources: all pass' : `${chk.errors.length} problem(s), listed on the left`)}
+${row(record.links?.ok && after(record.links.at), 'Link check', record.links ? `${esc(record.links.summary || '')} · ${esc(ago(record.links.at))}${after(record.links.at) ? '' : ' · before your last edit'}` : 'Not run yet', btn(`/issue/${n}/links`, 'Run', { cls: 'sm' }))}
+${row(after(record.test?.at), 'Test email to yourself', record.test ? `${esc(record.test.to)} · ${esc(ago(record.test.at))}${after(record.test.at) ? '' : ' · before your last edit'}` : 'Not sent yet', btn(`/issue/${n}/test`, 'Send', { cls: 'sm', disabled: !chk.ok }))}
+${row(['approved', 'sent'].includes(st), 'Approve', record.approved_at ? `${esc(when(record.approved_at))} · ${esc(record.mode)}` : gate.mode === 'practice' ? 'Practice: merges the pull request, sends nothing to the list' : 'Merges the pull request and sends to every subscriber')}
+</ul>
+${ro || st === 'approved' ? '' : `<form method="post" action="/issue/${n}/approve" class="approve">
+${gate.mode === 'list' ? '<label class="fl" for="confirm">Type SEND TO LIST to confirm</label><input id="confirm" name="confirm" autocomplete="off" required>' : ''}
+<button class="btn primary wide"${gate.ok ? '' : ' disabled'}>${gate.mode === 'practice' ? 'Approve (practice)' : 'Approve and send'}</button>
+${gate.ok ? '' : `<p class="reasons">${gate.reasons.map(esc).join(' · ')}</p>`}</form>
+${btn(`/issue/${n}/discard`, 'Throw this draft away', { cls: 'link' })}`}
+${pr ? `<p class="card-sub">Pull request <a href="${esc(pr.url)}">#${pr.number}</a> · ${esc(pr.state.toLowerCase())}</p>` : ''}`);
 
-  const storyForms = issue.stories.map((s, i) => `<fieldset class="st-story"><legend><span class="no ${i % 2 ? 'light' : 'dark'}">${two(i + 1)}</span>${esc(s.tournament)}</legend>
-${field(`stories.${i}.headline`, s.headline, 'Headline', 'headline')}
-${field(`stories.${i}.body`, s.body, 'Body', 'body')}
-${field(`stories.${i}.why`, s.why, 'Why it matters', 'why', 3)}
-<p class="fine">Sources: ${s.sources.map((u) => `<a href="${esc(u)}">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join(' · ')}</p>
-</fieldset>`).join('');
+  const story = (s, i) => `<section class="card"><h2><span class="num">${two(i + 1)}</span>${esc(s.tournament)}</h2>
+${field(`stories.${i}.headline`, s.headline, 'Headline', 'headline')}${field(`stories.${i}.body`, s.body, 'Body', 'body')}${field(`stories.${i}.why`, s.why, 'Why it matters', 'why')}
+<p class="card-sub">Sources ${s.sources.map((u) => `<a href="${esc(u)}">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`).join(' · ')}</p></section>`;
 
-  const rewrite = ro ? '' : `<section class="st-card"><p class="sub-kicker">Ask for a rewrite</p><form method="post" action="/issue/${n}/rewrite" class="st-form">
-<label for="slug">Story</label><select id="slug" name="slug">${issue.stories.map((s) => `<option value="${esc(s.slug)}">${esc(s.headline)}</option>`).join('')}</select>
-<label for="note">What is weak</label><textarea id="note" name="note" rows="3" required placeholder="e.g. Lead with the result, not the venue."></textarea>
-<button class="st-btn ghost"${running('rewrite') ? ' disabled' : ''}>Send to the writer</button><p class="fine">The writer agent rewrites that story from the research notes, then the checks run again.</p></form></section>`;
-
-  return shell(`Issue ${x.N}`, `<div class="wrap st-issuehead">
-  <p class="kicker"><span class="no dark">${x.N}</span>${esc(fmtDate(issue.date))}${issue.practice ? ' · practice issue' : ''} ${tag(st)}</p>
-  <h1 class="st-h1">${esc(issue.subject)}</h1>
-  ${steps(x.progress)}
-</div>
-<div class="wrap st-review">
-  <div class="st-edit">
-    ${chk.ok ? '' : `<div class="st-errors" role="alert"><p class="sub-kicker">Code checks</p><ul>${chk.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`}
-    <form method="post" action="/issue/${n}/save" class="st-form st-editor">
-    <fieldset${ro ? ' disabled' : ''}><legend class="vh">Edit the issue</legend>
-    <div class="st-story st-top">${field('subject', issue.subject, 'Subject line', 'subject', 1)}${field('preheader', issue.preheader, 'Preheader (inbox preview)', 'preheader')}${field('intro', issue.intro, 'Intro', 'intro', 4)}</div>
-    ${storyForms}
-    <fieldset class="st-story"><legend><span class="no glyph">♘${VS}</span>Move to remember</legend>${field('move.title', issue.move.title, 'Title', 'title', 1)}${field('move.text', issue.move.text, 'Text', 'text', 5)}</fieldset>
-    <fieldset class="st-story"><legend><span class="no light">→</span>On the horizon</legend>${issue.horizon.map((h, i) => field(`horizon.${i}.why`, h.why, h.name, 'hwhy')).join('')}</fieldset>
-    ${ro ? '' : '<div class="st-savebar"><button class="st-btn">Save and check</button><span class="fine">Saving re-runs the code checks. A link check and a test email are needed again after any edit.</span></div>'}
+  return shell(`Issue ${x.N}`, `${head({ crumb: 'Drafts and issues', href: '/issues', title: esc(issue.subject),
+    sub: `No. ${x.N} · ${esc(fmtDate(issue.date))}${issue.practice ? ' · practice issue' : ''} &nbsp;${statePill(st)}`,
+    actions: `<a class="btn" href="/activity/${n}">Activity</a><a class="btn" href="/preview/${n}" target="_blank">Open web page</a>` })}
+<div class="review">
+  <div>
+    ${chk.ok ? '' : `<div class="alert"><b>Code checks</b><ul>${chk.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`}
+    <form method="post" action="/issue/${n}/save" class="editor"><fieldset${ro ? ' disabled' : ''}><legend class="vh">Edit the issue</legend>
+    <section class="card">${field('subject', issue.subject, 'Subject line', 'subject')}${field('preheader', issue.preheader, 'Preheader (inbox preview)', 'preheader')}${field('intro', issue.intro, 'Intro', 'intro')}</section>
+    ${issue.stories.map(story).join('')}
+    <section class="card"><h2><span class="num">♘&#xFE0E;</span>Move to remember</h2>${field('move.title', issue.move.title, 'Title', 'title')}${field('move.text', issue.move.text, 'Text', 'text')}</section>
+    <section class="card"><h2><span class="num">→</span>On the horizon</h2>${issue.horizon.map((h, i) => field(`horizon.${i}.why`, h.why, h.name, 'hwhy')).join('')}</section>
+    ${ro ? `<p class="card-sub">${st === 'approved' || st === 'sent' ? 'This issue is published. It can no longer be edited.' : 'Read only.'}</p>` : '<div class="savebar"><button class="btn primary">Save and check</button><span class="muted">Saving re-runs the code checks. A link check and a test email are needed again after any edit.</span></div>'}
     </fieldset></form>
-    ${x.editable ? '' : '<p class="st-note">This is the newsroom\'s draft. It becomes editable when the pipeline writes <code>issues/' + x.N + '.json</code>.</p>'}
   </div>
-  <aside class="st-side">
-    ${gatePanel}
-    <section class="st-card st-preview"><p class="sub-kicker">Preview</p><nav class="st-tabs"><a href="/preview/${n}" target="pv">Web page</a><a href="/preview/${n}/email" target="pv">Email</a><a href="/preview/${n}" target="_blank">Open ↗</a></nav>
-    <iframe name="pv" src="/preview/${n}/email" title="Preview of issue ${x.N}"></iframe></section>
-    ${rewrite}
-    <section class="st-card"><p class="sub-kicker">Newsroom hand-ins</p><ul class="st-handins">${x.drafts.map((f) => `<li><a href="/file/${x.N}/${esc(f)}">${esc(f)}</a></li>`).join('') || '<li>None</li>'}</ul></section>
+  <aside class="side">
+    ${approval}
+    ${card('Preview', `<nav class="tabs"><a href="/preview/${n}/email" target="pv" class="on">Email</a><a href="/preview/${n}" target="pv">Web page</a></nav><iframe name="pv" src="/preview/${n}/email" title="Preview of issue ${x.N}"></iframe>`)}
+    ${ro ? '' : card('Ask for a rewrite', `<form method="post" action="/issue/${n}/rewrite" class="stack">
+      <label class="fl" for="slug">Story</label><select id="slug" name="slug">${issue.stories.map((s) => `<option value="${esc(s.slug)}">${esc(s.headline)}</option>`).join('')}</select>
+      <label class="fl" for="note">What is weak</label><textarea id="note" name="note" rows="3" required placeholder="Lead with the result, not the venue."></textarea>
+      <button class="btn"${running('rewrite') ? ' disabled' : ''}>Send to the writer</button></form>`, { sub: 'The writer agent redoes that story from the research notes; the checks run again.' })}
+    ${card('Hand-ins', `<ul class="files">${x.drafts.map((f) => `<li><a href="/file/${x.N}/${esc(f)}">${esc(f)}</a></li>`).join('') || '<li>None</li>'}</ul>`)}
   </aside>
-</div>`, { flash });
+</div>`, { active: '/issues', flash });
 }
 
 function emailPreview(issue) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/studio.css"></head>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/studio.css"></head>
 <body class="st-mail"><div class="st-inbox"><p><span>From</span>PatzerNews</p><p><span>Subject</span><strong>${esc(emailSubject(issue))}</strong></p><p><span>Preview</span>${esc(issue.preheader)}</p></div>
 <article class="st-mailbody">${mdToHtml(renderEmail(issue, cfg))}</article></body></html>`;
 }
 
-async function poolPage() {
+// ---- Research
+async function poolPage(flash) {
   const pool = await latestPool();
-  if (!pool) return shell('Story pool', '<div class="wrap"><h1 class="st-h1">Story pool</h1><p>No pool yet. Run the collector.</p></div>', { active: '/pool' });
-  const t = pool.tournaments.map((e) => `<tr><th scope="row"><a href="${esc(e.url)}">${esc(e.name)}</a><small>${esc([e.format, e.timeControl, e.location].filter(Boolean).join(' · '))}</small></th><td>${esc(e.status)}</td><td class="pts">t${esc(e.tier)}</td><td class="m">${esc(e.start || '')}${e.end ? ` → ${esc(e.end)}` : ''}</td><td>${e.standings?.[0] ? `${esc(e.standings[0].player)} <span class="m">${esc(e.standings[0].score)}/${esc(e.standings[0].games)}</span>` : esc(e.error ? 'no games yet' : '')}</td></tr>`).join('');
-  const news = pool.news.slice(0, 120).map((i) => `<li><span class="when">${esc((i.date || '').slice(0, 10))}</span><span class="what"><a href="${esc(i.link)}">${esc(i.title)}</a><span class="hwhy">${esc(i.source)}</span></span></li>`).join('');
-  return shell('Story pool', `<div class="wrap"><h1 class="st-h1">Story pool</h1><p class="st-note">Collected by code at ${esc(when(pool.collected_at))}, last ${esc(pool.window_days)} days. Only links in a pool (or opened by an agent) may be cited.</p>
-${btn('/actions/collect', 'Run the collector again', { cls: 'ghost', disabled: Boolean(running('collect')) })}
-<table class="standings st-pool"><caption>Elite events (Lichess broadcasts, tier 4+)</caption><thead><tr><th scope="col">Event</th><th scope="col">Status</th><th scope="col" class="pts">Tier</th><th scope="col">Dates</th><th scope="col">Leader</th></tr></thead><tbody>${t}</tbody></table>
-<section class="horizon st-news"><h2 class="section-label">News feeds</h2><ul>${news}</ul></section></div>`, { active: '/pool' });
+  const action = btn('/actions/collect', 'Run the collector', { disabled: Boolean(running('collect')) });
+  if (!pool) return shell('Story pool', `${head({ title: 'Story pool', sub: 'Nothing collected yet.', actions: action })}`, { active: '/pool', flash });
+  const t = pool.tournaments.map((e) => `<tr><td class="strong"><a href="${esc(e.url)}">${esc(e.name)}</a><small>${esc([e.format, e.timeControl, e.location].filter(Boolean).join(' · '))}</small></td><td>${pill(e.status, e.status === 'active' ? 's-drafting' : '')}</td><td class="mono">t${esc(e.tier)}</td><td class="nowrap mono">${esc(e.start || '')}${e.end ? ` → ${esc(e.end)}` : ''}</td><td>${e.standings?.[0] ? `${esc(e.standings[0].player)} <span class="mono muted">${esc(e.standings[0].score)}/${esc(e.standings[0].games)}</span>` : '<span class="muted">no games yet</span>'}</td></tr>`).join('');
+  const news = pool.news.slice(0, 150).map((i) => `<tr><td class="nowrap mono muted">${esc((i.date || '').slice(5, 10))}</td><td><a href="${esc(i.link)}">${esc(i.title)}</a></td><td class="muted nowrap">${esc(i.source)}</td></tr>`).join('');
+  return shell('Story pool', `${head({ title: 'Story pool', sub: `Collected by code ${esc(ago(pool.collected_at))}, covering the last ${esc(pool.window_days)} days. The scout picks from here.`, actions: action })}
+${card(`Elite events <span class="count-pill">${pool.tournaments.length}</span>`, `<table class="tbl"><thead><tr><th>Event</th><th>Status</th><th>Tier</th><th>Dates</th><th>Leader</th></tr></thead><tbody>${t}</tbody></table>`, { sub: 'Lichess broadcasts, tier 4 and up. Standings are computed from the official PGN.' })}
+${card(`News <span class="count-pill">${pool.news.length}</span>`, `<table class="tbl"><tbody>${news}</tbody></table>`, { sub: 'ChessBase, Chess.com, FIDE, TWIC, Lichess blog, Chessdom.' })}`, { active: '/pool', flash });
+}
+
+async function sourcesPage() {
+  const opened = new Map(); // url -> how
+  for (const f of (await readdir('data/pool').catch(() => [])).sort()) {
+    const p = await readJson(`data/pool/${f}`, {});
+    for (const t of p.tournaments || []) for (const u of [t.url, t.website, t.pgn_url]) if (u) opened.set(u, { how: 'Collector', at: p.collected_at });
+    for (const i of p.news || []) opened.set(i.link, { how: 'Collector', at: p.collected_at });
+  }
+  for (const line of (await readFile('data/fetched.log', 'utf8').catch(() => '')).split('\n')) {
+    const [at, u] = line.split('\t'); if (u?.trim()) opened.set(u.trim(), { how: 'Agent (WebFetch)', at });
+  }
+  const cited = new Map();
+  for (const x of await Promise.all((await listIssueNumbers()).map(loadIssue))) {
+    if (!x.issue) continue;
+    for (const u of [...x.issue.stories.flatMap((s) => [...s.sources, s.watch_url]), x.issue.move.url, ...x.issue.horizon.map((h) => h.url)]) {
+      if (!cited.has(u)) cited.set(u, new Set()); cited.get(u).add(x.N);
+    }
+  }
+  const rows = [...opened.entries()].sort((a, b) => (cited.has(b[0]) - cited.has(a[0])) || String(b[1].at).localeCompare(String(a[1].at))).slice(0, 400);
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  return shell('Sources', `${head({ title: 'Sources', sub: `${opened.size} pages that code opened: the collector, or the WebFetch hook when an agent read a page. An issue may cite only these.` })}
+${card('', `<table class="tbl"><thead><tr><th>Page</th><th>Opened by</th><th>When</th><th>Cited in</th></tr></thead><tbody>
+${rows.map(([u, o]) => `<tr><td><a href="${esc(u)}" class="strong">${esc(host(u))}</a><small class="url">${esc(u.replace(/^https?:\/\/[^/]+/, '').slice(0, 90))}</small></td><td class="nowrap">${esc(o.how)}</td><td class="nowrap muted">${esc(o.at ? ago(o.at) : '')}</td><td>${cited.has(u) ? [...cited.get(u)].map((N) => `<a class="pill s-ok" href="/issue/${Number(N)}">No. ${N}</a>`).join(' ') : ''}</td></tr>`).join('')}
+</tbody></table>`)}`, { active: '/sources' });
+}
+
+// ---- Settings and notifications
+async function settingsPage() {
+  const s = scfg.schedule || {};
+  const slot = s.first_issue_date ? nextSlot(s) : null;
+  const subs = await subscribers();
+  return shell('Settings', `${head({ title: 'Settings', sub: 'Studio reads studio.config.json, site.config.json and .env. Change them in the files; Studio has no switches for them on purpose.' })}
+<div class="cols even">
+${card('Practice mode', `${dl([['Now', PRACTICE ? pill('On', 's-drafting') : pill('Off: approve sends to the list', 's-needs-fixes')], ['Means', PRACTICE ? 'Approve merges the pull request; nothing is sent to subscribers. Your test email is the only send.' : 'Approve sends to every subscriber.'], ['Change', 'Edit <code>practice_mode</code> in <code>studio.config.json</code> and restart Studio. Only a person does this.']])}`, { id: 'practice' })}
+${card('Schedule', dl([['Status', s.enabled ? 'On while Studio is open' : 'Off'], ['Every', `${esc(s.every_days)} days from ${esc(s.first_issue_date ? fmtDate(s.first_issue_date) : '–')}`], ['Newsroom starts', `${esc(s.start_time)}, ${esc(s.lead_days)} day(s) before the issue`], ['Approve by', `${esc(s.approve_by)} on issue day, or the draft is thrown away`], ['Next run', slot ? esc(when(slot.runAt.toISOString())) : '–'], ['Last', esc(state.schedule.last_result || '–')]]))}
+${card('Mailing list', dl([['Buttondown API key', env.BUTTONDOWN_API_KEY ? 'Set in .env' : warn('Not set: add BUTTONDOWN_API_KEY to .env')], ['Subscribers', subs ? esc(subs.value ?? subs.error) : '–'], ['Test address', env.STUDIO_TEST_EMAIL ? esc(env.STUDIO_TEST_EMAIL) : warn('Not set: add STUDIO_TEST_EMAIL to .env')], ['Sign-up form', cfg.buttondown_username ? `On the website (${esc(cfg.buttondown_username)})` : warn('Off until buttondown_username is set in site.config.json')], ['Opt-in', 'Double opt-in: a confirmation email before anyone is added']]), { id: 'mailing' })}
+${card('Website', `${dl([['Address', `<a href="${esc(cfg.site_url)}/">${esc(cfg.site_url)}</a>`], ['Own domain', cfg.domain ? esc(cfg.domain) : warn('Not set')], ['Publishing', 'GitHub Pages, on every merge to main']])}${btn('/actions/build', 'Build the site locally')} <a class="btn" href="/site/index.html">Preview the build</a>`)}
+${card('Newsroom', dl([['Claude Code', `<code>${esc(CLAUDE)}</code>`], ['Agents may', esc(NEWSROOM_TOOLS.join(', '))], ['Agents may never', esc(NEVER.join(', '))]]), { cls: 'span2' })}
+</div>`, { active: '/settings' });
+}
+
+async function notifications() {
+  const items = [];
+  for (const h of history) items.push({ at: h.ended || h.started, text: `${h.label}: ${h.status === 'ok' ? 'finished' : 'failed'}`, href: `/run/${h.id}`, bad: h.status !== 'ok' });
+  for (const x of await issuesWithState()) {
+    if (x.st === 'ready') items.push({ at: (await stat(x.file).catch(() => null))?.mtime?.toISOString(), text: `Issue ${x.N} is ready for your review`, href: `/issue/${x.n}` });
+    if (x.st === 'expired') items.push({ at: x.issue.date, text: `Issue ${x.N} expired without approval`, href: `/issue/${x.n}`, bad: true });
+  }
+  if (state.schedule.last_result) items.push({ at: state.schedule.last_slot, text: `Schedule: ${state.schedule.last_result}`, href: '/settings' });
+  return items.filter((i) => i.at).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+async function countUnread() {
+  const seen = state.notif_seen || '';
+  unread = (await notifications()).filter((i) => String(i.at) > seen).length;
+}
+async function notificationsPage() {
+  const items = await notifications();
+  const seen = state.notif_seen || '';
+  state.notif_seen = nowIso(); await saveState(); unread = 0;
+  return shell('Notifications', `${head({ title: 'Notifications', sub: 'Runs, drafts ready for review, and anything that went wrong.' })}
+${card('', items.length ? `<ul class="notes">${items.map((i) => `<li class="${String(i.at) > seen ? 'new' : ''}${i.bad ? ' bad' : ''}"><a href="${esc(i.href)}">${esc(i.text)}</a><span class="muted">${esc(ago(i.at))}</span></li>`).join('')}</ul>` : '<p class="empty">Nothing yet.</p>')}`, { active: '/notifications' });
+}
+
+async function runPage(job, flash) {
+  const live = job.status === 'running';
+  return shell(job.label, `${head({ crumb: 'Newsroom activity', href: job.issue ? `/activity/${job.issue}` : '/activity', title: esc(job.label),
+    sub: `${live ? 'Running' : job.status === 'ok' ? 'Finished' : 'Failed'} · started ${esc(ago(job.started))}${job.ended ? ` · took ${esc(dur(job.started, job.ended))}` : ''}`,
+    actions: job.issue ? `<a class="btn" href="/issue/${job.issue}">Open issue ${pad3(job.issue)}</a>` : '' })}
+${card('Step by step', stepsHtml(stepsFromRun(job.lines), { live: live ? job.id : '' }))}`, { active: '/activity', flash });
 }
 
 // ---------------------------------------------------------------- HTTP
@@ -546,7 +692,7 @@ async function sendFile(res, base, rel) {
   res.end(await readFile(p));
 }
 const html = (res, body, code = 200) => { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'SAMEORIGIN' }); res.end(body); };
-const notFound = (res) => html(res, shell('Not found', '<div class="wrap"><h1 class="st-h1">That square is empty.</h1></div>'), 404);
+const notFound = (res) => html(res, shell('Not found', head({ title: 'That square is empty.', sub: 'Nothing lives at this address.' })), 404);
 const back = (res, to, msg) => { res.writeHead(303, { Location: `${to}${msg ? `${to.includes('?') ? '&' : '?'}m=${encodeURIComponent(msg)}` : ''}` }); res.end(); };
 async function form(req) {
   let b = ''; for await (const c of req) { b += c; if (b.length > 1e6) throw new Error('too large'); }
@@ -590,10 +736,17 @@ const server = http.createServer(async (req, res) => {
       return notFound(res);
     }
 
+    await countUnread();
     const flash = esc(url.searchParams.get('m') || '');
-    if (p === '/') return html(res, await homePage(flash));
-    if (p === '/pool') return html(res, await poolPage());
     let m;
+    if (p === '/') return html(res, await homePage(flash));
+    if (p === '/issues') return html(res, await issuesPage(flash));
+    if (p === '/activity') return html(res, await activityPage(null));
+    if ((m = p.match(/^\/activity\/(\d+)$/))) return html(res, await activityPage(Number(m[1]), { part: url.searchParams.get('part') || '' }));
+    if (p === '/pool') return html(res, await poolPage(flash));
+    if (p === '/sources') return html(res, await sourcesPage());
+    if (p === '/settings') return html(res, await settingsPage());
+    if (p === '/notifications') return html(res, await notificationsPage());
     if ((m = p.match(/^\/issue\/(\d+)$/))) return html(res, await issuePage(Number(m[1]), flash));
     if ((m = p.match(/^\/preview\/(\d+)(\/email)?$/))) {
       const x = await loadIssue(Number(m[1]));
@@ -603,14 +756,12 @@ const server = http.createServer(async (req, res) => {
     if ((m = p.match(/^\/file\/(\d{3})\/([\w.-]+)$/))) {
       const body = await readFile(join('drafts', m[1], m[2]), 'utf8').catch(() => null);
       if (body === null) return notFound(res);
-      return html(res, shell(m[2], `<div class="wrap"><p class="kicker"><a href="/issue/${Number(m[1])}">Issue ${m[1]}</a></p><h1 class="st-h1">${esc(m[2])}</h1><pre class="st-pre">${esc(body)}</pre></div>`));
+      return html(res, shell(m[2], `${head({ crumb: `Issue ${m[1]} · activity`, href: `/activity/${Number(m[1])}`, title: esc(m[2]), sub: 'A hand-in file, exactly as the agent wrote it.' })}<pre class="pre">${esc(body)}</pre>`, { active: '/activity' }));
     }
     if ((m = p.match(/^\/run\/([\w-]+)$/))) {
       const job = jobs.get(m[1]) || (history.find((h) => h.id === m[1]) && await loadRun(history.find((h) => h.id === m[1])));
       if (!job) return notFound(res);
-      const live = job.status === 'running';
-      return html(res, shell(job.label, `<div class="wrap st-narrow"><p class="kicker">${live ? 'Running' : job.status === 'ok' ? 'Finished' : 'Failed'} · started ${esc(when(job.started))}</p><h1 class="st-h1">${esc(job.label)}</h1>
-${feed(job, { live })}<p>${job.issue ? `<a class="st-btn ghost" href="/issue/${job.issue}">Back to issue ${pad3(job.issue)}</a> ` : ''}<a class="st-link" href="/">Newsroom</a></p></div>`, { flash }));
+      return html(res, await runPage(job, flash));
     }
     if ((m = p.match(/^\/events\/([\w-]+)$/))) {
       const job = jobs.get(m[1]);
@@ -625,7 +776,7 @@ ${feed(job, { live })}<p>${job.issue ? `<a class="st-btn ghost" href="/issue/${j
     return notFound(res);
   } catch (e) {
     console.error(e);
-    html(res, shell('Error', `<div class="wrap"><h1 class="st-h1">Something broke</h1><pre class="st-pre">${esc(e.stack || e.message)}</pre></div>`), 500);
+    html(res, shell('Error', `${head({ title: 'Something broke', sub: 'The error is below and in the terminal.' })}<pre class="pre">${esc(e.stack || e.message)}</pre>`), 500);
   }
 });
 
