@@ -107,7 +107,7 @@ const wordmark = (cfg) => {
   return m ? `${esc(m[1])}<em>${esc(m[2])}</em>` : esc(t);
 };
 
-export function page(cfg, { title, description, body, path = '', dateline = '', flag = 'small' }) {
+export function page(cfg, { title, description, body, path = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -127,14 +127,10 @@ export function page(cfg, { title, description, body, path = '', dateline = '', 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead flag-${flag}">
-  <div class="wrap">
-    <div class="mast-bar">
-      <p class="mast-motto">Elite chess, for club players</p>
-      <nav aria-label="Main"><a href="${cfg.base}index.html">Latest</a><a href="${cfg.base}archive.html">Archive</a><a href="${cfg.base}about.html">About</a></nav>
-    </div>
-    <div class="mast-flag"><a class="wordmark" href="${cfg.base}index.html"><span class="wm-knight" aria-hidden="true">♞${VS}</span>${wordmark(cfg)}</a></div>
-    <p class="mast-dateline">${dateline || esc(cfg.tagline)}</p>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="wordmark" href="${cfg.base}index.html"><span class="wm-knight" aria-hidden="true">♞${VS}</span>${wordmark(cfg)}</a>
+    <nav aria-label="Main"><a href="${cfg.base}index.html"${path === '' ? ' aria-current="page"' : ''}>Latest</a><a href="${cfg.base}archive.html"${path === 'archive.html' ? ' aria-current="page"' : ''}>Archive</a><a href="${cfg.base}about.html"${path === 'about.html' ? ' aria-current="page"' : ''}>About</a><a class="nav-sub" href="${cfg.base}index.html#subscribe">Subscribe</a></nav>
   </div>
 </header>
 <main id="main">
@@ -142,7 +138,7 @@ ${body}
 </main>
 <footer class="site-foot">
   <div class="wrap foot-grid">
-    <p class="foot-brand"><a class="wordmark" href="${cfg.base}index.html">${wordmark(cfg)}</a><span>${esc(cfg.tagline)}</span></p>
+    <p class="foot-brand"><a class="wordmark" href="${cfg.base}index.html"><span class="wm-knight" aria-hidden="true">♞${VS}</span>${wordmark(cfg)}</a><span>${esc(cfg.tagline)}</span></p>
     <p class="foot-links"><a href="${cfg.base}archive.html">Archive</a><a href="${cfg.base}about.html">How it's made</a><a href="${cfg.base}privacy.html">Privacy</a><a href="${cfg.base}feed.xml">RSS</a></p>
   </div>
 </footer>
@@ -196,7 +192,7 @@ ${issue.stories.map((s, i) => `<li><a href="#${esc(s.slug)}"><span class="n">${t
   const body = `
 <div class="wrap issue">
   <header class="issue-head">
-    ${issue.practice ? '<p class="practice">Practice issue · not sent to subscribers</p>' : ''}
+    <p class="meta"><span>No. ${pad(issue.number)}</span><span>${fmtDay(issue.date)} ${fmtDate(issue.date)}</span><span>${readMinutes(issue)} min read</span>${issue.practice ? '<span class="practice">Practice issue · not sent to subscribers</span>' : ''}</p>
     <h1>${inline(issue.subject)}</h1>
     <p class="standfirst">${inline(issue.preheader)}</p>
   </header>
@@ -226,8 +222,7 @@ ${issue.stories.map((s, i) => `<li><a href="#${esc(s.slug)}"><span class="n">${t
   </section>
   ${subscribeForm(cfg, 'sub-bottom')}
 </div>`;
-  const dateline = `<span>No. ${pad(issue.number)}</span><span>${fmtDay(issue.date)} ${fmtDate(issue.date)}</span><span>${readMinutes(issue)} min read</span>`;
-  return page(cfg, { title: `${issue.subject} · ${cfg.title} #${issue.number}`, description: issue.preheader, body, path: issuePath(issue), dateline });
+  return page(cfg, { title: `${issue.subject} · ${cfg.title} #${issue.number}`, description: issue.preheader, body, path: issuePath(issue) });
 }
 
 // Markdown for Buttondown. Links are absolute; standings are a plain list (tables break in some mail apps).
@@ -289,9 +284,10 @@ export function renderIndex(issues, cfg) {
 <div class="wrap home">
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-copy">
+      <p class="meta"><span>Every other Monday</span><span>Free</span><span>Four minutes</span></p>
       <h1 id="hero-h">The fortnight in elite chess, for club players.</h1>
       <p class="lede">${esc(cfg.tagline)} What happened, why it mattered, one move worth learning from, and what to watch next.</p>
-      ${subscribeForm(cfg, 'sub-top')}
+      <div id="subscribe">${subscribeForm(cfg, 'sub-top')}</div>
     </div>
     ${heroBoard}
   </section>
@@ -305,7 +301,7 @@ export function renderIndex(issues, cfg) {
     </ul>
   </section>
 </div>`;
-  return page(cfg, { title: `${cfg.title}: ${cfg.tagline}`, description: cfg.tagline, body, flag: 'large', dateline: '<span>Every other Monday</span><span>Free</span><span>Four minutes</span>' });
+  return page(cfg, { title: `${cfg.title}: ${cfg.tagline}`, description: cfg.tagline, body });
 }
 
 export function renderArchive(issues, cfg) {
