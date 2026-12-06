@@ -25,6 +25,7 @@ Updated 2026-12-05. Defense: within a week.
 - [x] Site build (index, issue, archive, about, privacy, RSS, 404), email export, link checker
 - [x] GitHub Actions: checks on PRs, deploy on merge
 - [x] Defense deck (16 slides, speaker notes)
+- [x] Studio (lecture slide 11): local control panel, `npm run studio`. Runs the newsroom + collector, schedule (every 14 days, draft expires 14:00 on issue day), live agent activity, edit with length counters, rewrite requests, web + email preview, link check, test email, approve gate (practice mode by default)
 - [ ] **You:** claim domain, create GitHub repo, enable Pages, DNS (README.md steps 1–3)
 - [ ] **You:** Buttondown account, sending domain, SPF/DKIM/DMARC pass (steps 4–5)
 - [ ] Practice issues #1, #2, #3 via `/new-issue` in a new session, each reviewed
