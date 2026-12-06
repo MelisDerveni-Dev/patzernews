@@ -2,10 +2,10 @@
 // It runs the newsroom and the collector, keeps the schedule, shows what the agents are doing,
 // lets a person edit, preview, test and approve an issue, builds the website and sends the email.
 //
-// Usage: npm run studio            (then open the sign-in link it prints)
+// Usage: npm run studio            (opens http://127.0.0.1:4321 in your browser)
 //
 // Safety, in code rather than in a prompt:
-//  - It listens on 127.0.0.1 only and needs a one-time sign-in link printed in this terminal.
+//  - It listens on 127.0.0.1 only, answers only to localhost, and refuses posts from other sites.
 //  - Approve is the only route to subscribers, and src/studio-lib.mjs sendGate() decides if it may.
 //  - Practice mode is set in studio.config.json by hand; Studio can read it but has no switch for it.
 //  - Agents it starts may not merge, force-push or send email (their tool list leaves those out).
@@ -13,7 +13,6 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile, readdir, mkdir, appendFile, stat } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { join, dirname, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderIssue, renderEmail, esc, fmtDate } from '../src/render.mjs';
@@ -538,13 +537,6 @@ ${btn('/actions/collect', 'Run the collector again', { cls: 'ghost', disabled: B
 }
 
 // ---------------------------------------------------------------- HTTP
-const SESSIONS = new Set();
-let loginToken = randomBytes(24).toString('hex');
-const loginExpires = Date.now() + 30 * 60_000;
-const cookies = (req) => Object.fromEntries((req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]));
-const authed = (req) => SESSIONS.has(cookies(req).st_session);
-const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
-
 const MIME = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.html': 'text/html; charset=utf-8', '.xml': 'application/xml', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 async function sendFile(res, base, rel) {
   const p = normalize(join(base, rel));
@@ -571,17 +563,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/assets/style.css') return sendFile(res, join(ROOT, 'pages'), 'style.css');
     if (p === '/assets/studio.css' || p === '/assets/studio.js') return sendFile(res, join(ROOT, 'pages', 'studio'), p.slice(8));
     // Previews link to the site's other pages through /assets/: serve them from the last build.
-    if (p.startsWith('/assets/') && authed(req)) return sendFile(res, join(ROOT, 'site'), decodeURIComponent(p.slice(8)) || 'index.html');
-
-    if (p === '/login') {
-      const t = url.searchParams.get('token') || '';
-      if (loginToken && Date.now() < loginExpires && same(t, loginToken)) {
-        const sid = randomBytes(32).toString('hex'); SESSIONS.add(sid); loginToken = null; // one use only
-        res.writeHead(303, { 'Set-Cookie': `st_session=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200`, Location: '/' }); res.end(); return;
-      }
-      return html(res, shell('Sign in', `<div class="wrap st-narrow"><h1 class="st-h1">Sign in</h1><p>Use the one-time link printed in the terminal where you ran <code>npm run studio</code>. Restart Studio for a new link.</p></div>`), 401);
-    }
-    if (!authed(req)) { res.writeHead(303, { Location: '/login' }); res.end(); return; }
+    if (p.startsWith('/assets/')) return sendFile(res, join(ROOT, 'site'), decodeURIComponent(p.slice(8)) || 'index.html');
 
     if (req.method === 'POST') {
       const origin = req.headers.origin;
@@ -649,9 +631,9 @@ ${feed(job, { live })}<p>${job.issue ? `<a class="st-btn ghost" href="/issue/${j
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`\nPatzerNews Studio is running on this computer only.`);
-  console.log(`Sign in (one-time link, valid 30 minutes):\n\n  http://127.0.0.1:${PORT}/login?token=${loginToken}\n`);
+  console.log(`Open http://127.0.0.1:${PORT}\n`);
   console.log(`Practice mode: ${PRACTICE ? 'ON (nothing reaches subscribers)' : 'OFF (approve sends to the list)'}`);
   console.log(`Claude Code: ${CLAUDE}`);
-  if (process.argv.includes('--open')) spawn(process.platform === 'win32' ? 'cmd' : 'open', process.platform === 'win32' ? ['/c', 'start', '', `http://127.0.0.1:${PORT}/login?token=${loginToken}`] : [`http://127.0.0.1:${PORT}/login?token=${loginToken}`], { detached: true, stdio: 'ignore' }).unref();
+  if (process.argv.includes('--open')) spawn(process.platform === 'win32' ? 'cmd' : 'open', process.platform === 'win32' ? ['/c', 'start', '', `http://127.0.0.1:${PORT}/`] : [`http://127.0.0.1:${PORT}/`], { detached: true, stdio: 'ignore' }).unref();
   tick();
 });

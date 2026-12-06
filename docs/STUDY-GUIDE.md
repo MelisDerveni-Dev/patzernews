@@ -127,7 +127,7 @@ A **hook** is a command Claude Code runs automatically around a tool call. They'
 **Why Buttondown and not the lecture's listmonk?** listmonk needs a server. Buttondown is hosted, free up to 100 subscribers, and handles **double opt-in** (the subscriber must click a confirmation link), unsubscribe links and sending from your own domain.
 
 ### Studio: `scripts/studio.mjs` + `src/studio-lib.mjs` + `pages/studio/`
-**What:** your control panel (lecture slide 11), a small web app that runs only on your computer. Start it with `npm run studio`; it opens `http://127.0.0.1:4321` with a one-time sign-in link.
+**What:** your control panel (lecture slide 11), a small web app that runs only on your computer. Start it with `npm run studio`; it opens `http://127.0.0.1:4321` in your browser. No sign-in: it only answers requests from this computer.
 **Why:** the lecture's morning routine (slide 23) needs one place to: start the newsroom, watch the agents work, edit the draft, preview it, ask for a rewrite, send yourself a test, and approve.
 
 What each screen does:
@@ -232,7 +232,7 @@ Chronology of this session:
 | Static site + Buttondown | Own server with listmonk (lecture) | Free, nothing to maintain, no server to secure. Cost: no database or vector search, not needed at this scale |
 | Claude Code subagents | API calls in GitHub Actions | No API key or extra cost. Studio's scheduler starts runs, but only while Studio is open on your laptop |
 | Standings from PGN | Let agents report scores | Models misremember numbers; code doesn't |
-| Local Studio + PR merge | A hosted Studio on a server (lecture) | Studio runs on your laptop only (127.0.0.1, one-time sign-in link), so there is no admin page on the internet to attack. Approving in Studio merges the PR, so GitHub still keeps the history |
+| Local Studio + PR merge | A hosted Studio on a server (lecture) | Studio runs on your laptop only (127.0.0.1, answers only to localhost and refuses posts from other websites), so there is no admin page on the internet to attack. Approving in Studio merges the PR, so GitHub still keeps the history |
 | Zero dependencies | Astro, React, npm packages | Nothing to install or break; easy to audit |
 | Web fonts self-hosted | Google Fonts link | The privacy page promises no third-party tracking |
 
@@ -252,7 +252,7 @@ Chronology of this session:
 
 ## 9. How to run things
 
-- `npm run studio`: open the control panel (sign-in link printed in the terminal)
+- `npm run studio`: open the control panel in your browser
 
 ```
 npm test                                    # all tests
