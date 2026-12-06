@@ -132,7 +132,8 @@ async function claudeJob(prompt, tools, log) {
 const git = async (...a) => (await run('git', a)).out.trim();
 async function repoStatus() {
   const branch = await git('rev-parse', '--abbrev-ref', 'HEAD');
-  const dirty = (await git('status', '--porcelain')).split('\n').filter(Boolean);
+  // data/fetched.log is appended by the WebFetch hook on every fetch; it travels with the next issue branch.
+  const dirty = (await git('status', '--porcelain')).split('\n').filter((l) => l && !l.endsWith('data/fetched.log'));
   return { branch, dirty };
 }
 const prCache = new Map();
