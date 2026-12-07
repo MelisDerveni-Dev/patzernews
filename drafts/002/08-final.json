@@ -1,0 +1,148 @@
+{
+  "number": 2,
+  "date": "2026-12-07",
+  "practice": true,
+  "subject": "Gukesh wins game 11; Carlsen shares first in London",
+  "preheader": "Plus Faustino Oro's 6.5/7 in Argentina and the queen trade that put Sindarov ahead.",
+  "intro": "Gukesh beat Javokhir Sindarov with Black in game 11 to cut the lead to 6-5 with three games left. Sindarov cannot clinch before game 13 on December 10. Magnus Carlsen shared first in London's Super Rapidplay, and 13-year-old Faustino Oro leads in Argentina on 6.5/7.",
+  "stories": [
+    {
+      "slug": "sindarov-one-and-a-half-from-title",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "headline": "Gukesh wins game 11 with Black, cuts Sindarov's lead to one",
+      "body": "Gukesh D beat Javokhir Sindarov with Black in 68 moves in game 11 on December 7, his first win of the match. Sindarov now leads 6-5 with three games left in Geneva. Game 10, the day before, was a 43-move draw.\n\nThe first player to 7.5 points wins the title. Sindarov needs 1.5 points from games 12-14 and can clinch no earlier than game 13 on December 10. Gukesh needs 2 points, a win and two draws, to force rapid tiebreaks on December 12, or 2.5 to win outright.\n\nGame 12 is on Tuesday, December 8, with Gukesh as White. He also has White in game 14.",
+      "why": "Game 12 cannot settle the title either way. A Gukesh win there would level the match at 6-6 and set up a two-game shoot-out with one White each.",
+      "watch_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+      "standings": [
+        {
+          "player": "Sindarov, Javokhir",
+          "score": 6
+        },
+        {
+          "player": "Gukesh D",
+          "score": 5
+        }
+      ],
+      "sources": [
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-11",
+        "https://lichess.org/api/broadcast/qfkdt8mn.pgn",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+        "https://en.chessbase.com/post/world-championship-2026-live"
+      ]
+    },
+    {
+      "slug": "carlsen-three-way-tie-london-rapidplay",
+      "tournament": "London Chess Classic 2026: Super Rapidplay",
+      "headline": "Carlsen, Nihal and Vachier-Lagrave share first in London's Super Rapidplay",
+      "body": "Magnus Carlsen, Nihal Sarin and Maxime Vachier-Lagrave shared first in the London Chess Classic Super Rapidplay, all on 9/10. The rules apply no tiebreaks, so they split the prize money equally. Anish Giri and A.R. Saleh Salem finished half a point back on 8.5.\n\nCarlsen joined the 10 Masters players in the 10-round open, played at 15+10 on December 5-6. Nodirbek Abdusattorov, the Masters winner, scored 8.",
+      "why": "Nihal scored 5/9 in his London Masters debut. Days later he matched Carlsen point for point over 10 rounds of rapid.",
+      "watch_url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/1V1OT8Fs",
+      "standings": [
+        {
+          "player": "Carlsen, Magnus",
+          "score": 9
+        },
+        {
+          "player": "Nihal Sarin",
+          "score": 9
+        },
+        {
+          "player": "Vachier-Lagrave, Maxime",
+          "score": 9
+        },
+        {
+          "player": "Giri, Anish",
+          "score": 8.5
+        },
+        {
+          "player": "Salem, A.R. Saleh",
+          "score": 8.5
+        }
+      ],
+      "sources": [
+        "https://www.londonchessclassic.com/lcc2026-super-rapid",
+        "https://chessbase.in/news-bites/carlsen-will-play-at-the-london-rapid-in-december-2026",
+        "https://zamin.uz/en/sport/228924-nodirbek-abdusattorov-wins-london-chess-classic-2026.html",
+        "https://theweekinchess.com/chessnews/events/16th-xtx-markets-london-chess-classic-2026"
+      ]
+    },
+    {
+      "slug": "oro-leads-argentine-championship",
+      "tournament": "101st Argentine Championship Final (Campeonato Argentino Superior)",
+      "headline": "Faustino Oro, 13, leads the Argentine Championship on 6.5/7",
+      "body": "Faustino Oro leads the 101st Argentine Championship final in La Plata on 6.5/7, a point ahead of defending champion Diego Flores and 1.5 ahead of Fernando Peralta. He won his first six games and drew in round 7. The 12-player round robin runs through December 11.\n\nOro, 13, became a GM in May, the second-youngest ever, and is the second seed at 2554, behind Flores. In round 4 he beat Peralta with Black in 38 moves, a Nimzo-Indian in which his d-pawn captured on e4, f3 and g2 before Peralta resigned. In round 5 he beat 2024 champion Sandro Mareco with White in 44 moves.\n\nTwo years ago, at 11, he finished 4th in this final.",
+      "why": "Oro would become the youngest Argentine champion ever. Flores, 44, has eight titles, level with Miguel Najdorf; a ninth would give him the record outright. Both records are in play over the last four rounds.",
+      "watch_url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/F1ykJlgW",
+      "standings": [
+        {
+          "player": "Oro, Faustino",
+          "score": 6.5
+        },
+        {
+          "player": "Flores, Diego",
+          "score": 5.5
+        },
+        {
+          "player": "Peralta, Fernando",
+          "score": 5
+        },
+        {
+          "player": "Mareco, Sandro",
+          "score": 4.5
+        },
+        {
+          "player": "Perez Ponsa, Federico",
+          "score": 4.5
+        },
+        {
+          "player": "Cumpe, Lucas",
+          "score": 4
+        },
+        {
+          "player": "Villca, Julian",
+          "score": 3
+        },
+        {
+          "player": "Valerga, Diego",
+          "score": 2.5
+        }
+      ],
+      "sources": [
+        "https://federacionargentinadeajedrez.org/finalarg26/",
+        "https://442.perfil.com/noticias/polideportivo/faustino-oro-vencio-a-candela-francisco-y-lidera-el-campeonato-argentino-superior-en-la-plata.phtml",
+        "https://en.wikipedia.org/wiki/Faustino_Oro",
+        "https://442.perfil.com/noticias/polideportivo/el-proximo-desafio-de-faustino-oro-cuando-vuelve-a-jugar-y-contra-quienes.phtml"
+      ]
+    }
+  ],
+  "move": {
+    "story": "sindarov-one-and-a-half-from-title",
+    "title": "Game 5: Gukesh's 31...Qd2, the queen trade that lost",
+    "text": "Sindarov-Gukesh, game 5, move 31. With about 10 minutes left to Sindarov's 21, Gukesh offered a queen trade with 31...Qd2. White's h6 pawn had fixed Black's h7 pawn as a target, and after 33.axb5 axb5 the a-file was open. White's rook used it to reach the back rank with 34.Ra8+ and took on h7 two moves later. The idea: before trading queens, look for an open file to your back rank and a pawn there you cannot defend.",
+    "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5",
+    "fen": "3rk3/5p1p/p3p1pP/1p2P1P1/P1p5/2P1QPK1/1P1q4/R7 w - - 1 32"
+  },
+  "horizon": [
+    {
+      "name": "European Blitz Chess Championship 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "why": "The 13-round 3+2 title event in Portimao follows the European Rapid, whose field included Jobava, Ivanchuk and Lazavik.",
+      "url": "https://erbcc2026.com/"
+    },
+    {
+      "name": "Speed Chess Championship: So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "why": "Two top-10 players meet for a quarterfinal spot. Firouzja is already through and awaits the winner of Caruana vs Sindarov.",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev"
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle Chess World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "why": "Nepomniachtchi, Duda and Niemann are among the players already through to the knockout.",
+      "url": "https://www.chess.com/news/view/yakubboev-wins-freestyle-friday-dec-4-2026"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "stories": [
+    {
+      "slug": "sindarov-one-and-a-half-from-title",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "angle": "The run-in after game 10. The re-collected pool (2026-12-06T18:21Z) shows Sindarov 6, Gukesh 4 after 10 games, so game 10 (Gukesh with White, December 6) was drawn and the two-point gap holds. First to 7.5 wins: Sindarov needs 1.5 points from games 11-14, Gukesh needs 3.5 from 4 just to force rapid tiebreaks on December 12. Frame it as Gukesh having used one of his last two White games without a dent. Do not recap games 5-9 beyond a clause (issue 001 covered them). The researcher must confirm the game 10 draw and move count from a report, not only from the pool score.",
+      "pool_id": "qfkdt8mn",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-10-1",
+        "https://en.chessbase.com/post/world-championship-2026-live",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/"
+      ]
+    },
+    {
+      "slug": "carlsen-three-way-tie-london-rapidplay",
+      "tournament": "London Chess Classic 2026: Super Rapidplay",
+      "angle": "A separate event from the Masters that issue 001 covered: Carlsen came to London for the weekend rapid open and finished level on 9/10 with Nihal Sarin and Vachier-Lagrave, half a point ahead of Giri and Salem, with Abdusattorov (fresh from winning the Masters) on 8. The researcher must find the tiebreak winner on londonchessclassic.com, Chess.com or ChessBase; if no source names one, the story reports a three-way tie on points and says the tiebreak order is unconfirmed. Hook: Carlsen's lead on the rating list is at its narrowest since 2019 (December list), and he still could not shake off two players from a 10-round Swiss.",
+      "pool_id": "1V1OT8Fs",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/1V1OT8Fs",
+        "https://www.londonchessclassic.com/",
+        "https://www.chess.com/news/view/december-2026-fide-rating-list"
+      ]
+    },
+    {
+      "slug": "oro-perfect-start-argentine-championship",
+      "tournament": "101st Argentine Championship Final (Campeonato Argentino Superior)",
+      "angle": "Faustino Oro, the prodigy club players already know from online records, is on 5/5 in his national championship final, with wins over Peralta (with Black, round 4) and Mareco (round 5), half a point ahead of Diego Flores (4.5) and 1.5 ahead of Perez Ponsa. Six rounds remain in the 12-player round robin, ending December 11. Why it matters: a child winning a national title ahead of established GMs like Mareco and Flores. Researcher should confirm Oro's age and current rating from a fetched source; standings come from the pool.",
+      "pool_id": "F1ykJlgW",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/F1ykJlgW",
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/Vx9JqFWZ",
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/CSNUdjvc",
+        "https://federacionargentinadeajedrez.org/finalarg26/"
+      ]
+    }
+  ],
+  "move": {
+    "story": "sindarov-one-and-a-half-from-title",
+    "game_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5",
+    "white": "Sindarov, Javokhir",
+    "black": "Gukesh D",
+    "why_this_game": "Game 5 is the win that started Sindarov's lead and is the most explainable decisive game in the pool: Gukesh, short of time in an equal heavy-piece position, offered a queen trade that led to a losing rook endgame, and Sindarov converted in 47 moves. The lesson for club players is evaluation, not tactics: trading queens is not automatically safe, check whose rook and king become active in the endgame that follows. Pick the moment of the queen-trade offer (or Sindarov's key rook-activation move after it) and give the FEN from the broadcast. Issue 001's move was game 6 (13...Rxf3), so this does not repeat it. Sources with analysis: https://www.chess.com/news/view/2026-fide-world-chess-championship-game-5, https://en.chessbase.com/post/world-championship-2026-5, https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-5. Fallback if the moves cannot be verified: Peralta-Oro, Argentine Championship round 4 (https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/CSNUdjvc), Oro winning with Black."
+  },
+  "horizon": [
+    {
+      "name": "European Blitz Chess Championship 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "url": "https://erbcc2026.com/",
+      "why": "A 13-round 3+2 continental title decided in one day in Portimao, with Jobava, Ivanchuk and Lazavik among the entrants of the Rapid the day before."
+    },
+    {
+      "name": "Speed Chess Championship: So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev",
+      "why": "The last round-of-16 match, between two top-10 players, fills the final quarterfinal spot; Firouzja already waits for the winner of Caruana vs Sindarov."
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle Chess World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "url": "https://www.chess.com/news/view/yakubboev-wins-freestyle-friday-dec-4-2026",
+      "why": "Nepomniachtchi, Duda, Niemann and Maghsoodloo's fellow qualifiers play for one more Open spot at Weissenhaus, plus a Women's spot."
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "url": "https://sunwaychessfestival.com/",
+      "why": "A pre-Christmas open in Spain with over 100 players, led by GMs Jules Moussard and Maxime Lagarde."
+    }
+  ],
+  "issue_angle": "Gukesh draws game 10 and Sindarov is 1.5 points from the world title with four games left; Carlsen shares first in London's rapid and Faustino Oro starts 5/5 in Argentina."
+}

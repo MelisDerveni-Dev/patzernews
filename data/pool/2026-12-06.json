@@ -1,0 +1,1238 @@
+{
+  "collected_at": "2026-12-06T18:21:37.086Z",
+  "window_days": 16,
+  "tournaments": [
+    {
+      "id": "qfkdt8mn",
+      "name": "FIDE World Chess Championship 2026",
+      "status": "active",
+      "tier": 5,
+      "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+      "start": "2026-11-24",
+      "end": "2026-12-11",
+      "format": "Match",
+      "timeControl": "standard",
+      "location": "Geneva, Switzerland",
+      "players": "Gukesh Dommaraju vs Javokhir Sindarov",
+      "website": "https://worldchampionship.fide.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/qfkdt8mn.pgn",
+      "standings": [
+        {
+          "player": "Sindarov, Javokhir",
+          "score": 6,
+          "games": 10
+        },
+        {
+          "player": "Gukesh D",
+          "score": 4,
+          "games": 10
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "5.1",
+          "white": "Sindarov, Javokhir",
+          "black": "Gukesh D",
+          "result": "1-0",
+          "opening": "King's Indian Attack",
+          "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5"
+        },
+        {
+          "round": "6.1",
+          "white": "Gukesh D",
+          "black": "Sindarov, Javokhir",
+          "result": "0-1",
+          "opening": "Sicilian Defense: Hyperaccelerated Dragon",
+          "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d"
+        }
+      ]
+    },
+    {
+      "id": "1V1OT8Fs",
+      "name": "London Chess Classic 2026: Super Rapidplay",
+      "status": "active",
+      "tier": 5,
+      "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/1V1OT8Fs",
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "format": "10-round Swiss",
+      "timeControl": "rapid",
+      "location": "London",
+      "players": "Carlsen, Giri, Abdusattorov, Aronian, Niemann, Vachier-Lagrave, Nihal",
+      "website": "https://www.londonchessclassic.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/1V1OT8Fs.pgn",
+      "standings": [
+        {
+          "player": "Carlsen, Magnus",
+          "score": 9,
+          "games": 10
+        },
+        {
+          "player": "Nihal Sarin",
+          "score": 9,
+          "games": 10
+        },
+        {
+          "player": "Vachier-Lagrave, Maxime",
+          "score": 9,
+          "games": 10
+        },
+        {
+          "player": "Giri, Anish",
+          "score": 8.5,
+          "games": 10
+        },
+        {
+          "player": "Salem, A.R. Saleh",
+          "score": 8.5,
+          "games": 10
+        },
+        {
+          "player": "Abdusattorov, Nodirbek",
+          "score": 8,
+          "games": 10
+        },
+        {
+          "player": "Bassini, Emile",
+          "score": 8,
+          "games": 10
+        },
+        {
+          "player": "Bazakutsa, Svyatoslav",
+          "score": 8,
+          "games": 10
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "10.54",
+          "white": "Shaw, Dashiell L",
+          "black": "Szakmary, Domonkos",
+          "result": "1-0",
+          "opening": "Philidor Defense: Lion Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/SclkyW6T"
+        },
+        {
+          "round": "10.55",
+          "white": "Simpson, Michael",
+          "black": "Buckley, Graeme N",
+          "result": "0-1",
+          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/tsgHQOpL"
+        },
+        {
+          "round": "10.56",
+          "white": "Choong, Han-sen",
+          "black": "Mirzoeva, Elmira",
+          "result": "0-1",
+          "opening": "Philidor Defense: Lion Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/y2mE6x6o"
+        },
+        {
+          "round": "10.57",
+          "white": "Camus de Solliers, Guillaume",
+          "black": "Sooraj M R",
+          "result": "1-0",
+          "opening": "Benoni Defense: Fianchetto Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/BWC3I2do"
+        },
+        {
+          "round": "10.58",
+          "white": "Mouhamad, Joachim",
+          "black": "Liu, Jacob",
+          "result": "1-0",
+          "opening": "Slav Defense: Exchange Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/0WpDyErX"
+        },
+        {
+          "round": "10.59",
+          "white": "Murphy, Sean J.",
+          "black": "Taylor, Adam A",
+          "result": "0-1",
+          "opening": "Bogo-Indian Defense: Grünfeld Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/29WhvyBq"
+        },
+        {
+          "round": "10.61",
+          "white": "Bates, Hubert",
+          "black": "Madan, Augustin",
+          "result": "0-1",
+          "opening": "French Defense: Advance Variation, Wade Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/8VQfu4V1"
+        },
+        {
+          "round": "10.64",
+          "white": "Sitbon, Itay",
+          "black": "Li, Xiaofan",
+          "result": "1-0",
+          "opening": "Rapport-Jobava System",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/97sosTNI"
+        },
+        {
+          "round": "10.65",
+          "white": "Pein, Jonathan",
+          "black": "Merriman, James",
+          "result": "1-0",
+          "opening": "French Defense: Advance Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/gjn3t5XN"
+        },
+        {
+          "round": "10.66",
+          "white": "Quaite, Toby",
+          "black": "Bhaduri, Aviraj",
+          "result": "1-0",
+          "opening": "Zukertort Opening",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/JOIiNRtO"
+        },
+        {
+          "round": "10.67",
+          "white": "Basson, Heinrich",
+          "black": "Kovalskyi, Roman",
+          "result": "0-1",
+          "opening": "Queen's Pawn Game: Krause Variation",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/lZh0mlXF"
+        },
+        {
+          "round": "10.68",
+          "white": "Varney, Zoe",
+          "black": "Dishman, Stephen",
+          "result": "0-1",
+          "opening": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
+          "url": "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/round-10/TaN5qxYY/9wfOMAZc"
+        }
+      ]
+    },
+    {
+      "id": "F1ykJlgW",
+      "name": "101 Final Campeonato Argentino Superior (Argentine Championship)",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/F1ykJlgW",
+      "start": "2026-12-02",
+      "end": "2026-12-11",
+      "format": "12-player round robin",
+      "timeControl": "standard",
+      "location": "La plata, Buenos Aires, Argentina",
+      "players": "Flores, Oro, Mareco, Perez Ponsa",
+      "website": "https://federacionargentinadeajedrez.org/finalarg26/",
+      "pgn_url": "https://lichess.org/api/broadcast/F1ykJlgW.pgn",
+      "standings": [
+        {
+          "player": "Oro, Faustino",
+          "score": 5,
+          "games": 5
+        },
+        {
+          "player": "Flores, Diego",
+          "score": 4.5,
+          "games": 5
+        },
+        {
+          "player": "Perez Ponsa, Federico",
+          "score": 3.5,
+          "games": 5
+        },
+        {
+          "player": "Peralta, Fernando",
+          "score": 3,
+          "games": 5
+        },
+        {
+          "player": "Mareco, Sandro",
+          "score": 2.5,
+          "games": 5
+        },
+        {
+          "player": "Villca, Julian",
+          "score": 2.5,
+          "games": 5
+        },
+        {
+          "player": "Cumpe, Lucas",
+          "score": 2,
+          "games": 5
+        },
+        {
+          "player": "Perez, Maximiliano",
+          "score": 2,
+          "games": 5
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "3.5",
+          "white": "Flores, Diego",
+          "black": "Villca, Julian",
+          "result": "1-0",
+          "opening": "Réti Opening: Anglo-Slav Variation, Bogoljubow Variation, Stonewall Line",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-3/vCjxpWVh/GQRUa8ev"
+        },
+        {
+          "round": "3.6",
+          "white": "Oro, Faustino",
+          "black": "Francisco Guecamburu, Candela Be",
+          "result": "1-0",
+          "opening": "Italian Game: Classical Variation, Giuoco Pianissimo",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-3/vCjxpWVh/Om72vUBF"
+        },
+        {
+          "round": "4.1",
+          "white": "Cumpe, Lucas",
+          "black": "Petti, Luca Giovanni",
+          "result": "1-0",
+          "opening": "Italian Game: Classical Variation, Greco Gambit, Modern Line",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/yG1triDQ"
+        },
+        {
+          "round": "4.3",
+          "white": "Francisco Guecamburu, Candela Be",
+          "black": "Flores, Diego",
+          "result": "0-1",
+          "opening": "Sicilian Defense: French Variation",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/lPQ1Y8xc"
+        },
+        {
+          "round": "4.4",
+          "white": "Ocampos, Ian",
+          "black": "Perez Ponsa, Federico",
+          "result": "0-1",
+          "opening": "Sicilian Defense: Najdorf Variation",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/7qvKykDD"
+        },
+        {
+          "round": "4.6",
+          "white": "Peralta, Fernando",
+          "black": "Oro, Faustino",
+          "result": "0-1",
+          "opening": "Nimzo-Indian Defense: Normal Variation, Classical Defense",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/CSNUdjvc"
+        },
+        {
+          "round": "5.1",
+          "white": "Perez Ponsa, Federico",
+          "black": "Cumpe, Lucas",
+          "result": "1-0",
+          "opening": "French Defense: St. George Defense",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/IS2h6YHL"
+        },
+        {
+          "round": "5.2",
+          "white": "Valerga, Diego",
+          "black": "Ocampos, Ian",
+          "result": "1-0",
+          "opening": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/1T38gQ4t"
+        },
+        {
+          "round": "5.3",
+          "white": "Petti, Luca Giovanni",
+          "black": "Villca, Julian",
+          "result": "0-1",
+          "opening": "Italian Game: Giuoco Pianissimo, Italian Four Knights Variation",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/K0ry3TSy"
+        },
+        {
+          "round": "5.4",
+          "white": "Flores, Diego",
+          "black": "Peralta, Fernando",
+          "result": "1-0",
+          "opening": "English Opening: Agincourt Defense, Neo-Catalan Declined",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/Q1u5W4a7"
+        },
+        {
+          "round": "5.5",
+          "white": "Perez, Maximiliano",
+          "black": "Francisco Guecamburu, Candela Be",
+          "result": "1-0",
+          "opening": "Sicilian Defense: French Variation, Westerinen Attack",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/erEfKD2N"
+        },
+        {
+          "round": "5.6",
+          "white": "Oro, Faustino",
+          "black": "Mareco, Sandro",
+          "result": "1-0",
+          "opening": "Sicilian Defense: Four Knights Variation, Cobra Variation",
+          "url": "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/Vx9JqFWZ"
+        }
+      ]
+    },
+    {
+      "id": "30ymcP9G",
+      "name": "Campionato Italiano 2026 | Femminile",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/30ymcP9G",
+      "start": "2026-12-01",
+      "end": "2026-12-09",
+      "format": "Round Robin",
+      "timeControl": "standard",
+      "location": "Spilimbergo",
+      "website": "https://www.federscacchi.com/fsi/",
+      "pgn_url": "https://lichess.org/api/broadcast/30ymcP9G.pgn",
+      "standings": [
+        {
+          "player": "Viti, Greta",
+          "score": 5,
+          "games": 6
+        },
+        {
+          "player": "Sala, Giulia",
+          "score": 4,
+          "games": 5
+        },
+        {
+          "player": "Zimina, Olga",
+          "score": 3.5,
+          "games": 5
+        },
+        {
+          "player": "Brunello, Marina",
+          "score": 3,
+          "games": 5
+        },
+        {
+          "player": "Sedina, Elena",
+          "score": 3,
+          "games": 6
+        },
+        {
+          "player": "Ciobanu, Camelia-Adriana",
+          "score": 2.5,
+          "games": 6
+        },
+        {
+          "player": "Zito, Enrica",
+          "score": 2,
+          "games": 5
+        },
+        {
+          "player": "Maione, Melissa",
+          "score": 2,
+          "games": 6
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "3.7",
+          "white": "Sala, Giulia",
+          "black": "Peretti, Eva",
+          "result": "1-0",
+          "opening": "Ruy Lopez: Fianchetto Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-3/5CGjdl5y/tyxTnBLW"
+        },
+        {
+          "round": "3.8",
+          "white": "Zito, Enrica",
+          "black": "Zimina, Olga",
+          "result": "1-0",
+          "opening": "Italian Game: Two Knights Defense, Polerio Defense, Bishop Check Line",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-3/5CGjdl5y/AC3BTENl"
+        },
+        {
+          "round": "3.9",
+          "white": "Maione, Melissa",
+          "black": "Ciobanu, Camelia-Adriana",
+          "result": "0-1",
+          "opening": "St. George Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-3/5CGjdl5y/izFxHU6W"
+        },
+        {
+          "round": "4.6",
+          "white": "Viti, Greta",
+          "black": "Brunello, Marina",
+          "result": "1-0",
+          "opening": "Sicilian Defense: Najdorf Variation",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-4/jQpCd6D5/UrxELn2P"
+        },
+        {
+          "round": "4.8",
+          "white": "Zimina, Olga",
+          "black": "Maione, Melissa",
+          "result": "1-0",
+          "opening": "East Indian Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-4/jQpCd6D5/ZfTPeWCf"
+        },
+        {
+          "round": "4.9",
+          "white": "Peretti, Eva",
+          "black": "Zito, Enrica",
+          "result": "1-0",
+          "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-4/jQpCd6D5/V014mdFZ"
+        },
+        {
+          "round": "4.10",
+          "white": "Martinelli, Valeria",
+          "black": "Sala, Giulia",
+          "result": "0-1",
+          "opening": "Scotch Game: Scotch Gambit, Advance Variation",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-4/jQpCd6D5/T6fYkoF9"
+        },
+        {
+          "round": "5.8",
+          "white": "Maione, Melissa",
+          "black": "Peretti, Eva",
+          "result": "1-0",
+          "opening": "Ruy Lopez: Fianchetto Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-5/LiGHmmVQ/j2SWUozV"
+        },
+        {
+          "round": "5.9",
+          "white": "Sedina, Elena",
+          "black": "Zimina, Olga",
+          "result": "0-1",
+          "opening": "Caro-Kann Defense: Advance Variation, Tal Variation",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-5/LiGHmmVQ/DpUSp3yw"
+        },
+        {
+          "round": "5.10",
+          "white": "Brunello, Marina",
+          "black": "Ciobanu, Camelia-Adriana",
+          "result": "1-0",
+          "opening": "Modern Defense: Standard Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-5/LiGHmmVQ/we369wYj"
+        },
+        {
+          "round": "6.6",
+          "white": "Viti, Greta",
+          "black": "Ciobanu, Camelia-Adriana",
+          "result": "1-0",
+          "opening": "Modern Defense: Standard Defense",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-6/slanLxJs/pwgqZIll"
+        },
+        {
+          "round": "6.9",
+          "white": "Martinelli, Valeria",
+          "black": "Maione, Melissa",
+          "result": "0-1",
+          "opening": "Sicilian Defense: Lasker-Pelikan Variation",
+          "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-6/slanLxJs/tK0jZSKJ"
+        }
+      ]
+    },
+    {
+      "id": "eP0KCftf",
+      "name": "European Rapid & Blitz Chess & Fischer Random Championships 2026 | Rapid",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf",
+      "start": "2026-12-05",
+      "end": "2026-12-06",
+      "format": "11-round Swiss",
+      "timeControl": "rapid",
+      "location": "Portimão, Portugal",
+      "players": "Jobava, Dardha, Mamedov, Lazavik, Santos Latasa, Sargsyan, Ivanchuk, Grandelius",
+      "website": "https://erbcc2026.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/eP0KCftf.pgn",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "id": "RK4Hpyz4",
+      "name": "Kazakhstan Chess Cup 2026 — Finals | Open",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "format": "12-player round-robin",
+      "timeControl": "standard",
+      "location": "Almaty, Kazakhstan",
+      "players": "Martirosyan, Esipenko, Sarana, Karthikeyan",
+      "website": "https://kazchess.kz/",
+      "pgn_url": "https://lichess.org/api/broadcast/RK4Hpyz4.pgn",
+      "error": "429 https://lichess.org/api/broadcast/RK4Hpyz4.pgn"
+    },
+    {
+      "id": "YWNPDkS6",
+      "name": "5th International President Cup Uzbekistan 2026 | Masters",
+      "status": "active",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+      "start": "2026-11-28",
+      "end": "2026-12-06",
+      "format": "10-player round-robin",
+      "timeControl": "standard",
+      "location": "Tashkent, Uzbekistan",
+      "players": "Aravindh, Svane F, Hakobyan, Korobov, Bacrot",
+      "website": "https://presidentcup.uz/",
+      "pgn_url": "https://lichess.org/api/broadcast/YWNPDkS6.pgn",
+      "error": "429 https://lichess.org/api/broadcast/YWNPDkS6.pgn"
+    },
+    {
+      "id": "gLfdyESl",
+      "name": "FIDE Freestyle Chess World Championship 2027 - Qualifier | KO 1",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/fide-freestyle-chess-world-championship-2027-qualifier-ko-1/gLfdyESl",
+      "start": "2026-12-02",
+      "end": "2026-12-03",
+      "timeControl": "standard",
+      "players": "Praggnanandhaa, Nepomniachtchi, Maghsoodloo, Fedoseev",
+      "website": "https://www.freestyle-chess.com/news/qualification-paths-for-the-fide-freestyle-chess-world-championship-2027/",
+      "pgn_url": "https://lichess.org/api/broadcast/gLfdyESl.pgn",
+      "error": "429 https://lichess.org/api/broadcast/gLfdyESl.pgn"
+    },
+    {
+      "id": "TemMv6c8",
+      "name": "2026 Chinese Chess League Division A | Finals",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/2026-chinese-chess-league-division-a-finals/TemMv6c8",
+      "start": "2026-11-23",
+      "end": "2026-12-01",
+      "timeControl": "standard",
+      "location": "Shenzhen, China",
+      "players": "Ding, Tabatabaei, Wang, Murzin, Lei, Tan",
+      "pgn_url": "https://lichess.org/api/broadcast/TemMv6c8.pgn",
+      "error": "429 https://lichess.org/api/broadcast/TemMv6c8.pgn"
+    },
+    {
+      "id": "dWMJHLju",
+      "name": "2026 US Masters",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/2026-us-masters/dWMJHLju",
+      "start": "2026-11-25",
+      "end": "2026-11-29",
+      "format": "9-round Swiss",
+      "timeControl": "standard",
+      "location": "Charlotte, North Carolina, United States",
+      "players": "Liang, Oparin, Hong, Lee, Atwell",
+      "website": "https://app.charlottechesscenter.org/events/usmasters/instances/149",
+      "pgn_url": "https://lichess.org/api/broadcast/dWMJHLju.pgn",
+      "error": "429 https://lichess.org/api/broadcast/dWMJHLju.pgn"
+    },
+    {
+      "id": "EkpniHMl",
+      "name": "35. ekipno prvenstvo Hrvatske 2026 (Croatian Team Championship) - 1. A HŠL",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/EkpniHMl",
+      "start": "2026-11-21",
+      "end": "2026-11-29",
+      "format": "10-team round robin",
+      "timeControl": "standard",
+      "location": "Petrčane, Hrvatska",
+      "website": "https://hrvatski-sahovski-savez.hr/",
+      "pgn_url": "https://lichess.org/api/broadcast/EkpniHMl.pgn",
+      "error": "429 https://lichess.org/api/broadcast/EkpniHMl.pgn"
+    },
+    {
+      "id": "mzv5Mt2S",
+      "name": "FIDE World Cadet Championship 2026 | O12",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/fide-world-cadet-championship-2026-o12/mzv5Mt2S",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "format": "8-player round-robin",
+      "timeControl": "standard",
+      "location": "Batumi, Georgia",
+      "website": "https://wcc2026.fide.com/",
+      "pgn_url": "https://lichess.org/api/broadcast/mzv5Mt2S.pgn",
+      "error": "429 https://lichess.org/api/broadcast/mzv5Mt2S.pgn"
+    },
+    {
+      "id": "wYvYFVtt",
+      "name": "FIDE World Junior Chess Championship 2026 | Open",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/fide-world-junior-chess-championship-2026-open/wYvYFVtt",
+      "start": "2026-11-18",
+      "end": "2026-11-27",
+      "format": "11-round Swiss",
+      "timeControl": "standard",
+      "location": "Caracas, Venezuela",
+      "website": "https://fva.org.ve/worldchess-u20/",
+      "pgn_url": "https://lichess.org/api/broadcast/wYvYFVtt.pgn",
+      "error": "429 https://lichess.org/api/broadcast/wYvYFVtt.pgn"
+    },
+    {
+      "id": "zVXx5cjN",
+      "name": "Campeonato de España por Equipos de Club División de Honor",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/campeonato-de-espana-por-equipos-de-club-division-de-honor/zVXx5cjN",
+      "start": "2026-11-20",
+      "end": "2026-11-26",
+      "timeControl": "standard",
+      "location": "Marbella, Spain",
+      "players": "Nihal, Maghsoodloo, Yakubboev, Suleymanli",
+      "website": "https://feda.org/",
+      "pgn_url": "https://lichess.org/api/broadcast/zVXx5cjN.pgn",
+      "error": "429 https://lichess.org/api/broadcast/zVXx5cjN.pgn"
+    },
+    {
+      "id": "IckNcjqS",
+      "name": "Ladder Legends by Lichess | GM Peng vs GM Salgado López",
+      "status": "past",
+      "tier": 5,
+      "url": "https://lichess.org/broadcast/ladder-legends-by-lichess-gm-peng-vs-gm-salgado-lopez/IckNcjqS",
+      "start": "2026-11-25",
+      "end": null,
+      "timeControl": "standard",
+      "location": "lichess.org",
+      "players": "GM Peng vs. GM Salgado López",
+      "pgn_url": "https://lichess.org/api/broadcast/IckNcjqS.pgn",
+      "standings": [
+        {
+          "player": "Salgado Lopez, Ivan",
+          "score": 1,
+          "games": 1
+        },
+        {
+          "player": "Peng, Li Min",
+          "score": 0,
+          "games": 1
+        }
+      ],
+      "decisive_games": [
+        {
+          "round": "-",
+          "white": "Peng, Li Min",
+          "black": "Salgado Lopez, Ivan",
+          "result": "0-1",
+          "opening": "Queen's Pawn Game: Zukertort Variation",
+          "url": "https://lichess.org/broadcast/ladder-legends-by-lichess-gm-peng-vs-gm-salgado-lopez/classical-game/KRwFQhHE/sNnlHnN4"
+        }
+      ]
+    },
+    {
+      "id": "RsBzGk3P",
+      "name": "Jerusalem Masters 2026 | Round Robin",
+      "status": "past",
+      "tier": 4,
+      "url": "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/RsBzGk3P",
+      "start": "2026-11-23",
+      "end": "2026-11-25",
+      "format": "12-player round robin with playoff",
+      "timeControl": "rapid",
+      "location": "Jerusalem, Israel",
+      "players": "Erigaisi, Nepomniachtchi, So, Niemann",
+      "website": "https://jerusalem.chess.org.il/",
+      "pgn_url": "https://lichess.org/api/broadcast/RsBzGk3P.pgn",
+      "error": "429 https://lichess.org/api/broadcast/RsBzGk3P.pgn"
+    }
+  ],
+  "news": [
+    {
+      "source": "ChessBase",
+      "title": "World Championship: Gukesh v. Sindarov - Game 10 Live!",
+      "link": "https://en.chessbase.com/post/world-championship-2026-live",
+      "date": "2026-12-06T14:45:00.000Z",
+      "summary": "The 2026 World Chess Championship match in Switzerland is seeing India's Gukesh Dommaraju defending the title he won in Singapore two years ago against Uzbekistan's Javokhir Sindarov. Both players are 20 years old, making it the youngest World Championship encounter in history. Sindarov remains two points ahead on the scoreboard after failing to make the most of clear winning chances in game nine."
+    },
+    {
+      "source": "ChessBase",
+      "title": "Ask ChessBase on the Mac",
+      "link": "https://en.chessbase.com/post/ask-chessbase-on-the-mac",
+      "date": "2026-12-06T08:00:00.000Z",
+      "summary": "The new AI feature from ChessBase '27 answers your questions about any position in plain language: not just an evaluation number, but the REASON behind it. You can ask in plain language and get a clear verdict, backed by an engine check. The structure is given in words, not just variations – as demonstrated in an example from Game 8 of the World Championship between Gukesh and Sindarov."
+    },
+    {
+      "source": "ChessBase",
+      "title": "Abdusattorov and Svane clinch titles at London Chess Classic",
+      "link": "https://en.chessbase.com/post/london-chess-classic-2026-9",
+      "date": "2026-12-06T03:35:00.000Z",
+      "summary": "Nodirbek Abdusattorov won the Masters tournament at the London Chess Classic with an undefeated score of 7 points from 9 games. While Abdusattorov secured the tournament victory by beating Luke McShane in the final round, the decisive encounter in the Challengers tournament saw Rasmus Svane and Carissa Yip battle it out for first place. Yip had already secured her third GM norm, but it was Svane w"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Arte & Lógica win inaugural Brazilian Corporate Chess Championship",
+      "link": "https://en.chessbase.com/post/arte-logica-brazilian-corporate-ch",
+      "date": "2026-12-05T18:30:00.000Z",
+      "summary": "The inaugural Brazilian Corporate Team Chess Championship brought together 23 teams in João Pessoa from 20 to 22 November. \"Arte & Lógica Educativa\" claimed the title with six wins in as many matches, fielding a combination of experienced players and young talents. The company's junior team also picked up two awards, while \"Xadrez Potiguar – Arte Aplicada Femenino\" secured the women's title. The o"
+    },
+    {
+      "source": "ChessBase",
+      "title": "ChessBase on site: All about the new products at the World Championship stand in Geneva",
+      "link": "https://en.chessbase.com/post/chessbase-stand-world-championship-2026",
+      "date": "2026-12-05T16:40:00.000Z",
+      "summary": "What have you always wanted to know about ChessBase? Come along to the World Championship stand and ask the experts. ChessBase not only provides coverage of the 2026 World Chess Championship between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov, with reports and grandmaster analysis of the games - it is also on site, answering questions about ChessBase products, running work"
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Championship Game 9: Gukesh muddies the waters, Sindarov misses winning chances",
+      "link": "https://en.chessbase.com/post/world-championship-2026-9",
+      "date": "2026-12-05T12:30:00.000Z",
+      "summary": "The most error-ridden but also the most enthralling game of the World Chess Championship in Geneva ended in a 41-move draw. Gukesh Dommaraju opted for the Modern Defence, looking to create winning chances with black, while Javokhir Sindarov missed opportunities to score a third victory in a sharp, double-edged position. The challenger retains his two-point lead going into Saturday's rest day, with"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King analyses the very exciting game 9 from the match in Geneva",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-8",
+      "date": "2026-12-04T22:04:46.000Z",
+      "summary": "The ninth game of the World Championship match between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov started off with a Modern Defence and developed into a sharp, double-edged battle. Daniel King shows the key moments of Game 9 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King analyses the draw in game 8 of the match in Geneva",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-4",
+      "date": "2026-12-04T08:23:34.000Z",
+      "summary": "The eighth game of the World Championship match between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov started off with an English Setup. Daniel King shows the key moments of Game 8 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King analyses Game 7",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-7",
+      "date": "2026-12-03T02:18:51.000Z",
+      "summary": "The seventh game of the World Championship match between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov started off with a French. Daniel King shows the key moments of Game 7 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Championship Game 7: Gukesh regains his footing, Sindarov retains two-point lead",
+      "link": "https://en.chessbase.com/post/world-championship-2026-7",
+      "date": "2026-12-02T23:50:00.000Z",
+      "summary": "Javokhir Sindarov retained his two-point lead at the World Chess Championship in Geneva after drawing game seven against Gukesh Dommaraju. The defending champion opted for the French Defence and managed to put pressure on his opponent in a complex endgame, an encouraging sign following two consecutive defeats. At the halfway mark of the match, however, Sindarov remains in a commanding position, ha"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Remembering Vlastimil Hort",
+      "link": "https://en.chessbase.com/post/remembering-vlastimil-hort",
+      "date": "2026-12-02T12:00:00.000Z",
+      "summary": "On 21 November, 144 players from 20 countries gathered in Prague at the Don Giovanni hotel for the second Vlastimil Hort Memorial. IM Jakub Půlpán won the rapid tournament, but some of the most memorable prizes came from Hort's personal collection of vintage watches, donated by his widow Brigitte. | Photo: The Vlastimil Hort Suite in the Hotel Don Giovanni | Photo: Nils Rohde"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Rachel Reeves champions girls’ chess",
+      "link": "https://en.chessbase.com/post/rachel-reeves-champions-girls-chess",
+      "date": "2026-12-02T09:00:00.000Z",
+      "summary": "Former Chancellor Rachel Reeves will help inspire the next generation of female chess players as she takes on a new role as Ambassador for Girls’ Chess. Guess who it was announced would receive the first funding allocation of £25,000 for the next year, with a total of £100,000 for training and travel costs through 2028. Her supporters include Nobel Prize winner Sir Demis Hassabis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "The Sicilian Dragon: A brief history",
+      "link": "https://en.chessbase.com/post/brief-history-sicilian-dragon",
+      "date": "2026-12-01T23:50:00.000Z",
+      "summary": "The Dragon Variation of the Sicilian Defence is a chess opening with plenty of character. It has been part of tournament history from the very beginning and has made some spectacular appearances in World Championship matches - for better or worse. Here is a brief history of this tricky opening. | Photo: Y. E. Nisenbaum / FIDE"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King analyses Sindarov's second consecutive win in Geneva",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-6",
+      "date": "2026-12-01T01:23:35.000Z",
+      "summary": "The sixth game of the World Championship match between defending champion Gukesh Dommaraju and challenger Javokhir Sindarov started off with a Hyper-Accelerated Dragon. Daniel King shows the key moments of Game 6 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Championship Game 6: Echoes of Kasparov as Sindarov wins brilliantly",
+      "link": "https://en.chessbase.com/post/world-championship-2026-6",
+      "date": "2026-11-30T22:40:00.000Z",
+      "summary": "Javokhir Sindarov scored a second consecutive victory over Gukesh Dommaraju to take a two-point lead at the World Chess Championship in Geneva. Playing black, Sindarov opted for the Hyperaccelerated Dragon and unleashed a remarkable exchange sacrifice on move 13, prompting comparisons with Garry Kasparov's attacking style. The 25-move victory leaves the defending champion with a difficult task ahe"
+    },
+    {
+      "source": "ChessBase",
+      "title": "ChessBase 27: The Opening Catalog",
+      "link": "https://en.chessbase.com/post/chessbase-27-the-opening-catalog-2",
+      "date": "2026-11-30T11:54:35.000Z",
+      "summary": "The best way to learn and understand openings in chess is with a teacher who has a deep understanding of the subject. But paying top trainers can be expensive – unless they come with your software. ChessBase 27 has very competent openings expert built in, one who can build a repertoire with you, explain things and even check your progress. And it can also be quite entertaining! It is the fastest w"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King goes over the first decisive game of the match in Geneva",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-5",
+      "date": "2026-11-30T02:35:56.000Z",
+      "summary": "The fifth game of the World Championship match between defending champion Gukesh and challenger Javokhir Sindarov saw the challenger taking the lead. Daniel King shows the key moments of Game 5 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Championship Game 5: Sindarov breaks the deadlock",
+      "link": "https://en.chessbase.com/post/world-championship-2026-5",
+      "date": "2026-11-29T23:20:00.000Z",
+      "summary": "Javokhir Sindarov broke the deadlock at the World Chess Championship in Geneva, scoring a 47-move victory over Gukesh Dommaraju in Sunday's fifth game. The defending champion made the first major mistake of the match by offering a queen trade that led to a losing rook endgame. Interestingly, in the four previous World Championship matches that started with four draws and a decisive fifth game, it "
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Championship Game 4: A Petroff, cool opening ideas, a draw",
+      "link": "https://en.chessbase.com/post/world-championship-2026-4",
+      "date": "2026-11-29T06:50:00.000Z",
+      "summary": "A fourth consecutive draw at the World Chess Championship in Geneva saw Gukesh Dommaraju surprise Javokhir Sindarov with some unusual ideas in the Petroff Defence, most notably the remarkable 9.Qb1. The Uzbek grandmaster responded accurately, though, as neither player has made a major mistake in the match so far. The score remains level at 2–2, just as it was after four games in Gukesh's 2024 matc"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Daniel King analyses game 4 of the World Championship match",
+      "link": "https://en.chessbase.com/post/world-championship-2026-analysis-daniel-king-2",
+      "date": "2026-11-29T02:27:52.000Z",
+      "summary": "The fourth game of the World Championship match between defending champion Gukesh and challenger Javokhir Sindarov started off with a Petroff. Daniel King shows the key moments of Game 4 in his video analysis."
+    },
+    {
+      "source": "ChessBase",
+      "title": "London Chess Classic: Aronian defeats Adams, becomes sole leader",
+      "link": "https://en.chessbase.com/post/london-chess-classic-2026-3",
+      "date": "2026-11-28T12:30:00.000Z",
+      "summary": "Levon Aronian took the sole lead in the Masters section of the London Chess Classic after beating Michael Adams in round three. Gawain Maroroa Jones, Nodirbek Abdusattorov and Andy Woodward stand half a point behind the leader, while 17-year-old Ihor Samunenkov scored his first win of the tournament. In the Challengers, Carissa Yip remains the sole leader after escaping with a draw from a difficul"
+    },
+    {
+      "source": "ChessBase",
+      "title": "Switzerland's rich chess tournament history",
+      "link": "https://en.chessbase.com/post/switzerland-rich-chess-tournament-history",
+      "date": "2026-11-28T02:00:00.000Z",
+      "summary": "The 2026 World Chess Championship is taking place in Switzerland, a country with a rich chess tradition. A chess festival has been attracting amateurs and professionals for many decades, while the Alpine nation has also hosted a World Chess Championship and a Chess Olympiad. Moreover, a Candidates Tournament held there remains one of the great tournaments in chess history to this day. | Photos: Da"
+    },
+    {
+      "source": "ChessBase",
+      "title": "World Class commentary meets cutting-edge technology at Salesforce FIDE World Championship Match",
+      "link": "https://en.chessbase.com/post/world-championship-2026-commentary-technology",
+      "date": "2026-11-27T23:40:00.000Z",
+      "summary": "The official FIDE broadcast of the 2026 World Championship in Geneva combines commentary from Peter Svidler, Peter Leko and Maurice Ashley with live reporting from Charlize van Zyl and several new analytical tools. Developed with major input from Vidit Gujrathi, the production introduces AI-powered features including a move predictor, winning-chance estimates, time-use graphics and evaluation trac"
+    },
+    {
+      "source": "Chess.com News",
+      "title": "How To Watch FIDE World Championship 2026 Game 10",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-10-1",
+      "date": "2026-12-06T10:00:00.000Z",
+      "summary": "The Salesforce FIDE World Championship 2026 between defending World Champion Gukesh Dommaraju and Challenger GM Javokhir Sindarov continues with game 10 on Sunday, December 6, at 9 a.m. ET / 15:00 CET /&#38;nbsp; 7:30 p.m. IST. Sindarov leads by two ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Nakamura Wins 8th Straight Titled Event With Commanding 203 Score",
+      "link": "https://www.chess.com/news/view/hikaru-nakamura-wins-bullet-brawl-dec-5-2026",
+      "date": "2026-12-06T03:28:00.000Z",
+      "summary": "GM Hikaru Nakamura extended his remarkable tournament winning streak to eight straight Chess.com titled events, claiming first place in Saturday's Bullet Brawl&#38;nbsp;with an impressive score of 203. GM Arjun Erigaisi, who held the lead at the half..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Sindarov Misses Chance To Take 3-Point Lead As Gukesh Goes All-Out In Game 9",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-9",
+      "date": "2026-12-05T05:00:00.000Z",
+      "summary": "World Champion Gukesh Dommaraju met 1.e4 with the risky 1...g6 in game nine of the Salesforce FIDE World Championship 2026 and got the huge fight he was playing for. It could, and perhaps should, have backfired, after Challenger GM Javokhir Sindar..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Yakubboev Claims First In Four-Way Freestyle Friday Tie",
+      "link": "https://www.chess.com/news/view/yakubboev-wins-freestyle-friday-dec-4-2026",
+      "date": "2026-12-05T04:33:00.000Z",
+      "summary": "GM Nodirbek Yakubboev emerged victorious in the final regular Freestyle Friday of 2026 on December 4, edging out GMs Pranav V, Parham Maghsoodloo, and Ian Nepomniachtchi on tiebreaks after all four players finished with 8.5/11. The Uzbek grandmas..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "FIDE President Turlov And Freedom Holding Face SEC Fraud Charges",
+      "link": "https://www.chess.com/news/view/sec-charges-fide-president-timur-turlov-freedom-holding-fraud",
+      "date": "2026-12-05T03:02:00.000Z",
+      "summary": "Timur Turlov, the president of the International Chess Federation (FIDE), and his company Freedom Holding Corp., one of chess&#38;rsquo;s biggest financial backers, have been charged with fraud by the U.S. Securities and Exchange Commission (SEC). The..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Abdusattorov Wins London Chess Classic, Yip Scores 3rd GM Norm In Challengers",
+      "link": "https://www.chess.com/news/view/london-chess-classic-abdusattorov-yip-svane",
+      "date": "2026-12-05T02:25:00.000Z",
+      "summary": "GM Nodirbek Abdusattorov won the Masters section of the London Chess Classic for the second straight year, finishing with 7/9&#38;nbsp;points. He finished undefeated, with wins over GMs Shreyas Royal, Gawain Jones, Levon Aronian, Andy Woodward, and Lu..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Nakamura Wins Double 3 0 Thursday, Carlsen Takes First Event Of December 3",
+      "link": "https://www.chess.com/news/view/carlsen-nakamura-3-0-thursday-12-03-2026",
+      "date": "2026-12-04T17:30:00.000Z",
+      "summary": "The world's two highest-rated players were the 3 0 Thursday winners on December 3. GM Magnus Carlsen took the first tournament of the day, but world number-two GM Hikaru Nakamura stole the show by winning the two remaining events, all wins coming ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Sindarov Holds Quick Draw, Pressure Builds As Gukesh Trails",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-8",
+      "date": "2026-12-03T17:00:00.000Z",
+      "summary": "Challenger GM Javokhir Sindarov continues to lead World Champion Gukesh Dommaraju by two points in the Salesforce FIDE World Championship 2026 after a draw in game eight on Thursday. The challenger equalized with Black against the English Opening ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "11-Year-Old Aarit Kapil Scores Final IM Norm, Misses GM Norm Record By Half A Point",
+      "link": "https://www.chess.com/news/view/aarit-kapil-final-im-norm-funchal-open-2026",
+      "date": "2026-12-03T15:52:00.000Z",
+      "summary": "FM Aarit Kapil secured his third and final international master norm in Madeira, Portugal, scoring 5.5/9 with a stunning 2575 rating performance. The 11-year-old finished just half a point short of becoming the youngest player in history to score ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Welcome to the Endgame: Never Meet Your Heroes",
+      "link": "https://www.chess.com/news/view/chesscom-bots-december-2026-endgame-heroes",
+      "date": "2026-12-02T16:00:00.000Z",
+      "summary": "Things are getting a little superpowered around here. This December, five Endgame Hero Bots are taking over the chessboard. Prove your chess skills against these formidable foes and collect exclusive flair as you defeat them. The fate of the board..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Gukesh Presses With Black, Sindarov Holds With No Mistakes",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-7",
+      "date": "2026-12-02T08:00:00.000Z",
+      "summary": "GM Javokhir Sindarov continues to lead World Champion Gukesh Dommaraju by two points in the Salesforce FIDE World Championship 2026 after a draw in game seven on Wednesday. In an Exchange French Defense, Gukesh created some chances with the black ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Nakamura Comes Back, For Back-To-Back Titled Tuesdays",
+      "link": "https://www.chess.com/news/view/nakamura-wins-titled-tuesday-december-1-2026",
+      "date": "2026-12-01T22:41:00.000Z",
+      "summary": "GM Hikaru Nakamura won Titled Tuesday on December 1 (on an off day in the 2026 Salesforce FIDE World Championship), his second in a row. He became the first player to win consecutive Titled Tuesdays since GM Magnus Carlsen did on September 9-16, 2..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "December FIDE Ratings: Caruana Returns To No. 2 As Carlsen Drops 19 Points",
+      "link": "https://www.chess.com/news/view/december-2026-fide-rating-list",
+      "date": "2026-12-01T18:40:00.000Z",
+      "summary": "GM Fabiano Caruana is back to world number-two on the December FIDE rating list, while GM Magnus Carlsen's lead at the top has shrunk to just 12 points, his narrowest margin since January 2019. The dramatic Total Chess World Championship Tour Pilo..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Sindarov Wins Brilliancy With Rook Sacrifice, Takes 2-Point Lead",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-6",
+      "date": "2026-11-30T17:59:00.000Z",
+      "summary": "Challenger GM Javokhir Sindarov has taken a two-point lead, 4-2 against World Champion Gukesh Dommaraju, after winning game six of the Salesforce FIDE World Championship 2026 on Monday with the black pieces. Directly out of the opening, Sindarov p..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Aronian, Yip Lead London Chess Classic After Round 5",
+      "link": "https://www.chess.com/news/view/2026-london-chess-classic-rounds-2-5",
+      "date": "2026-11-30T17:58:00.000Z",
+      "summary": "GM Levon Aronian leads the XTX Markets London Chess Classic 2026 on 4/5, after picking up wins over English GMs Shreyas Royal, Michael Adams, and Gawain Maroroa Jones. He's trailed by half a point by defending champion GM Nodirbek Abdusattorov, wh..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Vaz Becomes Youngest-Ever World Junior Champion At 15 As India Sweeps Titles",
+      "link": "https://www.chess.com/news/view/vaz-savitha-shri-win-world-junior-championship-2026",
+      "date": "2026-11-30T13:49:12.000Z",
+      "summary": "Fifteen-year-old GM Ethan Vaz won the 2026 World Junior Championship in Caracas, Venezuela, and broke a 38-year-old record to become the youngest World Junior Champion in history. 19-year-old IM Savitha Shri took the Girls' title, giving India the..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Challenger Sindarov Scores 1st Win After Endgame Blunder By Gukesh",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-5",
+      "date": "2026-11-29T07:00:00.000Z",
+      "summary": "Challenger GM Javokhir Sindarov has taken a 3-2 lead against World Champion Gukesh Dommaraju after scoring the first win in game five of the Salesforce FIDE World Championship 2026. Gukesh reached an equal heavy-piece endgame, but with under 10 mi..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Nakamura Skips More Than 30 Minutes Of Bullet Brawl, Still Wins",
+      "link": "https://www.chess.com/news/view/hikaru-nakamura-wins-bullet-brawl-nov-28-2026",
+      "date": "2026-11-29T05:55:00.000Z",
+      "summary": "GM Hikaru Nakamura achieved one of the most astonishing feats in Bullet Brawl history on Saturday, winning the tournament despite missing more than 30 minutes of the event to record a YouTube recap of the Salesforce FIDE World Championship 2026. ..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Sindarov Holds Draw In Game 4 As Gukesh Again Springs Early Surprise",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-4",
+      "date": "2026-11-28T11:30:00.000Z",
+      "summary": "World Champion Gukesh Dommaraju again sprang a surprise on move five, this time with White against GM Javokhir Sindarov's Petroff Defense, but the challenger stayed calm, found all the necessary moves, and it was ultimately Gukesh who claimed a fo..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Nakamura Wins A Crucial Freestyle Friday",
+      "link": "https://www.chess.com/news/view/freestyle-friday-november-27-2026",
+      "date": "2026-11-28T11:16:37.000Z",
+      "summary": "GM Hikaru Nakamura turned up at the Freestyle Friday on November 27 and won the event with a 10/11 score after saving himself from many tough situations, while GM Sina Movahed, IM Sergey Sklokin-Bagiyan, and FM Artin Ashraf all improved their chan..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Firouzja Demolishes Artemiev in 5-Minute Chess, Then Sets Unusual Bullet Record",
+      "link": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev",
+      "date": "2026-11-28T01:00:00.000Z",
+      "summary": "GM Alireza Firouzja powered to a 6-1 lead in his Speed Chess Championship XI match against GM Vladislav Artemiev and then eased to an 11-7 victory to book a spot in the Quarterfinals against GM Javokhir Sindarov or GM Fabiano Caruana. The match se..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Gukesh, Sindarov Both Push For Win As Game 3 Ends In Thrilling Draw",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-3",
+      "date": "2026-11-26T21:30:00.000Z",
+      "summary": "World Champion Gukesh Dommaraju's early surprise of playing the Rio de Janeiro Variation of the Berlin gave him a 50-minute lead on the clock, with GM Javokhir Sindarov ultimately reaching move 40 with just six seconds to spare. The game was a thr..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Scandinavian Stars Bjerre, Haug Join Martinez In 3 0 Thursday Triumph",
+      "link": "https://www.chess.com/news/view/bjerre-haug-martinez-3-0-thursday-11-26-2026",
+      "date": "2026-11-26T21:00:00.000Z",
+      "summary": "GM Jonas Buhl Bjerre, IM Havard Haug, and GM Jose Martinez were all outright victors of the November 26 3 0 Thursday events, each winning with commanding scores of 10/11. Bjerre's win was particularly special as it was his first title, and the fi..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Abdusattorov, Woodward Start With Wins In London Chess Classic",
+      "link": "https://www.chess.com/news/view/2026-london-chess-classic-round-1",
+      "date": "2026-11-25T22:38:00.000Z",
+      "summary": "GMs Nodirbek Abdusattorov and Andy Woodward started with wins in round one of the XTX Markets London Chess Classic 2026 on Wednesday. Defending Champion Abdusattorov (with White) defeated GM Shreyas Royal in a Benoni pawn structure with reversed c..."
+    },
+    {
+      "source": "Chess.com News",
+      "title": "Gukesh-Sindarov Game 2 Ends Abruptly In 20-Move London System Draw",
+      "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-2",
+      "date": "2026-11-25T07:56:00.000Z",
+      "summary": "World Champion Gukesh Dommaraju played the London System in game two of the Salesforce FIDE World Championship 2026, but Challenger GM Javokhir Sindarov was ready. Once again, Gukesh fell behind on the clock, but just when Sindarov had gone for a ..."
+    },
+    {
+      "source": "FIDE",
+      "title": "Salesforce FIDE World Championship Match 2026, Game 9: Roller-coaster game ends in a draw",
+      "link": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-9-roller-coaster-game-ends-in-a-draw/",
+      "date": "2026-12-04T22:21:37.000Z",
+      "summary": "In the most exciting game of the match so far, Javokhir Sindarov came close to defeating Gukesh Dommaraju after the World Champion took early risks and launched an ambitious attack. Following a breathtaking time scramble, the game eventually simplified into a draw, leaving Sindarov with his two-point lead intact. With six games remaining and a two-point deficit to make up, Gukesh clearly felt that"
+    },
+    {
+      "source": "FIDE",
+      "title": "Statement by the FIDE Council",
+      "link": "https://www.fide.com/statement-by-the-fide-council/",
+      "date": "2026-12-04T19:57:55.000Z",
+      "summary": "The FIDE Council has taken note of the statement issued by the U.S. Securities and Exchange Commission (SEC) on December 4, 2026 regarding the filing of a civil lawsuit against Freedom Holding Corp. and its CEO, Mr. Timur Turlov. President Turlov informed the Council that both Freedom Holding Corp. and he personally intend to vigorously defend their reputation and business practices in court and a"
+    },
+    {
+      "source": "FIDE",
+      "title": "Chess on a CV wins 13 to 1 with senior managers and professionals surveyed",
+      "link": "https://www.fide.com/chess-on-a-cv-wins-13-to-1-with-senior-managers-and-professionals-surveyed/",
+      "date": "2026-12-04T11:00:00.000Z",
+      "summary": "New UK research commissioned by World Chess, the official FIDE gaming platform, shows how chess is seen by the people who hire Chess teaches you to sit with a hard problem, lose, and come back stronger. New research suggests the people who hire notice too: for every senior manager or professional surveyed who says chess on a CV would make them less likely to hire, 13 say more likely. In a national"
+    },
+    {
+      "source": "FIDE",
+      "title": "FIDE World Rapid &#038; Blitz Championships 2026: Registration deadline extended",
+      "link": "https://www.fide.com/fide-world-rapid-blitz-championships-2026-registration-deadline-extended/",
+      "date": "2026-12-04T08:58:49.000Z",
+      "summary": "The FIDE World Rapid and Blitz Championships are the year-end highlight of the chess calendar. This year, the holiday-season spectacle comes to Istanbul, Türkiye, taking place on its traditional dates, from 26 to 30 December. Numerous top players have already registered for a chance to claim a share of the combined prize fund of over €1,000,000 and compete for four coveted titles: Open and Women’s"
+    },
+    {
+      "source": "FIDE",
+      "title": "Salesforce FIDE World Championship Match 2026, Game 8: Sindarov holds his ground with a solid draw",
+      "link": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-8-sindarov-holds-his-ground-with-a-solid-draw/",
+      "date": "2026-12-03T19:02:34.000Z",
+      "summary": "The eighth game of the Salesforce FIDE World Championship Match 2026 in Geneva ended in a draw after a relatively uneventful struggle, with Javokhir Sindarov successfully neutralising Gukesh Dommaraju&#8216;s original opening idea. The traditional first-move ceremony featured two special guests today. Tatiana Valovaya, Director-General of the United Nations Office at Geneva, made the first move fo"
+    },
+    {
+      "source": "FIDE",
+      "title": "Salesforce FIDE World Championship Match 2026, Game 7: Gukesh recovers with a confident draw",
+      "link": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-7-gukesh-recovers-with-a-confident-draw/",
+      "date": "2026-12-02T21:20:40.000Z",
+      "summary": "After two consecutive losses at the Salesforce FIDE World Championship Match 2026, Gukesh Dommaraju showed resilience, holding Javokhir Sindarov to a draw after a tense struggle. The challenger maintains his two-point lead and remains the clear favourite to clinch the title. A delegation from Salesforce, the Title Partner of the World Championship, visited the match venue in Cologny today. Adam Fo"
+    },
+    {
+      "source": "FIDE",
+      "title": "WSTC 2026 Grand Final heads to Istanbul",
+      "link": "https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/",
+      "date": "2026-12-01T09:00:00.000Z",
+      "summary": "The FIDE ISCF World Schools Team Championship 2026 reaches its final chapter this December in Istanbul, Türkiye. From 25 to 30 December, sixteen school teams will meet at the Safir Hall, WOW Convention Center, to decide the first world champions under the new WSTC format. For the first time, WSTC players will share a venue with the stars of world chess. The Grand Final runs alongside the FIDE Worl"
+    },
+    {
+      "source": "FIDE",
+      "title": "FIDE December 2026 rating list published",
+      "link": "https://www.fide.com/fide-december-2026-rating-list-published/",
+      "date": "2026-12-01T08:51:00.000Z",
+      "summary": "The Total Chess World Championship Tour Pilot in Budapest has had a major impact on the FIDE December 2026 rating list alongside several tournaments in Asia. Fabiano Caruana earned 9 rating points in the Hungarian capital, moved to the second position on the list, and cut the gap to Magnus Carlsen to just 12 points. In an ironic twist, Wei Yi, despite losing three rating points in November, entere"
+    },
+    {
+      "source": "FIDE",
+      "title": "Salesforce FIDE World Championship Match 2026, Game 6: Sindarov strikes again with a spectacular victory",
+      "link": "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-6-sindarov-strikes-again-with-a-spectacular-victory/",
+      "date": "2026-11-30T21:54:54.000Z",
+      "summary": "Javokhir Sindarov, the challenger in the Salesforce FIDE World Championship Match 2026 in Geneva, has taken another major step towards the title by winning his second consecutive game. Beyond the result itself, it was the convincing manner in which he executed his attack that left a particularly deep impression. The special guest of the day was Jacques Berchtold, outgoing Director of the Fondation"
+    },
+    {
+      "source": "FIDE",
+      "title": "FIDE Extraordinary General Assembly, 27 December 2026: Development funding and key priorities",
+      "link": "https://www.fide.com/fide-extraordinary-general-assembly-27-december-2026-development-funding-and-key-priorities/",
+      "date": "2026-11-30T09:48:46.000Z",
+      "summary": "On 27 December 2026, FIDE will hold an Extraordinary General Assembly in an online format. The convening of the Assembly is part of the implementation of the President’s pre-election commitments to greater transparency and openness in FIDE’s activities, as well as broader involvement of national federations in discussions on important matters concerning the development of chess worldwide. During t"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Gukesh survives to fight another day after a wild game 9 - 9",
+      "link": "https://theweekinchess.com/twic-news-feed/gukesh-survives-to-fight-another-day-after-a-wild-game-9",
+      "date": "2026-12-04T20:51:00.000Z",
+      "summary": "Gukesh came prepared for a fight in game 9 but instead he almost lost in a very exciting game. Gukesh chose the Modern today in search of a sharp game, a decision that didn't surprise Sindarov given his opponent's need for a win. Gukesh was doing well for a time but went astray starting with 20...Kd7? They exchanged errors 25.Bd2?! Nh5?! and Sindarov was heading for a win when he played 32.e5? tha"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Comfortable draw for Sindarov in Game 8 - 8",
+      "link": "https://theweekinchess.com/twic-news-feed/comfortable-draw-for-sindarov-in-game-8",
+      "date": "2026-12-03T22:20:00.000Z",
+      "summary": "Gukesh needs to win two games without reply to get back in the World Chess Championship match in Geneva. His choice of 1.c4 c5 2.b3 was aimed at getting a fresh unbalanced position. Sindarov thought for a few minutes and played 2..b6 and later 5...Bxf3 equalising and also getting a straightforward position to play. 14.0-0-0 tried to keep things lively but it turned out Sindarov had the only chance"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Gukesh steadies the ship with a draw in game 7 - 7",
+      "link": "https://theweekinchess.com/twic-news-feed/gukesh-steadies-the-ship-with-a-draw-in-game-7",
+      "date": "2026-12-02T23:25:00.000Z",
+      "summary": "The seventh game of the World Chess Championship in Geneva was drawn in 48 moves. After losing two games in a row Gukesh still came for a fight. He chose the French Defence hoping for a sharp struggle. Sindarov tried to calm things down with the Exchange Variation but they still ended up playing an intricate game which required great accuracy. Sindarov keeps his two point lead, 4.5-2.5."
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Sindarov senses his chance and moves in for the kill - 6",
+      "link": "https://theweekinchess.com/twic-news-feed/sindarov-senses-his-chance-and-moves-in-for-the-kill",
+      "date": "2026-11-30T20:18:00.000Z",
+      "summary": "Javokhir Sindarov took a giant leap towards becoming World Chess Champion after winning his second game in a row against Gukesh to take a 4-2 lead. Choosing a combative Sicilian sideline instead of the solid Petroff, he soon got chances. Sindarov sacrificed the exchange, turned down a chance to draw by repetition and saw this boldness rewarded by errors from Gukesh leading to a win in just 25 move"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Gukesh's carelessness in time trouble costs him game 5 - 5",
+      "link": "https://theweekinchess.com/twic-news-feed/gukeshs-carelessness-in-time-trouble-costs-him-game-5",
+      "date": "2026-11-29T20:53:00.000Z",
+      "summary": "Javokhir Sindarov won game five of his World Chess Championship match against Gukesh to take a 3-2 lead. Sindarov switched from the 1.e4 of the first two games to 1.Nf3 and he gained an advantage. 15.Rfd1 (15.h4) was inaccurate and led to equality but Sindarov still had latent Kingside threats. Gukesh mistakenly offered a Queen exchange on move 31 that simply lost and he resigned on move 47 withou"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Sindarov holds Gukesh with the Petroff Defence in Game 4 - 4",
+      "link": "https://theweekinchess.com/twic-news-feed/sindarov-holds-gukesh-with-the-petroff-defence-in-game-4",
+      "date": "2026-11-28T20:00:00.000Z",
+      "summary": "Gukesh again showed another striking idea when he uncorked 9.Qb1 in an already very rare sideline of the Petroff. The game eventually fizzled out into a draw by repetition on move 34. Both players are showing they are in good form with accurate well-prepared chess."
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Gukesh revives an old line of the Berlin in a 60 move draw - 3",
+      "link": "https://theweekinchess.com/twic-news-feed/gukesh-revives-an-old-line-of-the-berlin-in-a-60-move-draw",
+      "date": "2026-11-26T22:40:00.000Z",
+      "summary": "World Chess Championship Game 3. Javokhir Sindarov and Gukesh played another high quality game where both sides showed ambition in a level position. Gukesh had equalised with Black by reviving an old Berlin variation."
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Gukesh's London System doesn't surprise Sindarov - 2",
+      "link": "https://theweekinchess.com/twic-news-feed/gukeshs-london-system-doesnt-surprise-sindarov",
+      "date": "2026-11-25T18:12:00.000Z",
+      "summary": "Salesforce FIDE World Chess Championship Match Game 2. Gukesh had his first game with the white pieces and chose the London System, because, why not? \"It's a cool opening.\" As it turned out Sindarov came prepared and after just 15 moves he was very comfortably placed. Recognising this Gukesh chose a line that led to a three-fold repetition and a draw on move 20; the position was \"super-safe\" for b"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "16th XTX Markets London Chess Classic 2026 - Games and Results",
+      "link": "https://theweekinchess.com/chessnews/events/16th-xtx-markets-london-chess-classic-2026",
+      "date": "2026-11-25T16:21:00.000Z",
+      "summary": "The 16th XTX Markets London Chess Classic takes place Tue 24th Nov to Mon 7th Dec 2026. Masters: Vasyl Ivanchuk, Gawain Maroroa Jones, Nodirbek Abdusattorov, Levon Aronian, Ihor Samunenkov, Andy Woodward, Luke J McShane, Shreyas Royal, Michael Adams, Sarin Nihal. Challengers: Carissa Yip, Rinat Jumabayev, Daniel H Fernandez, Dronavalli Harika, Eytan Rozen, Harry Grieve, Roman Dehtiarov, Mateusz Ba"
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "World Chess Championship off to a promising start - 1",
+      "link": "https://theweekinchess.com/twic-news-feed/world-chess-championship-off-to-a-promising-start",
+      "date": "2026-11-24T23:36:00.000Z",
+      "summary": "Game one of the FIDE World Chess Championship in Geneva was a Berlin Defence drawn by repetition in 38 moves. Javokhir Sindarov opened with 1.e4 and found an older variation that tested his opponent. Gukesh fell behind on the clock but continued to find good moves. The players eventually steered the game towards a well-played draw."
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "World Chess Championship 2026 - Games and Results",
+      "link": "https://theweekinchess.com/chessnews/events/world-chess-championship-2026",
+      "date": "2026-11-23T21:54:00.000Z",
+      "summary": "The World Chess Championship 2026 takes place Tue 24th November to Sat 12th December 2026 in Geneva, Switzerland. Defending Champion Gukesh Dommaraju from India faces challenger Javokhir Sindarov. I will have live moves. Sindarov has the white pieces in game one."
+    },
+    {
+      "source": "The Week in Chess",
+      "title": "Total Chess Pilot 2026 - Games and Results",
+      "link": "https://theweekinchess.com/chessnews/events/total-chess-pilot-2026",
+      "date": "2026-11-20T19:59:00.000Z",
+      "summary": "The Total Chess Pilot tournament took place in Budapest Tue 10th Nov to Sat 21st Nov 2026. Three stages. A preliminary blitz, group stages and then a final knockout stage. Games took place across a multiplicity of time controls and weighted results. (Blitz: 3 min + 2 sec per move, starting from move 1 Rapid: 15 min + 10 sec per move, starting from move 1 Fast Classic: 45 min + 30 sec per move, sta"
+    },
+    {
+      "source": "Lichess blog",
+      "title": "2026 World Chess Championship Preview: GM Gukesh D vs. GM Javokhir Sindarov",
+      "link": "https://lichess.org/@/Lichess/blog/2026-world-chess-championship-preview-gm-gukesh-d-vs-gm-javokhir-sindarov/FMsYNhys",
+      "date": "2026-11-22T23:00:02.149Z",
+      "summary": "<img class=\"ublog-post-image\" width=\"880\" height=\"550\" src=\"https://image.lichess.org/display?fmt=webp&amp;h=550&amp;op=thumbnail&amp;path=4UsoSzzukUrx.webp&amp;w=880&amp;sig=5cc16e3d1d6bef3a936ccedb25bc1c48848f2acc\" /><br />GM Gukesh D is defending his title against challenger GM Javokhir Sindarov in Switzerland starting on Tuesday, November 24.<p><em>Lichess will show all the games on our <a hre"
+    },
+    {
+      "source": "Lichess blog",
+      "title": "WCC 2026 Round 9: Mutual mistakes surprisingly lead to a draw",
+      "link": "https://lichess.org/@/Lichess/blog/wcc-2026-round-9-mutual-mistakes-surprisingly-lead-to-a-draw/26kMccRa",
+      "date": "2026-12-05T03:51:11.675Z",
+      "summary": "<img class=\"ublog-post-image\" width=\"880\" height=\"550\" src=\"https://image.lichess.org/display?fmt=webp&amp;h=550&amp;op=thumbnail&amp;path=Tl3kNqC6b7wy.webp&amp;w=880&amp;sig=e0126fa2158e936ef098fd0cbcde0caf4db1c385\" /><br />With the end of the match approaching, GM Gukesh D resorted to the Modern Defense in order to reduce his two-point deficit. GM Javokhir Sindarov chose an ambitious setup that "
+    },
+    {
+      "source": "Lichess blog",
+      "title": "WCC 2026 Round 8: Gukesh takes some risks, but the fight ends peacefully",
+      "link": "https://lichess.org/@/Lichess/blog/wcc-2026-round-8-gukesh-takes-some-risks-but-the-fight-ends-peacefully/b6cEMjlJ",
+      "date": "2026-12-04T01:22:29.334Z",
+      "summary": "<img class=\"ublog-post-image\" width=\"880\" height=\"550\" src=\"https://image.lichess.org/display?fmt=webp&amp;h=550&amp;op=thumbnail&amp;path=LbX8coalaIu3.webp&amp;w=880&amp;sig=671c17dbd0b62d623857590d927d277021dc3b8d\" /><br />The English Opening was GM Gukesh D’s choice, with GM Javokhir Sindarov replying symmetrically with 1... c5. Gukesh’s 2. b3 caused a little surprise, but Sindarov followed sui"
+    },
+    {
+      "source": "Chessdom",
+      "title": "The European Chess Union faces independence challenge",
+      "link": "https://www.chessdom.com/the-european-chess-union-faces-independence-challenge/",
+      "date": "2026-11-30T09:34:31.000Z",
+      "summary": "The European Chess Union is currently experiencing a significant political crisis. In November 2026, Malcolm Pein initiated efforts to convene an extraordinary ECU General Assembly, supported by Austrian Chess Federation president Michael Stöttinger. The initiative aims to challenge the current leadership and potentially bring about a change in the organization’s direction. The controversy has bec"
+    }
+  ]
+}
