@@ -11,7 +11,7 @@
 //  - Agents it starts may not merge, force-push or send email (their tool list leaves those out).
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFile, writeFile, readdir, mkdir, appendFile, stat } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, appendFile, stat, rm } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, dirname, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -372,6 +372,24 @@ async function actApprove(n, confirm) {
   } });
 }
 
+// Delete a thrown-away draft completely, so issue numbers stay 1, 2, 3 with no gaps.
+// Only a draft that was thrown away and never published can be deleted.
+async function actDelete(n) {
+  const N = pad3(n), r = rec(n);
+  if (!r.discarded_at) throw new Error(`Throw issue ${N} away first; only thrown-away drafts can be deleted.`);
+  if (r.approved_at || r.sent_at) throw new Error(`Issue ${N} was published; it cannot be deleted.`);
+  const { branch } = await repoStatus();
+  if (branch === `issue-${N}`) { await run('git', ['checkout', '--', `issues/${N}.json`, `drafts/${N}`]); await switchTo('main', { pull: true }); }
+  if (!(await git('ls-files', `issues/${N}.json`))) await rm(`issues/${N}.json`, { force: true });
+  if (!(await git('ls-files', `drafts/${N}`))) await rm(`drafts/${N}`, { recursive: true, force: true });
+  const pr = await prFor(n);
+  if (pr?.state === 'OPEN') await run('gh', ['pr', 'close', String(pr.number), '--comment', 'Thrown away and deleted in Studio.']);
+  await run('git', ['branch', '-D', `issue-${N}`]);
+  await run('git', ['push', 'origin', '--delete', `issue-${N}`]);
+  await run('git', ['fetch', '--prune', '--quiet', 'origin']);
+  delete state.issues[n]; prCache.clear(); await saveState();
+}
+
 async function actBuild() {
   return startJob({ kind: 'build', label: 'Build the website', work: async (log) => (await node('scripts/build.mjs', [], { onLine: log })).code === 0 });
 }
@@ -605,6 +623,7 @@ ${gate.mode === 'list' ? '<label class="fl" for="confirm">Type SEND TO LIST to c
 <button class="btn primary wide"${gate.ok ? '' : ' disabled'}>${gate.mode === 'practice' ? 'Approve (practice)' : 'Approve and send'}</button>
 ${gate.ok ? '' : `<p class="reasons">${gate.reasons.map(esc).join(' · ')}</p>`}</form>
 ${btn(`/issue/${n}/discard`, 'Throw this draft away', { cls: 'link' })}`}
+${st === 'discarded' ? `${btn(`/issue/${n}/delete`, `Delete issue ${x.N}`, { cls: 'wide' })}<p class="card-sub">Removes its branch, pull request and drafts, so the next issue gets number ${n} again and the numbering has no gaps.</p>` : ''}
 ${pr ? `<p class="card-sub">Pull request <a href="${esc(pr.url)}">#${pr.number}</a> · ${esc(pr.state.toLowerCase())}</p>` : ''}`);
 
   const story = (s, i) => `<section class="card"><h2><span class="num">${two(i + 1)}</span>${esc(s.tournament)}</h2>
@@ -618,7 +637,7 @@ ${field(`stories.${i}.headline`, s.headline, 'Headline', 'headline')}${field(`st
   <div>
     ${chk.ok ? '' : `<div class="alert"><b>Code checks</b><ul>${chk.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`}
     <form method="post" action="/issue/${n}/save" class="editor"><fieldset${ro ? ' disabled' : ''}><legend class="vh">Edit the issue</legend>
-    <section class="card">${field('subject', issue.subject, 'Subject line', 'subject')}${field('preheader', issue.preheader, 'Preheader (inbox preview)', 'preheader')}${field('intro', issue.intro, 'Intro', 'intro')}</section>
+    <section class="card"><label class="field"><span class="fl">Issue date<span class="muted"> · approve by ${esc(APPROVE_BY)} that day, or it expires</span></span><input type="date" name="date" value="${esc(issue.date)}"></label>${field('subject', issue.subject, 'Subject line', 'subject')}${field('preheader', issue.preheader, 'Preheader (inbox preview)', 'preheader')}${field('intro', issue.intro, 'Intro', 'intro')}</section>
     ${issue.stories.map(story).join('')}
     <section class="card"><h2><span class="num">♘&#xFE0E;</span>Move to remember</h2>${field('move.title', issue.move.title, 'Title', 'title')}${field('move.text', issue.move.text, 'Text', 'text')}</section>
     <section class="card"><h2><span class="num">→</span>On the horizon</h2>${issue.horizon.map((h, i) => field(`horizon.${i}.why`, h.why, h.name, 'hwhy')).join('')}</section>
@@ -763,6 +782,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/actions/collect') { const j = await actCollect(); return back(res, `/run/${j.id}`); }
         if (p === '/actions/build') { const j = await actBuild(); return back(res, `/run/${j.id}`); }
         if (p === '/actions/newsroom') { const j = await actNewsroom(Number(f.n)); return back(res, `/run/${j.id}`); }
+        if ((m = p.match(/^\/issue\/(\d+)\/delete$/))) { const n = Number(m[1]); await actDelete(n); return back(res, '/issues', `Issue ${pad3(n)} deleted. The next issue will be number ${await nextIssueNumber()}.`); }
         if ((m = p.match(/^\/issue\/(\d+)\/(save|links|test|approve|rewrite|discard)$/))) {
           const n = Number(m[1]);
           // A published, sent or thrown-away issue is closed: the page hides its buttons, and this enforces it.
