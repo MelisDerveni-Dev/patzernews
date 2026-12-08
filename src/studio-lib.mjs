@@ -65,11 +65,19 @@ export function dueNow(schedule, now, lastSlotRun) {
 
 // ---------------------------------------------------------------- Issue state
 // record: what Studio has done with the issue (.studio/state.json). Times are ISO strings.
-export function issueState(issue, record = {}, { errors = [], now = new Date(), approveBy = '14:00' } = {}) {
+// The approval deadline: approve_by on the issue date, but never less than graceHours after the
+// draft became ready (record.ready_at), so a draft that lands late still gets a full day.
+export function approvalDeadline(issue, record = {}, { approveBy = '14:00', graceHours = 24 } = {}) {
+  const day = atLocal(issue.date, approveBy);
+  const ready = record.ready_at ? new Date(new Date(record.ready_at).getTime() + graceHours * 3600_000) : null;
+  return ready && ready > day ? ready : day;
+}
+
+export function issueState(issue, record = {}, { errors = [], now = new Date(), approveBy = '14:00', graceHours = 24 } = {}) {
   if (record.sent_at) return 'sent';
   if (record.discarded_at) return 'discarded';
   if (record.approved_at) return 'approved';
-  if (issue && atLocal(issue.date, approveBy) < now) return 'expired';
+  if (issue && approvalDeadline(issue, record, { approveBy, graceHours }) < now) return 'expired';
   if (errors.length) return 'needs-fixes';
   return 'ready';
 }
@@ -78,13 +86,13 @@ export function issueState(issue, record = {}, { errors = [], now = new Date(), 
 // a draft that passes every code check, a link check and a test email to yourself that both came
 // AFTER the last edit, and (outside practice) the typed confirmation. In practice mode, or for a
 // practice issue, approval never sends to the list.
-export function sendGate({ issue, record = {}, errors = [], practiceMode = true, confirm = '', now = new Date(), approveBy = '14:00' }) {
+export function sendGate({ issue, record = {}, errors = [], practiceMode = true, confirm = '', now = new Date(), approveBy = '14:00', graceHours = 24 }) {
   const reasons = [];
   const after = (t) => t && (!record.edited_at || t >= record.edited_at);
-  const state = issueState(issue, record, { errors: [], now, approveBy });
+  const state = issueState(issue, record, { errors: [], now, approveBy, graceHours });
   if (state === 'sent') reasons.push('already sent');
   if (state === 'discarded') reasons.push('this draft was thrown away');
-  if (state === 'expired') reasons.push(`not approved by ${approveBy} on ${issue.date}: the draft has expired`);
+  if (state === 'expired') reasons.push(`not approved by ${approvalDeadline(issue, record, { approveBy, graceHours }).toLocaleString('en-GB')}: the draft has expired`);
   if (errors.length) reasons.push(`${errors.length} code check(s) fail`);
   if (!(record.links?.ok && after(record.links.at))) reasons.push('run the link check after your last edit');
   if (!after(record.test?.at)) reasons.push('send yourself a test after your last edit');
