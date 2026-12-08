@@ -1,0 +1,105 @@
+{
+  "number": 3,
+  "date": "2026-12-08",
+  "practice": true,
+  "subject": "Sindarov leads 6-5 with three to play; Lazavik and Svane win titles",
+  "preheader": "Plus Karthikeyan's lead in Almaty and the rook move that let Gukesh back into the match.",
+  "intro": "Gukesh D has three games, starting today, to overturn Javokhir Sindarov's 6-5 lead in the World Championship. Denis Lazavik and Frederik Svane won titles, and Karthikeyan Murali leads in Almaty.",
+  "stories": [
+    {
+      "slug": "gukesh-sindarov-final-three-games",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "headline": "Sindarov leads 6-5 with three games left; three draws make him champion",
+      "body": "Javokhir Sindarov leads Gukesh D 6-5 with three classical games left in Geneva. Gukesh won game 11 on December 7 with Black in 68 moves: his first win of the match and his first classical win over Sindarov. \"Three more tries!\" he said afterward. Eight of the 11 games have been drawn.\n\nGukesh needs 2.5 points to win outright; exactly 2 makes it 7-7 and sends the match to rapid tiebreaks on December 12. Game 12 is today, December 8; games 13 and 14 follow on December 10 and 11.",
+      "why": "Gukesh has yet to win with White in this match: his only decisive White game, game 6, was a loss. Games 12 and 14 are his last two Whites.",
+      "watch_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+      "standings": [
+        { "player": "Sindarov, Javokhir", "score": 6 },
+        { "player": "Gukesh D", "score": 5 }
+      ],
+      "sources": [
+        "https://en.chessbase.com/post/world-championship-2026-11",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-11-gukesh-grinds-out-his-first-win-in-the-match/",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+        "https://www.ferz.co/blog/world-chess-championship-2026"
+      ]
+    },
+    {
+      "slug": "lazavik-wins-european-rapid",
+      "tournament": "European Rapid Chess Championship 2026 (Portimao)",
+      "headline": "Lazavik, 20, wins the European Rapid unbeaten on 9.5/11",
+      "body": "Belarus's Denis Lazavik, 20, won the European Rapid Championship in Portimao, Portugal, on December 5-6 with 9.5/11: eight wins, three draws, no losses. FIDE calls it his biggest over-the-board title. The field of 678 included Vasyl Ivanchuk and Baadur Jobava.\n\nLazavik's decisive win came in round 8 against interim leader Artur Davtyan and put him alone in front. He drew his next two games with Black and won the last round with White. Five players finished half a point back on 9; Shant Sargsyan took silver on tiebreak. First prize was EUR 5,000.",
+      "why": "FIDE describes Lazavik as a strong online player; in November he beat Andreikin 12-8 in the Speed Chess Championship round of 16. Next he plans his debut at the European Individual Championship in 2027 to raise his classical rating.",
+      "watch_url": "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf",
+      "sources": [
+        "https://www.fide.com/denis-lazavik-wins-european-rapid-championship-2026/",
+        "https://s2.chess-results.com/tnr1488434.aspx?lan=1&art=4&flag=30&SNode=S0",
+        "https://s2.chess-results.com/tnr1488434.aspx?lan=1&art=9&snr=4&SNode=S0",
+        "https://chess.com/news/view/2026-speed-chess-championship-r16-lazavik-andreikin"
+      ]
+    },
+    {
+      "slug": "karthikeyan-leads-kazakhstan-cup",
+      "tournament": "Kazakhstan Chess Cup 2026 Finals | Open",
+      "headline": "Karthikeyan beats Martirosyan, leads the Kazakhstan Cup by 1.5 points",
+      "body": "Karthikeyan Murali, rated 2655 and No. 61 on the December list, leads the Kazakhstan Chess Cup Finals in Almaty on 6.5/8, 1.5 points clear of Haik Martirosyan and Alexey Sarana with three rounds left. The 12-player round robin ends on December 11.\n\nIn round 8 Karthikeyan beat Martirosyan, a 2695-rated Armenian GM, with Black in 53 moves. The endgame was level when Martirosyan, with over half an hour on his clock to his opponent's under 4 minutes, blundered with 35.Nf4. Black's reply 35...Rxd4 won a pawn, his knight later landed on c3, and Karthikeyan converted on the increment.",
+      "why": "Karthikeyan can now afford three draws: no rival can do better than tie him. And the player he beat was in form: Martirosyan gained 26 points on the December list, the most in the top 100.",
+      "watch_url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+      "standings": [
+        { "player": "Karthikeyan, Murali", "score": 6.5 },
+        { "player": "Martirosyan, Haik M.", "score": 5 },
+        { "player": "Sarana, Alexey", "score": 5 }
+      ],
+      "sources": [
+        "https://lichess.org/api/broadcast/round/vmkHxJXK.pgn",
+        "https://www.chess.com/news/view/december-2026-fide-rating-list"
+      ]
+    },
+    {
+      "slug": "svane-runs-away-with-tashkent",
+      "tournament": "5th International President Cup Uzbekistan 2026 | Masters",
+      "headline": "Svane wins the President Cup in Tashkent by 2.5 points",
+      "body": "Frederik Svane won the President Cup Masters in Tashkent on 7.5/9, 2.5 points clear of Aravindh Chithambaram, Aram Hakobyan and Mukhammadzokhid Suyarov on 5. Etienne Bacrot was next on 4.5. The 10-player round robin ended on December 6.\n\nSvane's only loss came in round 6, to Jakhongir Vakhidov. He answered with three straight wins: Aravindh with White, Anton Korobov with Black and Khumoyun Begmuratov with White. First place pays USD 10,000.",
+      "why": "A year ago Svane finished 5th here on 4.5/9. This time he scored more, and won by more, than the 2025 winner Nihal Sarin, who took the title with 7/9 and a two-point margin.",
+      "watch_url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+      "standings": [
+        { "player": "Svane, Frederik", "score": 7.5 },
+        { "player": "Aravindh, Chithambaram VR.", "score": 5 },
+        { "player": "Hakobyan, Aram", "score": 5 },
+        { "player": "Suyarov, Mukhammadzokhid", "score": 5 },
+        { "player": "Bacrot, Etienne", "score": 4.5 },
+        { "player": "Begmuratov, Khumoyun", "score": 4 },
+        { "player": "Vakhidov, Jakhongir", "score": 4 },
+        { "player": "Donchenko, Alexander", "score": 3.5 }
+      ],
+      "sources": [
+        "https://en.chessbase.com/post/5th-president-cup-tashkent",
+        "https://presidentcup.uz/",
+        "https://en.chessbase.com/post/president-cup-2025-9"
+      ]
+    }
+  ],
+  "move": {
+    "story": "gukesh-sindarov-final-three-games",
+    "title": "Game 11: after 54.Rc4?, Gukesh trades his e-pawn for the a-pawn",
+    "text": "Sindarov-Gukesh, game 11. Sindarov had held the rook ending until 54.Rc4? went after Black's e4 pawn. Gukesh let it go: 54...Rd5 55.Rxe4 Rxa5 56.Rd4+ Kc6 57.e4 Ra2. That left him an outside passed a-pawn far from White's king on e1, and his rook kept that king on the back rank. His king then walked in to take e4 and g4 while the a-pawn ran to a3. The idea: give a center pawn for a passer far from the enemy king.",
+    "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc",
+    "fen": "8/3k4/p2r1p2/P1R3p1/4p1P1/4P3/8/4K3 w - - 6 54"
+  },
+  "horizon": [
+    {
+      "name": "Speed Chess Championship, round of 16: So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "why": "The winner reaches the quarterfinals, where Lazavik, Nakamura and Firouzja already wait.",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev"
+    },
+    {
+      "name": "World Chess Championship rapid tiebreaks (only if the match ends 7-7)",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "why": "If needed: four 15+10 games, then 10+5 and 3+2 games until someone wins.",
+      "url": "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/"
+    }
+  ]
+}

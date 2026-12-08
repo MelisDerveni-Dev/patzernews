@@ -1,0 +1,155 @@
+{
+  "pitches": [
+    {
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "angle": "With Sindarov ahead 6-5 after Gukesh's game 11 win, games 12-14 (December 8, 10, 11) and possible rapid tiebreaks on December 12 decide the title, so the issue can carry the result or the final state of the race.",
+      "status": "active",
+      "pool_id": "qfkdt8mn",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+        "https://en.chessbase.com/post/world-championship-2026-11",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-11-gukesh-grinds-out-his-first-win-in-the-match/",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc"
+      ]
+    },
+    {
+      "tournament": "Kazakhstan Chess Cup 2026 Finals | Open",
+      "angle": "Karthikeyan Murali leads a field with Esipenko, Sarana and Martirosyan on 6.5/8, 1.5 points clear, after beating co-second Martirosyan with Black in round 8, and the event ends December 11.",
+      "status": "active",
+      "pool_id": "RK4Hpyz4",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-8/vmkHxJXK/kzPn8Ipn",
+        "https://kazchess.kz/"
+      ]
+    },
+    {
+      "tournament": "Kazakhstan Chess Cup 2026 Finals | Open (rating milestone)",
+      "angle": "Haik Martirosyan gained 26 points on the December list, the biggest rise in the top 100, to 2695, so his result in Almaty (5/8 so far, after a round-8 loss to Karthikeyan) decides whether he gets close to 2700.",
+      "status": "active",
+      "pool_id": "RK4Hpyz4",
+      "evidence_urls": [
+        "https://www.chess.com/news/view/december-2026-fide-rating-list",
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4"
+      ]
+    },
+    {
+      "tournament": "European Rapid Chess Championship 2026 (Portimao)",
+      "angle": "Denis Lazavik, 20, best known as an online player, won his biggest over-the-board title with eight wins and three draws, clear first, including a round-8 win over Artur Davtyan.",
+      "status": "finished",
+      "pool_id": "eP0KCftf",
+      "evidence_urls": [
+        "https://www.fide.com/denis-lazavik-wins-european-rapid-championship-2026/",
+        "https://erbcc2026.com/",
+        "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf"
+      ]
+    },
+    {
+      "tournament": "5th International President Cup Uzbekistan 2026 | Masters",
+      "angle": "Frederik Svane won the Tashkent round robin on 7.5/9, 2.5 points clear of Aravindh, Hakobyan and Suyarov, despite a round-6 loss to Vakhidov, ahead of Bacrot and Korobov.",
+      "status": "finished",
+      "pool_id": "YWNPDkS6",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+        "https://en.chessbase.com/post/5th-president-cup-tashkent",
+        "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/fs5XCOs9"
+      ]
+    },
+    {
+      "tournament": "FIDE Freestyle Chess World Championship 2027 (qualification)",
+      "angle": "New since issue 1: the 2027 Freestyle World Championships move from February to November/December 2027, qualified players like Maghsoodloo keep their spots, and the Freestyle Friday knockout on December 11 and 18 awards one more place in each championship.",
+      "status": "active",
+      "pool_id": "gLfdyESl",
+      "evidence_urls": [
+        "https://www.chess.com/news/view/maghsoodloo-kosteniuk-qualify-for-2027-fide-freestyle-world-championship",
+        "https://www.fide.com/freestyle-chess-targets-november-december-2027-for-open-and-womens-world-championships/"
+      ]
+    },
+    {
+      "tournament": "101st Argentine Championship Final (Campeonato Argentino Superior)",
+      "angle": "Follow-up to issue 2: the round robin ends December 11, when 13-year-old Faustino Oro either becomes the youngest Argentine champion or Diego Flores takes a record ninth title (the pool's PGN fetch failed with a 429, so current scores need a fresh collector run).",
+      "status": "active",
+      "pool_id": "F1ykJlgW",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/F1ykJlgW",
+        "https://federacionargentinadeajedrez.org/finalarg26/"
+      ]
+    },
+    {
+      "tournament": "Bodhana Sivanandan IM title (FIDE Council, November 24)",
+      "angle": "FIDE confirmed 11-year-old Bodhana Sivanandan as the youngest female IM ever, beating Judit Polgar's 1988 record with her final norm, and she now has £100,000 in backing for training and travel through 2028.",
+      "status": "finished",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/bodhana-sivanandan-im-title-funding-demis-hassabis"
+      ]
+    },
+    {
+      "tournament": "Funchal Chess Open 2026",
+      "angle": "11-year-old FM Aarit Kapil scored his final IM norm with 5.5/9 and a 2575 performance, half a point short of becoming the youngest player ever to score a GM norm.",
+      "status": "finished",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/aarit-kapil-final-im-norm-funchal-open-2026"
+      ]
+    },
+    {
+      "tournament": "Campionato Italiano 2026 | Assoluto (knockout)",
+      "angle": "Italy's championship is a knockout this year: Luca Moroni Jr. got past Michele Godena in a quarterfinal tiebreak, and the title is decided by December 12 (low priority: small federation, include only if a slot is free).",
+      "status": "active",
+      "pool_id": "UBCejtKQ",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/campionato-italiano-2026-italian-championship-assoluto/UBCejtKQ",
+        "https://lichess.org/broadcast/campionato-italiano-2026-italian-championship-assoluto/quarti-spareggi/OluqeTAR/I1VMw6G6"
+      ]
+    },
+    {
+      "tournament": "2026 US Masters (Charlotte)",
+      "angle": "Harsha Bharathakoti and Francesco Sonis shared first on 7.5/9 in a Swiss with Liang, Oparin and Hong, half a point ahead of Gorshtein and Christopher Yoo (low priority: ended November 29, nine days ago).",
+      "status": "finished",
+      "pool_id": "dWMJHLju",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/2026-us-masters/dWMJHLju"
+      ]
+    }
+  ],
+  "horizon": [
+    {
+      "name": "Speed Chess Championship 2026, round of 16: Wesley So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev",
+      "why": "Two top-10 players meet for a quarterfinal place; Lazavik and Nakamura are already through."
+    },
+    {
+      "name": "FIDE World Rapid and Blitz U7-U17 Championships 2026",
+      "start": "2026-12-08",
+      "end": "2026-12-15",
+      "url": "https://www.youthrapidblitz.com/",
+      "why": "World youth rapid and blitz titles in six age groups, open and girls, in Cairo."
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "url": "https://www.chess.com/news/view/maghsoodloo-kosteniuk-qualify-for-2027-fide-freestyle-world-championship",
+      "why": "One more place in each of the Open and Women's Freestyle World Championships goes to the winner."
+    },
+    {
+      "name": "World Chess Championship rapid tiebreaks (only if the match is 7-7)",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "url": "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+      "why": "Four 15+10 games, then 10+5, then 3+2 games until someone wins, all to decide the world title on one day."
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "url": "https://sunwaychessfestival.com/",
+      "why": "A strong pre-Christmas open near Barcelona; the site lists GMs Moussard (2620) and Lagarde (2597) among its notable players."
+    }
+  ]
+}
