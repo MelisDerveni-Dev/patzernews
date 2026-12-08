@@ -80,6 +80,13 @@ test('edits change only the named fields and are logged', () => {
   assert.equal(applyEdits(sample, { 'stories.0.sources': 'x' }).changes.length, 0);
 });
 
+test('the issue date can be moved (an expired draft gets a new day)', () => {
+  const { issue, changes } = applyEdits(sample, { date: '2030-01-07' });
+  assert.equal(issue.date, '2030-01-07');
+  assert.deepEqual(changes.map((c) => c.path), ['date']);
+  assert.equal(issueState(issue, {}, { errors: [], now: new Date('2030-01-07T09:00:00'), approveBy: '14:00' }), 'ready');
+});
+
 test('activity lines from claude stream-json events', () => {
   assert.equal(activity({ type: 'system', subtype: 'init', model: 'm' }).kind, 'start');
   assert.deepEqual(activity({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Agent', input: { subagent_type: 'scout', description: 'Find stories' } }] } }),

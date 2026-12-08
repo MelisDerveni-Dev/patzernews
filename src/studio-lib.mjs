@@ -109,7 +109,7 @@ export const emailSubject = (issue) => (issue.practice ? `[PRACTICE] ${issue.sub
 // The text fields a person can change in Studio. Edits are logged per issue so the writer can learn
 // the house rules from them (lecture slide 23, step 7).
 export function editableFields(issue) {
-  const f = [['subject', issue.subject], ['preheader', issue.preheader], ['intro', issue.intro]];
+  const f = [['date', issue.date], ['subject', issue.subject], ['preheader', issue.preheader], ['intro', issue.intro]];
   issue.stories.forEach((s, i) => { f.push([`stories.${i}.headline`, s.headline], [`stories.${i}.body`, s.body], [`stories.${i}.why`, s.why]); });
   f.push(['move.title', issue.move.title], ['move.text', issue.move.text]);
   issue.horizon.forEach((h, i) => f.push([`horizon.${i}.why`, h.why]));

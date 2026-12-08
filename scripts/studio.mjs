@@ -136,6 +136,39 @@ async function repoStatus() {
   const dirty = (await git('status', '--porcelain')).split('\n').filter((l) => l && !l.endsWith('data/fetched.log'));
   return { branch, dirty };
 }
+// Studio moves between branches itself, so the editor never touches git: main for the newsroom,
+// issue-NNN for reviewing a draft. data/fetched.log is append-only, so its lines from both sides are kept.
+const LOG = 'data/fetched.log';
+async function switchTo(target, { pull = false, fromJob = false } = {}) {
+  const busy = fromJob ? null : ['newsroom', 'rewrite', 'approve'].map(running).find(Boolean);
+  if (busy) throw new Error(`Wait for "${busy.label}" to finish first.`);
+  const { branch, dirty } = await repoStatus();
+  if (branch === target && !pull) return;
+  if (branch !== target && dirty.length) throw new Error(`Branch ${branch} has unsaved changes in ${dirty.length} file(s) (${dirty.map((l) => l.slice(3)).join(', ')}). Approve or throw away that draft first.`);
+  const mine = await readFile(LOG, 'utf8').catch(() => '');
+  await run('git', ['checkout', '--', LOG]);
+  await run('git', ['fetch', '--quiet', 'origin']);
+  if (branch !== target) {
+    const s = await run('git', ['switch', target]);
+    if (s.code) { await writeFile(LOG, mine); throw new Error(`git switch ${target} failed: ${s.out.trim()}`); }
+  }
+  if (pull) await run('git', ['pull', '--ff-only', '--quiet']);
+  const now = await readFile(LOG, 'utf8').catch(() => '');
+  const have = new Set(now.split('\n'));
+  const extra = mine.split('\n').filter((l) => l && !have.has(l));
+  if (extra.length) await writeFile(LOG, `${now.replace(/\n?$/, '\n')}${extra.join('\n')}\n`);
+  prCache.clear();
+}
+async function issueBranchExists(n) {
+  return (await git('branch', '-a', '--list', `issue-${pad3(n)}`, `origin/issue-${pad3(n)}`)).trim().length > 0;
+}
+// Before working on issue n: if its draft lives on issue-NNN and isn't on disk, switch there.
+async function openIssue(n) {
+  const { branch } = await repoStatus();
+  if (branch === `issue-${pad3(n)}`) return;
+  if (existsSync(`issues/${pad3(n)}.json`) && branch === 'main') return;
+  if (await issueBranchExists(n)) await switchTo(`issue-${pad3(n)}`);
+}
 const prCache = new Map();
 async function prFor(n) {
   const hit = prCache.get(n);
@@ -153,6 +186,7 @@ async function listIssueNumbers() {
   for (const f of await readdir('issues').catch(() => [])) if (/^\d{3}\.json$/.test(f)) nums.add(Number(f.slice(0, 3)));
   for (const d of await readdir('drafts').catch(() => [])) if (/^\d{3}$/.test(d)) nums.add(Number(d));
   for (const n of Object.keys(state.issues)) nums.add(Number(n));
+  for (const n of await remoteIssueNumbers()) nums.add(n);
   return [...nums].sort((a, b) => b - a);
 }
 async function remoteIssueNumbers() {
@@ -170,8 +204,15 @@ async function loadIssue(n) {
   const file = existsSync(`issues/${N}.json`) ? `issues/${N}.json`
     : drafts.includes('08-final.json') ? `drafts/${N}/08-final.json`
     : drafts.includes('04-draft.json') ? `drafts/${N}/04-draft.json` : null;
-  const issue = file ? await readJson(file, null) : null;
-  const editable = file === `issues/${N}.json`;
+  let issue = file ? await readJson(file, null) : null;
+  let editable = file === `issues/${N}.json`;
+  // A draft on another branch (issue-NNN): read it from git so lists show it; opening it switches there.
+  if (!issue) {
+    for (const ref of [`issue-${N}`, `origin/issue-${N}`]) {
+      const r = await run('git', ['show', `${ref}:issues/${N}.json`]);
+      if (r.code === 0) { try { issue = JSON.parse(r.out); editable = true; break; } catch {} }
+    }
+  }
   const errors = issue ? validateIssue(issue) : [];
   // An issue whose PR was merged on GitHub was approved there: count it, so it never shows as expired.
   if (editable && !rec(n).approved_at) {
@@ -229,8 +270,8 @@ async function actCollect() {
 
 async function actNewsroom(n, why = 'started by hand') {
   if (running('newsroom')) throw new Error('The newsroom is already running.');
-  const { branch, dirty } = await repoStatus();
-  if (branch !== 'main' || dirty.length) throw new Error(`The newsroom starts from a clean main branch. Now: branch ${branch}, ${dirty.length} changed file(s). Commit or merge first.`);
+  // The newsroom starts from the latest main; Studio switches there itself (refusing only over unsaved edits).
+  await switchTo('main', { pull: true });
   return startJob({ kind: 'newsroom', label: `Newsroom: issue ${pad3(n)}`, issue: n, work: async (log) => {
     log({ kind: 'say', text: `Issue ${pad3(n)}, ${why}` });
     return claudeJob(`/new-issue ${n}`, NEWSROOM_TOOLS, log);
@@ -317,6 +358,7 @@ async function actApprove(n, confirm) {
       log({ kind: 'done', text: `Merged ${pr.url}` });
     } else log(pr ? `PR #${pr.number} is ${pr.state}` : 'No open PR for this issue: the website already has it or it was never pushed');
     rec(n).approved_at = nowIso(); rec(n).mode = gate.mode; await saveState();
+    if (pr?.state === 'OPEN') { await switchTo('main', { pull: true, fromJob: true }); log('Back on main, with the published issue'); }
     // 2. Email.
     if (gate.mode === 'practice') {
       log({ kind: 'done', text: 'Practice: nothing sent to subscribers. Your test email was the send.' });
@@ -726,12 +768,20 @@ const server = http.createServer(async (req, res) => {
           // A published, sent or thrown-away issue is closed: the page hides its buttons, and this enforces it.
           const r = rec(n);
           if (r.sent_at || r.approved_at || r.discarded_at) throw new Error(`Issue ${pad3(n)} is closed (${r.sent_at ? 'sent' : r.approved_at ? 'published' : 'thrown away'}). Start a new issue instead.`);
+          if (m[2] !== 'discard') await openIssue(n);
           if (m[2] === 'save') { const c = await actSave(n, f); return back(res, `/issue/${n}`, c ? `Saved ${c} change(s). Checks ran again.` : 'Nothing changed.'); }
           if (m[2] === 'links') { const j = await actLinks(n); return back(res, `/run/${j.id}`); }
           if (m[2] === 'test') { const j = await actTest(n); return back(res, `/run/${j.id}`); }
           if (m[2] === 'approve') { const j = await actApprove(n, f.confirm || ''); return back(res, `/run/${j.id}`); }
           if (m[2] === 'rewrite') { const j = await actRewrite(n, f.slug, String(f.note || '').trim()); return back(res, `/run/${j.id}`); }
-          if (m[2] === 'discard') { rec(n).discarded_at = nowIso(); await saveState(); return back(res, `/issue/${n}`, 'Draft thrown away. It will not be sent.'); }
+          if (m[2] === 'discard') {
+            rec(n).discarded_at = nowIso(); await saveState();
+            const { branch } = await repoStatus();
+            if (branch === `issue-${pad3(n)}`) { await run('git', ['checkout', '--', `issues/${pad3(n)}.json`, `drafts/${pad3(n)}`]); await switchTo('main', { pull: true }); }
+            const pr = await prFor(n);
+            if (pr?.state === 'OPEN') await run('gh', ['pr', 'close', String(pr.number), '--comment', 'Thrown away in Studio.']);
+            return back(res, `/issue/${n}`, 'Draft thrown away. It will not be sent; its PR is closed.');
+          }
         }
       } catch (e) { return back(res, req.headers.referer ? new URL(req.headers.referer).pathname : '/', e.message); }
       return notFound(res);
@@ -748,7 +798,13 @@ const server = http.createServer(async (req, res) => {
     if (p === '/sources') return html(res, await sourcesPage());
     if (p === '/settings') return html(res, await settingsPage());
     if (p === '/notifications') return html(res, await notificationsPage());
-    if ((m = p.match(/^\/issue\/(\d+)$/))) return html(res, await issuePage(Number(m[1]), flash));
+    if ((m = p.match(/^\/issue\/(\d+)$/))) {
+      const n = Number(m[1]), r = rec(n);
+      // Opening a draft for review puts this checkout on its branch (unless it is closed).
+      let note = flash;
+      if (!r.discarded_at && !r.approved_at && !r.sent_at) await openIssue(n).catch((e) => { note = esc(e.message); });
+      return html(res, await issuePage(n, note));
+    }
     if ((m = p.match(/^\/preview\/(\d+)(\/email)?$/))) {
       const x = await loadIssue(Number(m[1]));
       if (!x.issue) return notFound(res);
