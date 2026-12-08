@@ -1,0 +1,151 @@
+{
+  "pitches": [
+    {
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "angle": "The final stretch from game 10 onwards: Gukesh has White on December 6 and needs wins without reply against a challenger who needs only 2 more points, so the title can be decided before the scheduled game 14 on December 11 (the writer must take the game 10+ results from a refreshed pool; the 2026-12-06 pool still stands at 9 games).",
+      "status": "active",
+      "pool_id": "qfkdt8mn",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-10-1",
+        "https://en.chessbase.com/post/world-championship-2026-live"
+      ]
+    },
+    {
+      "tournament": "London Chess Classic 2026: Super Rapidplay",
+      "angle": "Carlsen, Nihal Sarin and Vachier-Lagrave finished level on 9/10 at the top of a big open Swiss, half a point ahead of Giri and Salem, so first place comes down to tiebreaks.",
+      "status": "finished",
+      "pool_id": "1V1OT8Fs",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/london-chess-classic-2026-super-rapidplay/1V1OT8Fs",
+        "https://www.londonchessclassic.com/"
+      ]
+    },
+    {
+      "tournament": "European Rapid Chess Championship 2026 (Portimao)",
+      "angle": "A continental rapid title decided over two days in an 11-round Swiss with Jobava, Ivanchuk, Lazavik, Dardha and Grandelius in the field, which then runs into the Blitz (Dec 7) and Chess960 (Dec 8) titles at the same venue (no standings in the pool yet: the PGN fetch timed out).",
+      "status": "active",
+      "pool_id": "eP0KCftf",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf",
+        "https://erbcc2026.com/"
+      ]
+    },
+    {
+      "tournament": "101st Argentine Championship Final (Campeonato Argentino Superior)",
+      "angle": "Child prodigy Faustino Oro leads his national championship with a perfect 5/5, beating Mareco and Peralta along the way, half a point ahead of Diego Flores with six rounds to go.",
+      "status": "active",
+      "pool_id": "F1ykJlgW",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/F1ykJlgW",
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-5/R6ngCY9G/Vx9JqFWZ",
+        "https://lichess.org/broadcast/101-final-campeonato-argentino-superior-argentine-championship/round-4/RorH7i1o/CSNUdjvc"
+      ]
+    },
+    {
+      "tournament": "Jerusalem Masters 2026",
+      "angle": "Wesley So won the rapid event with a final playoff win over Alexey Sarana, ahead of Erigaisi and Niemann, after a field that included Nepomniachtchi; issue 001 did not cover it (no score in pool standings: PGN fetch hit 429).",
+      "status": "finished",
+      "pool_id": "RsBzGk3P",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/jerusalem-masters-2026-round-robin/RsBzGk3P",
+        "https://jerusalem.chess.org.il/"
+      ]
+    },
+    {
+      "tournament": "Kazakhstan Chess Cup 2026 Finals (Open)",
+      "angle": "Haik Martirosyan arrives with the biggest rating gain in the December top 100 (+26 to 2695) and can cross 2700 in a round robin against Esipenko and Sarana that runs to December 11 (no standings in pool yet: PGN fetch hit 429).",
+      "status": "active",
+      "pool_id": "RK4Hpyz4",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+        "https://www.chess.com/news/view/december-2026-fide-rating-list"
+      ]
+    },
+    {
+      "tournament": "5th International President Cup Uzbekistan 2026 (Masters)",
+      "angle": "A 10-player round robin in Tashkent led by Aravindh Chithambaram and Frederik Svane, with Bacrot and Korobov, finishes on December 6, so the winner is decided this weekend (no standings in pool yet: PGN fetch hit 429).",
+      "status": "active",
+      "pool_id": "YWNPDkS6",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+        "https://presidentcup.uz/"
+      ]
+    },
+    {
+      "tournament": "December 2026 FIDE rating list",
+      "angle": "Caruana is back at world number 2, and Carlsen's 12-point lead is his narrowest since January 2019; Sindarov sits at number 4 going into the title match, and Niemann is back above 2700.",
+      "status": "finished",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/december-2026-fide-rating-list",
+        "https://www.fide.com/fide-december-2026-rating-list-published/"
+      ]
+    },
+    {
+      "tournament": "2026 Chinese Chess League Division A Finals",
+      "angle": "Ding Liren won his first Division A league title as Hangzhou Bank retained the crown against Shenzhen on December 1, with teenagers Lu Miaoyi and Kong Xiangrui scoring the deciding wins.",
+      "status": "finished",
+      "pool_id": "TemMv6c8",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/2026-chinese-chess-league-division-a-finals/TemMv6c8",
+        "https://m.gmw.cn/2026-12/02/content_39135791.htm"
+      ]
+    },
+    {
+      "tournament": "Funchal Chess Open 2026 (Madeira)",
+      "angle": "11-year-old Aarit Kapil completed his IM norms with a 2575 performance and missed the record for the youngest-ever GM norm by half a point.",
+      "status": "finished",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/aarit-kapil-final-im-norm-funchal-open-2026"
+      ]
+    },
+    {
+      "tournament": "Speed Chess Championship 2026",
+      "angle": "Firouzja beat Artemiev in the round of 16 to set up a quarterfinal against the winner of Caruana vs Sindarov, while So vs Praggnanandhaa on December 9 completes the last eight.",
+      "status": "active",
+      "pool_id": null,
+      "evidence_urls": [
+        "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev"
+      ]
+    }
+  ],
+  "horizon": [
+    {
+      "name": "European Blitz Chess Championship 2026",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "url": "https://erbcc2026.com/",
+      "why": "A 13-round 3+2 continental title decided in one day in Portimao, the day after the Rapid."
+    },
+    {
+      "name": "European Fischer Random (Chess960) Championship 2026",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "url": "https://erbcc2026.com/",
+      "why": "Nine rounds of 10+5 Chess960 for a European title, closing the Portimao week."
+    },
+    {
+      "name": "Speed Chess Championship: So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev",
+      "why": "The last round-of-16 match, between two top-10 players, decides the final quarterfinal spot."
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle Chess World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "url": "https://www.chess.com/news/view/yakubboev-wins-freestyle-friday-dec-4-2026",
+      "why": "Nepomniachtchi, Duda, Niemann, Maghsoodloo and five others play for one Open spot at Weissenhaus, with a Women's spot also at stake."
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "url": "https://sunwaychessfestival.com/",
+      "why": "A pre-Christmas open in Spain with over 100 players, led by GMs Jules Moussard (2620) and Maxime Lagarde (2597)."
+    }
+  ]
+}
