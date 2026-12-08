@@ -1,0 +1,89 @@
+{
+  "stories": [
+    {
+      "slug": "gukesh-sindarov-final-three-games",
+      "tournament": "FIDE World Chess Championship 2026 (Gukesh vs Sindarov)",
+      "angle": "Issue 2 already covered game 11 (Sindarov 6-5), so this story covers what comes next: game 12 on December 8, then games 13-14 on December 10-11, and possible rapid tiebreaks on December 12. If the game 12 result is in a fresh fetch, lead with it and the new clinch maths. If it is not, do not guess the result: give the state after game 11 and what each player needs. Scores only from the pool/PGN or a fetched report.",
+      "pool_id": "qfkdt8mn",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+        "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-12",
+        "https://en.chessbase.com/post/world-championship-2026-11",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-11-gukesh-grinds-out-his-first-win-in-the-match/",
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/"
+      ]
+    },
+    {
+      "slug": "lazavik-wins-european-rapid",
+      "tournament": "European Rapid Chess Championship 2026 (Portimao)",
+      "angle": "Denis Lazavik, 20, known mostly as an online player, won his biggest over-the-board title: clear first with eight wins and three draws, including a round-8 win over Artur Davtyan. Why it matters: his online speed results now carry over to a strong over-the-board field (Jobava and Ivanchuk played), and he is also through in the Speed Chess Championship. The pool PGN fetch failed (429), so take scores and the standings from the FIDE report.",
+      "pool_id": "eP0KCftf",
+      "evidence_urls": [
+        "https://www.fide.com/denis-lazavik-wins-european-rapid-championship-2026/",
+        "https://erbcc2026.com/",
+        "https://lichess.org/broadcast/european-rapid-blitz-chess-fischer-random-championships-2026-rapid/eP0KCftf"
+      ]
+    },
+    {
+      "slug": "karthikeyan-leads-kazakhstan-cup",
+      "tournament": "Kazakhstan Chess Cup 2026 Finals | Open",
+      "angle": "Karthikeyan Murali leads on 6.5/8, 1.5 points clear of Martirosyan and Sarana, after beating Martirosyan with Black in round 8; the event ends December 11. This story also takes in the scout's separate Martirosyan pitch (same event): Martirosyan rose 26 points to 2695 on the December list, the biggest gain in the top 100, and the round-8 loss costs him ground in his push toward 2700. One story, not two.",
+      "pool_id": "RK4Hpyz4",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+        "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-8/vmkHxJXK/kzPn8Ipn",
+        "https://www.chess.com/news/view/december-2026-fide-rating-list",
+        "https://kazchess.kz/"
+      ]
+    },
+    {
+      "slug": "svane-runs-away-with-tashkent",
+      "tournament": "5th International President Cup Uzbekistan 2026 | Masters",
+      "angle": "Frederik Svane won the Tashkent round robin on 7.5/9, 2.5 points clear of Aravindh, Hakobyan and Suyarov on 5, ahead of Bacrot and Korobov. He lost in round 6 to Vakhidov, then won his last three games (Aravindh, Korobov, Begmuratov). Why it matters: a winning margin that big is rare in a 10-player round robin, and it fits the Svane brothers' strong December (Rasmus won the London Challengers spot in issue 1).",
+      "pool_id": "YWNPDkS6",
+      "evidence_urls": [
+        "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+        "https://en.chessbase.com/post/5th-president-cup-tashkent",
+        "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL/fs5XCOs9"
+      ]
+    }
+  ],
+  "move": {
+    "story": "gukesh-sindarov-final-three-games",
+    "game_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc",
+    "white": "Sindarov, Javokhir",
+    "black": "Gukesh D",
+    "why_this_game": "The only decisive game of the match not yet used as a Move to remember (games 5 and 6 were used in issues 1 and 2), and it is what keeps the title race alive. It was a 68-move grind with Black, so the lesson is technique, not a blunder: pick the single moment where Gukesh turned a small edge into a win, and take the idea from the fetched FIDE/ChessBase game-11 reports, not from memory. Back-up if no explainable moment can be sourced: Martirosyan-Karthikeyan, Kazakhstan Cup round 8 (https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-8/vmkHxJXK/kzPn8Ipn), the win with Black that decided the lead."
+  },
+  "horizon": [
+    {
+      "name": "Speed Chess Championship 2026, round of 16: Wesley So vs Praggnanandhaa",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "url": "https://www.chess.com/news/view/2026-speed-chess-championship-r16-firouzja-artemiev",
+      "why": "Two top-10 players play for a quarterfinal place; Lazavik, the new European Rapid champion, is already through. Drop this item if the issue goes out after December 9."
+    },
+    {
+      "name": "Freestyle Friday knockout (FIDE Freestyle World Championship 2027 qualifier)",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "url": "https://www.fide.com/freestyle-chess-targets-november-december-2027-for-open-and-womens-world-championships/",
+      "why": "The winners take one more place in each of the Open and Women's Freestyle World Championships, which have now moved to November/December 2027 (new since issue 1)."
+    },
+    {
+      "name": "World Chess Championship rapid tiebreaks (only if the match ends 7-7)",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "url": "https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/",
+      "why": "Four 15+10 games, then 10+5, then 3+2 until someone wins. Phrase it as conditional, and drop it if a fresh fetch shows tiebreaks are no longer possible."
+    },
+    {
+      "name": "Sunway Sitges International Chess Festival 2026",
+      "start": "2026-12-12",
+      "end": "2026-12-22",
+      "url": "https://sunwaychessfestival.com/",
+      "why": "A strong pre-Christmas open near Barcelona, with GMs Moussard and Lagarde among the top seeds."
+    }
+  ],
+  "issue_angle": "Gukesh has three games to overturn Sindarov's 6-5 lead, while Lazavik and Svane win titles and Karthikeyan breaks clear in Almaty."
+}
