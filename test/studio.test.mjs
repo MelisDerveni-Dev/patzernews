@@ -80,6 +80,17 @@ test('edits change only the named fields and are logged', () => {
   assert.equal(applyEdits(sample, { 'stories.0.sources': 'x' }).changes.length, 0);
 });
 
+test('a draft that lands after the day deadline still gets 24 hours', () => {
+  const issue = { date: '2026-12-08' };
+  const late = { ready_at: local(2026, 12, 8, 14, 10).toISOString() };
+  assert.equal(issueState(issue, late, { now: local(2026, 12, 8, 16, 45) }), 'ready');
+  assert.equal(issueState(issue, late, { now: local(2026, 12, 9, 14, 0) }), 'ready');
+  assert.equal(issueState(issue, late, { now: local(2026, 12, 9, 14, 11) }), 'expired');
+  // an early draft keeps the normal deadline: approve_by on the issue date
+  const early = { ready_at: local(2026, 12, 6, 3).toISOString() };
+  assert.equal(issueState(issue, early, { now: local(2026, 12, 8, 14, 1) }), 'expired');
+});
+
 test('the issue date can be moved (an expired draft gets a new day)', () => {
   const { issue, changes } = applyEdits(sample, { date: '2030-01-07' });
   assert.equal(issue.date, '2030-01-07');

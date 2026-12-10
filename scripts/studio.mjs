@@ -173,7 +173,7 @@ const prCache = new Map();
 async function prFor(n) {
   const hit = prCache.get(n);
   if (hit && Date.now() - hit.at < 60_000) return hit.pr;
-  const r = await run('gh', ['pr', 'view', `issue-${pad3(n)}`, '--json', 'number,state,url,title,mergedAt']);
+  const r = await run('gh', ['pr', 'view', `issue-${pad3(n)}`, '--json', 'number,state,url,title,mergedAt,createdAt']);
   let pr = null;
   if (r.code === 0) try { pr = JSON.parse(r.out); } catch {}
   prCache.set(n, { at: Date.now(), pr });
@@ -217,7 +217,9 @@ async function loadIssue(n) {
   // An issue whose PR was merged on GitHub was approved there: count it, so it never shows as expired.
   if (editable && !rec(n).approved_at) {
     const pr = await prFor(n);
-    if (pr?.state === 'MERGED') { Object.assign(rec(n), { approved_at: pr.mergedAt || nowIso(), mode: 'merged on GitHub' }); await saveState(); }
+    if (pr?.state === 'MERGED') { Object.assign(rec(n), { approved_at: pr.mergedAt || nowIso(), mode: 'merged on GitHub' }); delete rec(n).discarded_at; await saveState(); }
+    // When the draft became ready (its PR was opened): the approval clock starts here.
+    else if (!rec(n).ready_at) { rec(n).ready_at = pr?.createdAt || nowIso(); await saveState(); }
   }
   return { n, N, file, issue, editable, drafts: drafts.sort(), errors, record: rec(n), progress: pipeline(drafts, { issueExists: editable }) };
 }
